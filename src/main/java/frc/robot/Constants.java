@@ -65,7 +65,7 @@ public final class Constants {
     public static final int kRearRightTurningCanCoderId = 23;
 
     // Pigeon 2 CAN ID
-    public static final int kGryoCanId = 4;
+    public static final int kGyroCanId = 4;
 
     // We don't reverse the gyro, depends on mount
     public static final boolean kGyroReversed = false;

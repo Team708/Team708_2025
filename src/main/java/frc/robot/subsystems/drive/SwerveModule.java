@@ -9,6 +9,7 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+
 import frc.robot.Constants.ModuleConstants;
 
 import com.revrobotics.spark.SparkFlex;
@@ -64,7 +65,7 @@ public class SwerveModule {
     // Setup encoders
     m_drivingEncoder = m_drivingSparkFlex.getEncoder();
     m_turningEncoder = m_turningSparkFlex.getAbsoluteEncoder();
-
+    
     // Setup PID Controllers
     // Closed loop feedback PIDControllers
     m_drivingClosedLoopController = m_drivingSparkFlex.getClosedLoopController();

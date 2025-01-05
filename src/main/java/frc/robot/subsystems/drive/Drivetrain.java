@@ -60,7 +60,7 @@ public class Drivetrain extends SubsystemBase {
       DriveConstants.kRearRightCanOffset);
 
   // The gyro sensor
-  private Pigeon2 m_gyro = new Pigeon2(DriveConstants.kGryoCanId);
+  private Pigeon2 m_gyro = new Pigeon2(DriveConstants.kGyroCanId);
 
   // Odometry class for tracking robot pose
   public static final Pose2d START_POSITION_1 = new Pose2d(1.0, 2.0, Rotation2d.fromDegrees(0));
@@ -86,10 +86,10 @@ public class Drivetrain extends SubsystemBase {
 
   @Override
   public void periodic() {
-    SmartDashboard.putNumber("gyro angle", m_gyro.getYaw().getValueAsDouble());
+    SmartDashboard.putNumber("gyro angle", getAngle());
     // Update the odometry in the periodic block
     m_poseEstimator.update(
-        Rotation2d.fromDegrees(m_gyro.getYaw().getValueAsDouble()),
+        Rotation2d.fromDegrees(getAngle()),
         new SwerveModulePosition[] {
             m_frontLeft.getPosition(),
             m_frontRight.getPosition(),
@@ -142,9 +142,8 @@ public class Drivetrain extends SubsystemBase {
    * @param pose The pose to which to set the odometry.
    */
   public void resetOdometry(Pose2d pose) {
-    //Supposedly, getYaw w.getValueAsDouble()as CW+ while getYaw is CCW+
     m_poseEstimator.resetPosition(
-        Rotation2d.fromDegrees(m_gyro.getYaw().getValueAsDouble()),
+        Rotation2d.fromDegrees(getAngle()),
         new SwerveModulePosition[] {
             m_frontLeft.getPosition(),
             m_frontRight.getPosition(),
@@ -252,5 +251,13 @@ public class Drivetrain extends SubsystemBase {
     m_frontRight.setDesiredState(new SwerveModuleState(0, new Rotation2d(-Math.PI / 4)));
     m_rearLeft.setDesiredState(new SwerveModuleState(0, new Rotation2d(-Math.PI / 4)));
     m_rearRight.setDesiredState(new SwerveModuleState(0, new Rotation2d(Math.PI / 4)));
+  }
+
+  /**
+   * Changes the gyro angle direction to acquire the
+   * correct ModuleState calcuation
+   */
+  public double getAngle() {
+    return -m_gyro.getYaw().getValueAsDouble(); // Direction was reversed compared to the normal settings for ModuleState calcuations
   }
 }
