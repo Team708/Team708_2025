@@ -55,7 +55,7 @@ public class SwerveModule {
    * Encoder.
    */
   public SwerveModule(int drivingCANId, int turningCANId, int turningCANCoderId, double turningCANCoderOffset) {
-    
+    // Motor and config definitions
     m_drivingSparkFlex = new SparkFlex(drivingCANId, MotorType.kBrushless);
     m_drivingConfig = new SparkFlexConfig();
     m_turningSparkFlex = new SparkFlex(turningCANCoderId, MotorType.kBrushed);
@@ -75,9 +75,11 @@ public class SwerveModule {
         ModuleConstants.kTurningD);
     // Continous input is required so functions work even going past 180 degrees
     m_turningPIDController.enableContinuousInput(-Math.PI, Math.PI);
-    // Change to match physical setup
+
+    // Spark inversion
     m_drivingConfig.inverted(ModuleConstants.kDrivingSparkFlexInverted);
     m_turningConfig.inverted(ModuleConstants.kTurningSparkFlexInverted);
+
     /**
      * Apply poxsition and velocity conversion factors for the driving encoder. The
      * native units for position and velocity are rotations and RPM, respectively,
@@ -86,6 +88,7 @@ public class SwerveModule {
     m_drivingConfig.encoder
         .positionConversionFactor(ModuleConstants.kDrivingEncoderPositionFactor)
         .velocityConversionFactor(ModuleConstants.kDrivingEncoderVelocityFactor);
+
     // Set the PID gains for the driving motor
     m_drivingConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
         //Closed Loop slot defaults to slot 0
@@ -94,16 +97,19 @@ public class SwerveModule {
         .d(ModuleConstants.kDrivingD)
         .outputRange(ModuleConstants.kDrivingMinOutput, 
             ModuleConstants.kDrivingMaxOutput);
+
     // Set idle modes and current limits
     m_drivingConfig.idleMode(ModuleConstants.kDrivingMotorIdleMode);
     m_turningConfig.idleMode(ModuleConstants.kTurningMotorIdleMode);
     m_drivingConfig.smartCurrentLimit(ModuleConstants.kDrivingMotorStallLimit);
     m_turningConfig.smartCurrentLimit(ModuleConstants.kTurningMotorStallLimit);
+
     // Configure the REV HexEncoder
     m_turningConfig.absoluteEncoder
         .inverted(ModuleConstants.kTurningEncoderInverted)
         .zeroOffset(turningCANCoderOffset);
 
+    // Write configs
     m_drivingSparkFlex.configure(m_drivingConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
     m_turningSparkFlex.configure(m_turningConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
 

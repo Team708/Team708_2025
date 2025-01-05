@@ -142,8 +142,9 @@ public class Drivetrain extends SubsystemBase {
    * @param pose The pose to which to set the odometry.
    */
   public void resetOdometry(Pose2d pose) {
+    //Supposedly, getYaw w.getValueAsDouble()as CW+ while getYaw is CCW+
     m_poseEstimator.resetPosition(
-        Rotation2d.fromDegrees(m_gyro.getYaw().getValueAsDouble()), //Supposedly, getYaw w.getValueAsDouble()as CW+ while getYaw is CCW+
+        Rotation2d.fromDegrees(m_gyro.getYaw().getValueAsDouble()),
         new SwerveModulePosition[] {
             m_frontLeft.getPosition(),
             m_frontRight.getPosition(),
