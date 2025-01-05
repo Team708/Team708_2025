@@ -1,6 +1,6 @@
 plugins {
     id "java"
-    id "edu.wpi.first.GradleRIO" version "2024.3.2"
+    id "edu.wpi.first.GradleRIO" version "2025.1.1"
 }
 
 java {
@@ -9,21 +9,6 @@ java {
 }
 
 def ROBOT_MAIN_CLASS = "frc.robot.Main"
-
-
-task switchToDeploymentWiFi(type: Exec) {
-    //commandLine './switch_wifi.sh rio_net'
-    commandLine './switch_wifi.sh', 'rio_net'
-
-}
-
-task switchBackWiFi(type: Exec) {
-    commandLine './switch_wifi.sh', 'home_net'
-}
-
-//tasks.deploy.dependsOn switchToDeploymentWiFi
-//tasks.deploy.finalizedBy switchBackWiFi
-
 
 // Define my targets (RoboRIO) and artifacts (deployable files)
 // This is added by GradleRIO's backing project DeployUtils.
@@ -48,6 +33,8 @@ deploy {
                 frcStaticFileDeploy(getArtifactTypeClass('FileTreeArtifact')) {
                     files = project.fileTree('src/main/deploy')
                     directory = '/home/lvuser/deploy'
+                    deleteOldFiles = false // Change to true to delete files on roboRIO that no
+                                           // longer exist in deploy directory of this project
                 }
             }
         }
@@ -65,6 +52,7 @@ def includeDesktopSupport = false
 // Defining my dependencies. In this case, WPILib (+ friends), and vendor libraries.
 // Also defines JUnit 5.
 dependencies {
+    annotationProcessor wpi.java.deps.wpilibAnnotations()
     implementation wpi.java.deps.wpilib()
     implementation wpi.java.vendor.java()
 
@@ -114,4 +102,3 @@ wpi.java.configureTestTasks(test)
 tasks.withType(JavaCompile) {
     options.compilerArgs.add '-XDstringConcat=inline'
 }
-

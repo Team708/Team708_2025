@@ -9,112 +9,108 @@ import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-
-import com.revrobotics.CANSparkMax;
-import com.revrobotics.CANSparkLowLevel.MotorType;
-import com.revrobotics.SparkPIDController;
-import com.revrobotics.RelativeEncoder;
-import com.ctre.phoenix6.configs.CANcoderConfiguration;
-import com.ctre.phoenix6.hardware.CANcoder;
-import com.ctre.phoenix6.signals.AbsoluteSensorRangeValue;
-import com.ctre.phoenix6.signals.SensorDirectionValue;
-
 import frc.robot.Constants.ModuleConstants;
 
+import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.SparkBase.PersistMode;
+import com.revrobotics.spark.SparkBase.ResetMode;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
+import com.revrobotics.spark.SparkClosedLoopController;
+import com.revrobotics.RelativeEncoder;
+import com.revrobotics.AbsoluteEncoder;
+
+
 public class SwerveModule {
-  // Define the actual motor controllers
-  private final CANSparkMax m_drivingSparkMax;
-  private final CANSparkMax m_turningSparkMax;
+    // Define the actual motor controllers
+    private final SparkFlex m_drivingSparkFlex;
+    private final SparkFlexConfig m_drivingConfig;
+    private final SparkFlex m_turningSparkFlex;
+    private final SparkFlexConfig m_turningConfig;
 
-  // Define IDs
-  private final int m_drivingID;
-  private final int m_turningID;
+    // Define IDs
+    private final int m_drivingID;
+    private final int m_turningID;
 
-  // Encoders
-  private final RelativeEncoder m_drivingEncoder;
-  private final CANcoder m_turningEncoder;
+    // Encoders
+    private final RelativeEncoder m_drivingEncoder;
+    private final AbsoluteEncoder m_turningEncoder;
 
-  // PID Controllers
-  private final SparkPIDController m_drivingPIDController;
-  private final PIDController m_turningPIDController;
+    //PID Controllers
+    private final SparkClosedLoopController m_drivingClosedLoopController;
+    private final PIDController m_turningPIDController;
 
-  // Angular offset not really used, we set in CANCoders
-  private double m_chassisAngularOffset = 0;
+    //Angular offset, assuming it isn't set on the REV HexEncoder
+    private double m_chassisAngularOffset = 0;
 
-  // Initialize to off state with 0 speed 0 angle
-  private SwerveModuleState m_desiredState = new SwerveModuleState(0.0, new Rotation2d());
-
-  /**
+    // Initialize to off state with 0 speed 0 angle
+    private SwerveModuleState m_desiredState = new SwerveModuleState(0.0, new Rotation2d());
+    
+    /**
    * Constructs a MAXSwerveModule and configures the driving and turning motor,
    * encoder, and PID controller. This configuration is specific to the REV
    * MAXSwerve Module built with NEOs, SPARKS MAX, and a Through Bore
    * Encoder.
    */
   public SwerveModule(int drivingCANId, int turningCANId, int turningCANCoderId, double turningCANCoderOffset) {
-    m_drivingSparkMax = new CANSparkMax(drivingCANId, MotorType.kBrushless);
-    m_turningSparkMax = new CANSparkMax(turningCANId, MotorType.kBrushed);
+    
+    m_drivingSparkFlex = new SparkFlex(drivingCANId, MotorType.kBrushless);
+    m_drivingConfig = new SparkFlexConfig();
+    m_turningSparkFlex = new SparkFlex(turningCANCoderId, MotorType.kBrushed);
+    m_turningConfig = new SparkFlexConfig();
 
     // Setup encoders
-    m_drivingEncoder = m_drivingSparkMax.getEncoder();
-    m_turningEncoder = new CANcoder(turningCANCoderId, ModuleConstants.kCanBusId);
+    m_drivingEncoder = m_drivingSparkFlex.getEncoder();
+    m_turningEncoder = m_turningSparkFlex.getAbsoluteEncoder();
 
     // Setup PID Controllers
-    // Closed loop feedback PIDController for driving
-    m_drivingPIDController = m_drivingSparkMax.getPIDController();
-    // RIO PIDController for turning, required because we use CANCoder
-    m_turningPIDController = new PIDController(ModuleConstants.kTurningP,
+    // Closed loop feedback PIDControllers
+    m_drivingClosedLoopController = m_drivingSparkFlex.getClosedLoopController();
+    // This Controller uses an abs encoder, and so we set it up using WPILib
+    m_turningPIDController = new PIDController(
+        ModuleConstants.kTurningP,
         ModuleConstants.kTurningI,
         ModuleConstants.kTurningD);
-    // Continuous input is required so if we go past 180 degrees
-    // it doesn't break
+    // Continous input is required so functions work even going past 180 degrees
     m_turningPIDController.enableContinuousInput(-Math.PI, Math.PI);
-    m_drivingPIDController.setFeedbackDevice(m_drivingEncoder);
-    // Just depends on physical setup
-    m_drivingSparkMax.setInverted(ModuleConstants.kDrivingEncoderInverted);
-    m_turningSparkMax.setInverted(ModuleConstants.kTurningEncoderInverted);
-
-    // Apply poxsition and velocity conversion factors for the driving encoder. The
-    // native units for position and velocity are rotations and RPM, respectively,
-    // but we want meters and meters per second to use with WPILib's swerve APIs.
-    m_drivingEncoder.setPositionConversionFactor(ModuleConstants.kDrivingEncoderPositionFactor);
-    m_drivingEncoder.setVelocityConversionFactor(ModuleConstants.kDrivingEncoderVelocityFactor);
-
-    // Set the PID gains for the driving motor.
-    m_drivingPIDController.setP(ModuleConstants.kDrivingP);
-    m_drivingPIDController.setI(ModuleConstants.kDrivingI);
-    m_drivingPIDController.setD(ModuleConstants.kDrivingD);
-    m_drivingPIDController.setFF(ModuleConstants.kDrivingFF);
-    m_drivingPIDController.setOutputRange(ModuleConstants.kDrivingMinOutput,
-        ModuleConstants.kDrivingMaxOutput);
-
+    // Change to match physical setup
+    m_drivingConfig.inverted(ModuleConstants.kDrivingSparkFlexInverted);
+    m_turningConfig.inverted(ModuleConstants.kTurningSparkFlexInverted);
+    /**
+     * Apply poxsition and velocity conversion factors for the driving encoder. The
+     * native units for position and velocity are rotations and RPM, respectively,
+     * but we want meters and meters per second to use with WPILib's swerve APIs.
+     */
+    m_drivingConfig.encoder
+        .positionConversionFactor(ModuleConstants.kDrivingEncoderPositionFactor)
+        .velocityConversionFactor(ModuleConstants.kDrivingEncoderVelocityFactor);
+    // Set the PID gains for the driving motor
+    m_drivingConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+        //Closed Loop slot defaults to slot 0
+        .p(ModuleConstants.kDrivingP)
+        .i(ModuleConstants.kDrivingI)
+        .d(ModuleConstants.kDrivingD)
+        .outputRange(ModuleConstants.kDrivingMinOutput, 
+            ModuleConstants.kDrivingMaxOutput);
     // Set idle modes and current limits
-    // Idle modes pretty much have one option..
-    m_drivingSparkMax.setIdleMode(ModuleConstants.kDrivingMotorIdleMode);
-    m_turningSparkMax.setIdleMode(ModuleConstants.kTurningMotorIdleMode);
-    m_drivingSparkMax.setSmartCurrentLimit(ModuleConstants.kDrivingMotorCurrentLimit);
-    m_turningSparkMax.setSmartCurrentLimit(ModuleConstants.kTurningMotorCurrentLimit);
+    m_drivingConfig.idleMode(ModuleConstants.kDrivingMotorIdleMode);
+    m_turningConfig.idleMode(ModuleConstants.kTurningMotorIdleMode);
+    m_drivingConfig.smartCurrentLimit(ModuleConstants.kDrivingMotorStallLimit);
+    m_turningConfig.smartCurrentLimit(ModuleConstants.kTurningMotorStallLimit);
+    // Configure the REV HexEncoder
+    m_turningConfig.absoluteEncoder
+        .inverted(ModuleConstants.kTurningEncoderInverted)
+        .zeroOffset(turningCANCoderOffset);
 
-    // Configure the CANcoder
-    CANcoderConfiguration configs = new CANcoderConfiguration();
-    // -0.5 to 0.5
-    configs.MagnetSensor.AbsoluteSensorRange = AbsoluteSensorRangeValue.Signed_PlusMinusHalf;
-    configs.MagnetSensor.SensorDirection = SensorDirectionValue.CounterClockwise_Positive;
-    // Magnet angular offset of the encoder, required because each encoder will have a different
-    // absolute position from what we consider 'forward' on the robot
-    configs.MagnetSensor.MagnetOffset = turningCANCoderOffset;
-
-    // Write these configs to the CANcoder
-    m_turningEncoder.getConfigurator().apply(configs);
-
-    // Save the SPARK MAX configurations. If a SPARK MAX browns out during
-    // operation, it will maintain the above configurations.
-    m_drivingSparkMax.burnFlash();
-    m_turningSparkMax.burnFlash();
+    m_drivingSparkFlex.configure(m_drivingConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+    m_turningSparkFlex.configure(m_turningConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
 
     // Zero positions
-    m_desiredState.angle = new Rotation2d(m_turningEncoder.getPosition().getValue());
+    m_desiredState.angle = new Rotation2d(m_turningEncoder.getPosition());
     m_drivingEncoder.setPosition(0);
-
+    
     // IDs
     m_drivingID = drivingCANId;
     m_turningID = turningCANId;
@@ -157,29 +153,28 @@ public class SwerveModule {
     correctedDesiredState.angle = desiredState.angle.plus(Rotation2d.fromRadians(m_chassisAngularOffset));
 
     // Optimize the reference state to avoid spinning further than 90 degrees.
-    SwerveModuleState optimizedDesiredState = SwerveModuleState.optimize(correctedDesiredState,
-        new Rotation2d(getPosition().angle.getRadians()));
-
+    correctedDesiredState.optimize(new Rotation2d(getPosition().angle.getRadians()));
+    
     // Command driving and turning SPARKS MAX towards their respective setpoints.
-    m_drivingPIDController.setReference(optimizedDesiredState.speedMetersPerSecond, CANSparkMax.ControlType.kVelocity);
+    m_drivingClosedLoopController.setReference(correctedDesiredState.speedMetersPerSecond, ControlType.kVelocity);
 
     // Calculate the turning motor output from the turning PID controller.
     final double turnOutput = m_turningPIDController.calculate(
-        getPosition().angle.getRadians(), optimizedDesiredState.angle.getRadians());
+        getPosition().angle.getRadians(), correctedDesiredState.angle.getRadians());
 
     // Set the turning motor to this output value
-    m_turningSparkMax.set(turnOutput);
+    m_turningSparkFlex.set(turnOutput);
 
     m_desiredState = desiredState;
 
     // Publish some data
-    SmartDashboard.putNumber(m_turningID + " turn voltage", m_turningSparkMax.getBusVoltage());
-    SmartDashboard.putNumber(m_drivingID + " drive voltage", m_drivingSparkMax.getBusVoltage());
-    SmartDashboard.putNumber(m_turningID + " turn rpm", m_turningEncoder.getVelocity().getValue());
+    SmartDashboard.putNumber(m_turningID + " turn voltage", m_turningSparkFlex.getBusVoltage());
+    SmartDashboard.putNumber(m_drivingID + " drive voltage", m_drivingSparkFlex.getBusVoltage());
+    SmartDashboard.putNumber(m_turningID + " turn rpm", m_turningEncoder.getVelocity());
     SmartDashboard.putNumber(m_turningID + " drive rpm", m_drivingEncoder.getVelocity());
   }
 
-  /** Zeroes all the SwerveModule encoders. */
+    /** Zeroes all the SwerveModule encoders. */
   public void resetEncoders() {
     m_drivingEncoder.setPosition(0);
   }
@@ -189,7 +184,8 @@ public class SwerveModule {
    * @return Radians of the absoluate position
    */
   public Double getAbsolutePositionRadians() {
-    double absPosNormalized = m_turningEncoder.getAbsolutePosition().getValueAsDouble();
+    double absPosNormalized = m_turningEncoder.getPosition();
+    SmartDashboard.putNumber(m_turningID + "turn encoder", absPosNormalized);
     return absPosNormalized * 2 * Math.PI;
   }
 }

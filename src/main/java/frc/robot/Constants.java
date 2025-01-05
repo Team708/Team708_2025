@@ -4,7 +4,8 @@
 
 package frc.robot;
 
-import com.revrobotics.CANSparkBase.IdleMode;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+// import com.revrobotics.Spark.SparkFlex.IdleMode;
 
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
@@ -47,14 +48,14 @@ public final class Constants {
     public static final double kBackRightChassisAngularOffset = 0;
 
     // SPARK MAX CAN IDs
-    public static final int kFrontLeftDrivingCanId = 12;
+    public static final int kFrontLeftDrivingCanId = 11;
+    public static final int kFrontRightDrivingCanId = 12;
     public static final int kRearLeftDrivingCanId = 13;
-    public static final int kFrontRightDrivingCanId = 11;
     public static final int kRearRightDrivingCanId = 14;
 
-    public static final int kFrontLeftTurningCanId = 16;
+    public static final int kFrontLeftTurningCanId = 15;
+    public static final int kFrontRightTurningCanId = 16;
     public static final int kRearLeftTurningCanId = 17;
-    public static final int kFrontRightTurningCanId = 15;
     public static final int kRearRightTurningCanId = 18;
 
     // CANCoder CAN IDs
@@ -83,7 +84,8 @@ public final class Constants {
     public static final int kDrivingMotorPinionTeeth = 14;
 
     // Inversion settings
-    public static final boolean kDrivingEncoderInverted = false;
+    public static final boolean kDrivingSparkFlexInverted = false;
+    public static final boolean kTurningSparkFlexInverted = false;
     public static final boolean kTurningEncoderInverted = false;
 
     // Calculations required for driving motor conversion factors and feed forward
@@ -127,8 +129,8 @@ public final class Constants {
     public static final IdleMode kTurningMotorIdleMode = IdleMode.kBrake;
 
     // Current limits
-    public static final int kDrivingMotorCurrentLimit = 50; // amps
-    public static final int kTurningMotorCurrentLimit = 20; // amps
+    public static final int kDrivingMotorStallLimit = 50; // amps
+    public static final int kTurningMotorStallLimit = 20; // amps
 
     // CAN BUS
     public static final String kCanBusId = "rio";
