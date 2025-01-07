@@ -75,7 +75,7 @@ public class SwerveModule {
         ModuleConstants.kTurningI,
         ModuleConstants.kTurningD);
     // Continous input is required so functions work even going past 180 degrees
-    m_turningPIDController.enableContinuousInput(-Math.PI, Math.PI);
+    m_turningPIDController.enableContinuousInput(0, 2*Math.PI);
 
     // Spark inversion
     m_drivingConfig.inverted(ModuleConstants.kDrivingSparkFlexInverted);
