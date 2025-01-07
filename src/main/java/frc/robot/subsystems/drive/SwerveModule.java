@@ -193,6 +193,6 @@ public class SwerveModule {
    */
   public Double getAbsolutePositionRadians() {
     double absPosNormalized = m_turningEncoder.getPosition();
-    return absPosNormalized * 2 * Math.PI
+    return absPosNormalized * 2 * Math.PI;
   }
 }
