@@ -75,7 +75,7 @@ public class SwerveModule {
         ModuleConstants.kTurningI,
         ModuleConstants.kTurningD);
     // Continous input is required so functions work even going past 180 degrees
-    m_turningPIDController.enableContinuousInput(0, 2*Math.PI);
+    m_turningPIDController.enableContinuousInput(-Math.PI, Math.PI);
 
     // Spark inversion
     m_drivingConfig.inverted(ModuleConstants.kDrivingSparkFlexInverted);
@@ -188,11 +188,12 @@ public class SwerveModule {
 
   /**
    * Take the absoluate position normalized and convert to radians
+   * Returns value normalized to -PI to PI
    * @return Radians of the absoluate position
    */
   public Double getAbsolutePositionRadians() {
     double absPosNormalized = m_turningEncoder.getPosition();
-    SmartDashboard.putNumber(m_turningID + "turn encoder", absPosNormalized);
-    return absPosNormalized * 2 * Math.PI;
+    
+    return (absPosNormalized * 2 * Math.PI) - Math.PI;
   }
 }
