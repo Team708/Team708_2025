@@ -80,8 +80,6 @@ public final class Constants {
   }
 
   public static final class ModuleConstants {
-    // The MAXSwerve Pinion Teeth
-    public static final int kDrivingMotorPinionTeeth = 14;
 
     // Inversion settings
     public static final boolean kDrivingSparkFlexInverted = false;
@@ -90,10 +88,10 @@ public final class Constants {
 
     // Calculations required for driving motor conversion factors and feed forward
     public static final double kDrivingMotorFreeSpeedRps = NeoMotorConstants.kFreeSpeedRpm / 60;
-    public static final double kWheelDiameterMeters = 0.0777 * 0.98;
+    public static final double kWheelDiameterMeters = 0.1016; //Outer diameter
     public static final double kWheelCircumferenceMeters = kWheelDiameterMeters * Math.PI;
     // 45 teeth on the wheel's bevel gear, 22 teeth on the first-stage spur gear, 15 teeth
-    public static final double kDrivingMotorReduction = (45.0 * 22) / (kDrivingMotorPinionTeeth * 15);
+    public static final double kDrivingMotorReduction = 5.9; // Grabbed from website documentation
     public static final double kDriveWheelFreeSpeedRps = (kDrivingMotorFreeSpeedRps * kWheelCircumferenceMeters)
         / kDrivingMotorReduction;
     public static final double kDrivingEncoderPositionFactor = (kWheelDiameterMeters * Math.PI)
