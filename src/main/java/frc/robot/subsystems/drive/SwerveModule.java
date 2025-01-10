@@ -55,11 +55,11 @@ public class SwerveModule {
    * MAXSwerve Module built with NEOs, SPARKS MAX, and a Through Bore
    * Encoder.
    */
-  public SwerveModule(int drivingCANId, int turningCANId, int turningCANCoderId, double turningCANCoderOffset) {
+  public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset) {
     // Motor and config definitions
     m_drivingSparkFlex = new SparkFlex(drivingCANId, MotorType.kBrushless);
     m_drivingConfig = new SparkFlexConfig();
-    m_turningSparkFlex = new SparkFlex(turningCANCoderId, MotorType.kBrushed);
+    m_turningSparkFlex = new SparkFlex(turningCANId, MotorType.kBrushed);
     m_turningConfig = new SparkFlexConfig();
 
     // Setup encoders
