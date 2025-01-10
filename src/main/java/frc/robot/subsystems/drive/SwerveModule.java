@@ -59,7 +59,7 @@ public class SwerveModule {
     // Motor and config definitions
     m_drivingSparkFlex = new SparkFlex(drivingCANId, MotorType.kBrushless);
     m_drivingConfig = new SparkFlexConfig();
-    m_turningSparkFlex = new SparkFlex(turningCANId, MotorType.kBrushed);
+    m_turningSparkFlex = new SparkFlex(turningCANId, MotorType.kBrushless);
     m_turningConfig = new SparkFlexConfig();
 
     // Setup encoders

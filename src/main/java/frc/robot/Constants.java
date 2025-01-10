@@ -47,7 +47,7 @@ public final class Constants {
     public static final double kBackLeftChassisAngularOffset = 0;
     public static final double kBackRightChassisAngularOffset = 0;
 
-    // SPARK MAX CAN IDs
+    // SPARK FLEX CAN IDs
     public static final int kFrontLeftDrivingCanId = 11;
     public static final int kFrontRightDrivingCanId = 12;
     public static final int kRearLeftDrivingCanId = 13;
@@ -57,12 +57,6 @@ public final class Constants {
     public static final int kFrontRightTurningCanId = 16;
     public static final int kRearLeftTurningCanId = 17;
     public static final int kRearRightTurningCanId = 18;
-
-    // CANCoder CAN IDs
-    public static final int kFrontLeftTurningCanCoderId = 20;
-    public static final int kRearLeftTurningCanCoderId = 21;
-    public static final int kFrontRightTurningCanCoderId = 22;
-    public static final int kRearRightTurningCanCoderId = 23;
 
     // Pigeon 2 CAN ID
     public static final int kGyroCanId = 4;
