@@ -109,7 +109,7 @@ public class SwerveModule {
     m_turningConfig.absoluteEncoder
         .inverted(ModuleConstants.kTurningEncoderInverted)
         .zeroOffset(turningCANCoderOffset);
-            
+    
     // Write configs
     m_drivingSparkFlex.configure(m_drivingConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     m_turningSparkFlex.configure(m_turningConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);

@@ -27,7 +27,7 @@ public final class Constants {
   public static final class DriveConstants {
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
-    public static final double kMaxSpeedMetersPerSecond = 12;
+    public static final double kMaxSpeedMetersPerSecond = 2;
     public static final double kMaxAngularSpeed = 2 * Math.PI; // radians per second
 
     // Chassis dimensions configuration
@@ -69,7 +69,7 @@ public final class Constants {
     // similar posisions and face forward
     public static final double kFrontLeftCanOffset = 0.91;
     public static final double kFrontRightCanOffset = .05;
-    public static final double kRearLeftCanOffset = 0.81;
+    public static final double kRearLeftCanOffset = 0.3;
     public static final double kRearRightCanOffset = .96;
   }
 
