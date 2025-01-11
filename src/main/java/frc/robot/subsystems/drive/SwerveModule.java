@@ -107,7 +107,8 @@ public class SwerveModule {
 
     // Configure the REV HexEncoder
     m_turningConfig.absoluteEncoder
-        .inverted(ModuleConstants.kTurningEncoderInverted);
+        .inverted(ModuleConstants.kTurningEncoderInverted)
+        .zeroOffset(turningCANCoderOffset);
             
     // Write configs
     m_drivingSparkFlex.configure(m_drivingConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);

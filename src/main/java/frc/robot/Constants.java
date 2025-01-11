@@ -67,10 +67,10 @@ public final class Constants {
     // These are the CANCoder magnetic offsets
     // I tuned these by adjusting them till all wheels read
     // similar posisions and face forward
-    public static final double kFrontLeftCanOffset = 0.33;
-    public static final double kFrontRightCanOffset = -0.01;
-    public static final double kRearLeftCanOffset = -0.3;
-    public static final double kRearRightCanOffset = 0.3;
+    public static final double kFrontLeftCanOffset = 0.91;
+    public static final double kFrontRightCanOffset = .05;
+    public static final double kRearLeftCanOffset = 0.81;
+    public static final double kRearRightCanOffset = .96;
   }
 
   public static final class ModuleConstants {
