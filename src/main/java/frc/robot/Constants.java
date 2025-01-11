@@ -27,7 +27,7 @@ public final class Constants {
   public static final class DriveConstants {
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
-    public static final double kMaxSpeedMetersPerSecond = 0.7;
+    public static final double kMaxSpeedMetersPerSecond = 12;
     public static final double kMaxAngularSpeed = 2 * Math.PI; // radians per second
 
     // Chassis dimensions configuration
@@ -48,15 +48,15 @@ public final class Constants {
     public static final double kBackRightChassisAngularOffset = 0;
 
     // SPARK FLEX CAN IDs
-    public static final int kFrontLeftDrivingCanId = 11;
+    public static final int kFrontLeftDrivingCanId = 14;
     public static final int kFrontRightDrivingCanId = 12;
     public static final int kRearLeftDrivingCanId = 13;
-    public static final int kRearRightDrivingCanId = 14;
+    public static final int kRearRightDrivingCanId = 11;
 
-    public static final int kFrontLeftTurningCanId = 15;
+    public static final int kFrontLeftTurningCanId = 18;
     public static final int kFrontRightTurningCanId = 16;
     public static final int kRearLeftTurningCanId = 17;
-    public static final int kRearRightTurningCanId = 18;
+    public static final int kRearRightTurningCanId = 15;
 
     // Pigeon 2 CAN ID
     public static final int kGyroCanId = 4;
@@ -78,7 +78,7 @@ public final class Constants {
     // Inversion settings
     public static final boolean kDrivingSparkFlexInverted = false;
     public static final boolean kTurningSparkFlexInverted = false;
-    public static final boolean kTurningEncoderInverted = false;
+    public static final boolean kTurningEncoderInverted = true;
 
     // Calculations required for driving motor conversion factors and feed forward
     public static final double kDrivingMotorFreeSpeedRps = NeoMotorConstants.kFreeSpeedRpm / 60;
@@ -103,7 +103,7 @@ public final class Constants {
     public static final double kDrivingMaxOutput = 1;
 
     // We have to use RIO PIDcontroller for turning because of CANCoders
-    public static final double kTurningP = 0.15;
+    public static final double kTurningP = 0.1;
     public static final double kTurningI = 0;
     public static final double kTurningD = 0;
     public static final double kTurningFF = 0.2850;

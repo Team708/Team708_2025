@@ -107,12 +107,11 @@ public class SwerveModule {
 
     // Configure the REV HexEncoder
     m_turningConfig.absoluteEncoder
-        .inverted(ModuleConstants.kTurningEncoderInverted)
-        .zeroOffset(turningCANCoderOffset);
-
+        .inverted(ModuleConstants.kTurningEncoderInverted);
+            
     // Write configs
-    m_drivingSparkFlex.configure(m_drivingConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
-    m_turningSparkFlex.configure(m_turningConfig, ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
+    m_drivingSparkFlex.configure(m_drivingConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    m_turningSparkFlex.configure(m_turningConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
     // Zero positions
     m_desiredState.angle = new Rotation2d(m_turningEncoder.getPosition());
@@ -154,6 +153,8 @@ public class SwerveModule {
    * @param desiredState Desired state with speed and angle.
    */
   public void setDesiredState(SwerveModuleState desiredState) {
+    SmartDashboard.putNumber(m_turningID + " turning encoder", m_turningEncoder.getPosition());
+
     // Apply chassis angular offset to the desired state.
     SwerveModuleState correctedDesiredState = new SwerveModuleState();
     correctedDesiredState.speedMetersPerSecond = desiredState.speedMetersPerSecond;
