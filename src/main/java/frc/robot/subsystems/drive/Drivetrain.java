@@ -38,22 +38,34 @@ public class Drivetrain extends SubsystemBase {
   private final SwerveModule m_frontLeft = new SwerveModule(
       DriveConstants.kFrontLeftDrivingCanId,
       DriveConstants.kFrontLeftTurningCanId,
-      DriveConstants.kFrontLeftCanOffset);
+      DriveConstants.kFrontLeftCanOffset,
+      DriveConstants.kFrontLeftDrivingInverted,
+      DriveConstants.kFrontLeftTurningInverted,
+      DriveConstants.kFrontLeftTurningEncoderInverted);
 
   private final SwerveModule m_frontRight = new SwerveModule(
       DriveConstants.kFrontRightDrivingCanId,
       DriveConstants.kFrontRightTurningCanId,
-      DriveConstants.kFrontRightCanOffset);
+      DriveConstants.kFrontRightCanOffset,
+      DriveConstants.kFrontRightDrivingInverted,
+      DriveConstants.kFrontRightTurningInverted,
+      DriveConstants.kFrontRightTurningEncoderInverted);
 
   private final SwerveModule m_rearLeft = new SwerveModule(
       DriveConstants.kRearLeftDrivingCanId,
       DriveConstants.kRearLeftTurningCanId,
-      DriveConstants.kRearLeftCanOffset);
+      DriveConstants.kRearLeftCanOffset,
+      DriveConstants.kRearLeftDrivingInverted,
+      DriveConstants.kRearLeftTurningInverted,
+      DriveConstants.kRearLeftTurningEncoderInverted);
 
   private final SwerveModule m_rearRight = new SwerveModule(
       DriveConstants.kRearRightDrivingCanId,
       DriveConstants.kRearRightTurningCanId,
-      DriveConstants.kRearRightCanOffset);
+      DriveConstants.kRearRightCanOffset,
+      DriveConstants.kRearRightDrivingInverted,
+      DriveConstants.kRearRightTurningInverted,
+      DriveConstants.kRearRightTurningEncoderInverted);
 
   // The gyro sensor
   private Pigeon2 m_gyro = new Pigeon2(DriveConstants.kGyroCanId);

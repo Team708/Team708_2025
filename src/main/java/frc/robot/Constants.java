@@ -32,9 +32,9 @@ public final class Constants {
 
     // Chassis dimensions configuration
     // Distance between centers of right and left wheels on robot
-    public static final double kTrackWidth = Units.inchesToMeters(17.5);
+    public static final double kTrackWidth = Units.inchesToMeters(10.5);
     // Distance between front and back wheels on robot
-    public static final double kWheelBase = Units.inchesToMeters(17.5);
+    public static final double kWheelBase = Units.inchesToMeters(10.5);
     public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
         new Translation2d(kWheelBase / 2, kTrackWidth / 2),
         new Translation2d(kWheelBase / 2, -kTrackWidth / 2),
@@ -57,6 +57,21 @@ public final class Constants {
     public static final int kFrontRightTurningCanId = 16;
     public static final int kRearLeftTurningCanId = 17;
     public static final int kRearRightTurningCanId = 15;
+
+    public static final boolean kFrontLeftDrivingInverted = false;
+    public static final boolean kFrontRightDrivingInverted = false;
+    public static final boolean kRearLeftDrivingInverted = false;
+    public static final boolean kRearRightDrivingInverted = false;
+
+    public static final boolean kFrontLeftTurningInverted = false;
+    public static final boolean kFrontRightTurningInverted = false;
+    public static final boolean kRearLeftTurningInverted = false;
+    public static final boolean kRearRightTurningInverted = false;
+
+    public static final boolean kFrontLeftTurningEncoderInverted = true;
+    public static final boolean kFrontRightTurningEncoderInverted = true;
+    public static final boolean kRearLeftTurningEncoderInverted = true;
+    public static final boolean kRearRightTurningEncoderInverted = true;
 
     // Pigeon 2 CAN ID
     public static final int kGyroCanId = 4;

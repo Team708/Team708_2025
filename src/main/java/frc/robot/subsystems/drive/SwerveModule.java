@@ -23,39 +23,38 @@ import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.AbsoluteEncoder;
 
-
 public class SwerveModule {
-    // Define the actual motor controllers
-    private final SparkFlex m_drivingSparkFlex;
-    private final SparkFlexConfig m_drivingConfig;
-    private final SparkFlex m_turningSparkFlex;
-    private final SparkFlexConfig m_turningConfig;
+  // Define the actual motor controllers
+  private final SparkFlex m_drivingSparkFlex;
+  private final SparkFlexConfig m_drivingConfig;
+  private final SparkFlex m_turningSparkFlex;
+  private final SparkFlexConfig m_turningConfig;
 
-    // Define IDs
-    private final int m_drivingID;
-    private final int m_turningID;
+  // Define IDs
+  private final int m_drivingID;
+  private final int m_turningID;
 
-    // Encoders
-    private final RelativeEncoder m_drivingEncoder;
-    private final AbsoluteEncoder m_turningEncoder;
+  // Encoders
+  private final RelativeEncoder m_drivingEncoder;
+  private final AbsoluteEncoder m_turningEncoder;
 
-    //PID Controllers
-    private final SparkClosedLoopController m_drivingClosedLoopController;
-    private final PIDController m_turningPIDController;
+  // PID Controllers
+  private final SparkClosedLoopController m_drivingClosedLoopController;
+  private final PIDController m_turningPIDController;
 
-    //Angular offset, assuming it isn't set on the REV HexEncoder
-    private double m_chassisAngularOffset = 0.0;
+  // Angular offset, assuming it isn't set on the REV HexEncoder
+  private double m_chassisAngularOffset = 0.0;
 
-    // Initialize to off state with 0 speed 0 angle
-    private SwerveModuleState m_desiredState = new SwerveModuleState(0.0, new Rotation2d());
-    
-    /**
+  // Initialize to off state with 0 speed 0 angle
+  private SwerveModuleState m_desiredState = new SwerveModuleState(0.0, new Rotation2d());
+
+  /**
    * Constructs a MAXSwerveModule and configures the driving and turning motor,
    * encoder, and PID controller. This configuration is specific to the REV
    * MAXSwerve Module built with NEOs, SPARKS MAX, and a Through Bore
    * Encoder.
    */
-  public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset) {
+  public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset, boolean invertDrivingMotor, boolean invertTurningMotor, boolean invertTurningEncoder) {
     // Motor and config definitions
     m_drivingSparkFlex = new SparkFlex(drivingCANId, MotorType.kBrushless);
     m_drivingConfig = new SparkFlexConfig();
@@ -65,7 +64,7 @@ public class SwerveModule {
     // Setup encoders
     m_drivingEncoder = m_drivingSparkFlex.getEncoder();
     m_turningEncoder = m_turningSparkFlex.getAbsoluteEncoder();
-    
+
     // Setup PID Controllers
     // Closed loop feedback PIDControllers
     m_drivingClosedLoopController = m_drivingSparkFlex.getClosedLoopController();
@@ -75,11 +74,11 @@ public class SwerveModule {
         ModuleConstants.kTurningI,
         ModuleConstants.kTurningD);
     // Continous input is required so functions work even going past 180 degrees
-    m_turningPIDController.enableContinuousInput(0, 2*Math.PI);
+    m_turningPIDController.enableContinuousInput(0, 2 * Math.PI);
 
     // Spark inversion
-    m_drivingConfig.inverted(ModuleConstants.kDrivingSparkFlexInverted);
-    m_turningConfig.inverted(ModuleConstants.kTurningSparkFlexInverted);
+    m_drivingConfig.inverted(invertDrivingMotor);
+    m_turningConfig.inverted(invertTurningMotor);
 
     /**
      * Apply poxsition and velocity conversion factors for the driving encoder. The
@@ -92,11 +91,11 @@ public class SwerveModule {
 
     // Set the PID gains for the driving motor
     m_drivingConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-        //Closed Loop slot defaults to slot 0
+        // Closed Loop slot defaults to slot 0
         .p(ModuleConstants.kDrivingP)
         .i(ModuleConstants.kDrivingI)
         .d(ModuleConstants.kDrivingD)
-        .outputRange(ModuleConstants.kDrivingMinOutput, 
+        .outputRange(ModuleConstants.kDrivingMinOutput,
             ModuleConstants.kDrivingMaxOutput);
 
     // Set idle modes and current limits
@@ -107,9 +106,10 @@ public class SwerveModule {
 
     // Configure the REV HexEncoder
     m_turningConfig.absoluteEncoder
-        .inverted(ModuleConstants.kTurningEncoderInverted);
-   //     .zeroOffset(turningCANCoderOffset);
-    
+        .inverted(invertTurningEncoder);
+    // .zeroOffset(turningCANCoderOffset);
+
+
     // Write configs
     m_drivingSparkFlex.configure(m_drivingConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     m_turningSparkFlex.configure(m_turningConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
@@ -117,7 +117,7 @@ public class SwerveModule {
     // Zero positions
     m_desiredState.angle = new Rotation2d(m_turningEncoder.getPosition());
     m_drivingEncoder.setPosition(0);
-    
+
     // IDs
     m_drivingID = drivingCANId;
     m_turningID = turningCANId;
@@ -163,7 +163,7 @@ public class SwerveModule {
 
     // Optimize the reference state to avoid spinning further than 90 degrees.
     correctedDesiredState.optimize(new Rotation2d(getPosition().angle.getRadians()));
-    
+
     // Command driving and turning SPARKS MAX towards their respective setpoints.
     m_drivingClosedLoopController.setReference(correctedDesiredState.speedMetersPerSecond, ControlType.kVelocity);
 
@@ -183,7 +183,7 @@ public class SwerveModule {
     SmartDashboard.putNumber(m_turningID + " drive rpm", m_drivingEncoder.getVelocity());
   }
 
-    /** Zeroes all the SwerveModule encoders. */
+  /** Zeroes all the SwerveModule encoders. */
   public void resetEncoders() {
     m_drivingEncoder.setPosition(0);
   }
@@ -191,6 +191,7 @@ public class SwerveModule {
   /**
    * Take the absoluate position normalized and convert to radians
    * Returns value normalized to -PI to PI
+   * 
    * @return Radians of the absoluate position
    */
   public Double getAbsolutePositionRadians() {
