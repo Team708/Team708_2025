@@ -44,7 +44,7 @@ public class SwerveModule {
     private final PIDController m_turningPIDController;
 
     //Angular offset, assuming it isn't set on the REV HexEncoder
-    private double m_chassisAngularOffset = 0;
+    private double m_chassisAngularOffset = .250;
 
     // Initialize to off state with 0 speed 0 angle
     private SwerveModuleState m_desiredState = new SwerveModuleState(0.0, new Rotation2d());
@@ -107,8 +107,8 @@ public class SwerveModule {
 
     // Configure the REV HexEncoder
     m_turningConfig.absoluteEncoder
-        .inverted(ModuleConstants.kTurningEncoderInverted)
-        .zeroOffset(turningCANCoderOffset);
+        .inverted(ModuleConstants.kTurningEncoderInverted);
+   //     .zeroOffset(turningCANCoderOffset);
     
     // Write configs
     m_drivingSparkFlex.configure(m_drivingConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
