@@ -41,12 +41,6 @@ public final class Constants {
         new Translation2d(-kWheelBase / 2, kTrackWidth / 2),
         new Translation2d(-kWheelBase / 2, -kTrackWidth / 2));
 
-    // Angular offsets, we set these using the CANcoders instead
-    public static final double kFrontLeftChassisAngularOffset = 0;
-    public static final double kFrontRightChassisAngularOffset = 0;
-    public static final double kBackLeftChassisAngularOffset = 0;
-    public static final double kBackRightChassisAngularOffset = 0;
-
     // SPARK FLEX CAN IDs
     public static final int kFrontLeftDrivingCanId = 14;
     public static final int kFrontRightDrivingCanId = 12;

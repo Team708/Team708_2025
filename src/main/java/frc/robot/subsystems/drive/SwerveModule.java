@@ -30,10 +30,6 @@ public class SwerveModule {
   private final SparkFlex m_turningSparkFlex;
   private final SparkFlexConfig m_turningConfig;
 
-  // Define IDs
-  private final int m_drivingID;
-  private final int m_turningID;
-
   // Encoders
   private final RelativeEncoder m_drivingEncoder;
   private final AbsoluteEncoder m_turningEncoder;
@@ -54,7 +50,7 @@ public class SwerveModule {
    * MAXSwerve Module built with NEOs, SPARKS MAX, and a Through Bore
    * Encoder.
    */
-  public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset, boolean invertDrivingMotor, boolean invertTurningMotor, boolean invertTurningEncoder, double angularOffset) {
+  public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset, boolean invertDrivingMotor, boolean invertTurningMotor, boolean invertTurningEncoder) {
     // Motor and config definitions
     m_drivingSparkFlex = new SparkFlex(drivingCANId, MotorType.kBrushless);
     m_drivingConfig = new SparkFlexConfig();
@@ -117,12 +113,6 @@ public class SwerveModule {
     // Zero positions
     m_desiredState.angle = new Rotation2d(getAbsolutePositionRadians());
     m_drivingEncoder.setPosition(0);
-
-    // IDs
-    m_drivingID = drivingCANId;
-    m_turningID = turningCANId;
-
-    m_chassisAngularOffset = angularOffset;
   }
 
   /**
@@ -176,7 +166,6 @@ public class SwerveModule {
     m_turningSparkFlex.set(turnOutput);
 
     m_desiredState = desiredState;
-    SmartDashboard.putNumber(m_drivingID + " speed", correctedDesiredState.speedMetersPerSecond);
   }
 
   /** Zeroes all the SwerveModule encoders. */
