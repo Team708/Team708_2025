@@ -43,7 +43,7 @@ public class SwerveModule {
   private final PIDController m_turningPIDController;
 
   // Angular offset, assuming it isn't set on the REV HexEncoder
-  private double m_chassisAngularOffset = 0.0;
+  private double m_chassisAngularOffset;
 
   // Initialize to off state with 0 speed 0 angle
   private SwerveModuleState m_desiredState = new SwerveModuleState(0.0, new Rotation2d());
@@ -54,7 +54,7 @@ public class SwerveModule {
    * MAXSwerve Module built with NEOs, SPARKS MAX, and a Through Bore
    * Encoder.
    */
-  public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset, boolean invertDrivingMotor, boolean invertTurningMotor, boolean invertTurningEncoder) {
+  public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset, boolean invertDrivingMotor, boolean invertTurningMotor, boolean invertTurningEncoder, double angularOffset) {
     // Motor and config definitions
     m_drivingSparkFlex = new SparkFlex(drivingCANId, MotorType.kBrushless);
     m_drivingConfig = new SparkFlexConfig();
@@ -115,12 +115,14 @@ public class SwerveModule {
     m_turningSparkFlex.configure(m_turningConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
     // Zero positions
-    m_desiredState.angle = new Rotation2d(m_turningEncoder.getPosition());
+    m_desiredState.angle = new Rotation2d(getAbsolutePositionRadians());
     m_drivingEncoder.setPosition(0);
 
     // IDs
     m_drivingID = drivingCANId;
     m_turningID = turningCANId;
+
+    m_chassisAngularOffset = angularOffset;
   }
 
   /**
@@ -154,12 +156,11 @@ public class SwerveModule {
    * @param desiredState Desired state with speed and angle.
    */
   public void setDesiredState(SwerveModuleState desiredState) {
-    SmartDashboard.putNumber(m_turningID + " turning encoder", m_turningEncoder.getPosition());
-
     // Apply chassis angular offset to the desired state.
     SwerveModuleState correctedDesiredState = new SwerveModuleState();
     correctedDesiredState.speedMetersPerSecond = desiredState.speedMetersPerSecond;
-    correctedDesiredState.angle = desiredState.angle.plus(Rotation2d.fromRadians(m_chassisAngularOffset));
+    //correctedDesiredState.angle = desiredState.angle.plus(Rotation2d.fromRadians(m_chassisAngularOffset));
+    correctedDesiredState.angle = desiredState.angle;
 
     // Optimize the reference state to avoid spinning further than 90 degrees.
     correctedDesiredState.optimize(new Rotation2d(getPosition().angle.getRadians()));
@@ -175,12 +176,7 @@ public class SwerveModule {
     m_turningSparkFlex.set(turnOutput);
 
     m_desiredState = desiredState;
-
-    // Publish some data
-    SmartDashboard.putNumber(m_turningID + " turn voltage", m_turningSparkFlex.getBusVoltage());
-    SmartDashboard.putNumber(m_drivingID + " drive voltage", m_drivingSparkFlex.getBusVoltage());
-    SmartDashboard.putNumber(m_turningID + " turn rpm", m_turningEncoder.getVelocity());
-    SmartDashboard.putNumber(m_turningID + " drive rpm", m_drivingEncoder.getVelocity());
+    SmartDashboard.putNumber(m_drivingID + " speed", correctedDesiredState.speedMetersPerSecond);
   }
 
   /** Zeroes all the SwerveModule encoders. */

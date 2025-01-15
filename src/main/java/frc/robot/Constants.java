@@ -27,8 +27,8 @@ public final class Constants {
   public static final class DriveConstants {
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
-    public static final double kMaxSpeedMetersPerSecond = 2;
-    public static final double kMaxAngularSpeed = 2 * Math.PI; // radians per second
+    public static final double kMaxSpeedMetersPerSecond = 8;
+    public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
 
     // Chassis dimensions configuration
     // Distance between centers of right and left wheels on robot
@@ -36,42 +36,42 @@ public final class Constants {
     // Distance between front and back wheels on robot
     public static final double kWheelBase = Units.inchesToMeters(10.5);
     public static final SwerveDriveKinematics kDriveKinematics = new SwerveDriveKinematics(
-        new Translation2d(kWheelBase / 2, -kTrackWidth / 2), //no -
-        new Translation2d(kWheelBase / 2, kTrackWidth / 2), //-
-        new Translation2d(-kWheelBase / 2, -kTrackWidth / 2),// no -
-        new Translation2d(-kWheelBase / 2, kTrackWidth / 2));  //-
+        new Translation2d(kWheelBase / 2, kTrackWidth / 2),
+        new Translation2d(kWheelBase / 2, -kTrackWidth / 2),
+        new Translation2d(-kWheelBase / 2, kTrackWidth / 2),
+        new Translation2d(-kWheelBase / 2, -kTrackWidth / 2));
 
     // Angular offsets, we set these using the CANcoders instead
-    public static final double kFrontLeftChassisAngularOffset = 0.0;
-    public static final double kFrontRightChassisAngularOffset =0.0;
-    public static final double kBackLeftChassisAngularOffset = 0.0;
-    public static final double kBackRightChassisAngularOffset = 0.0;
+    public static final double kFrontLeftChassisAngularOffset = 0;
+    public static final double kFrontRightChassisAngularOffset = 0;
+    public static final double kBackLeftChassisAngularOffset = 0;
+    public static final double kBackRightChassisAngularOffset = 0;
 
     // SPARK FLEX CAN IDs
-    public static final int kFrontLeftDrivingCanId = 13; //14;
-    public static final int kFrontRightDrivingCanId = 14; //12;
-    public static final int kRearLeftDrivingCanId = 11; //13;
-    public static final int kRearRightDrivingCanId = 12; //11;
+    public static final int kFrontLeftDrivingCanId = 14;
+    public static final int kFrontRightDrivingCanId = 12;
+    public static final int kRearLeftDrivingCanId = 13;
+    public static final int kRearRightDrivingCanId = 11;
 
-    public static final int kFrontLeftTurningCanId = 17; //18;
-    public static final int kFrontRightTurningCanId = 18; //16;
-    public static final int kRearLeftTurningCanId = 15; //17;
-    public static final int kRearRightTurningCanId = 16; //15;
+    public static final int kFrontLeftTurningCanId = 18;
+    public static final int kFrontRightTurningCanId = 16;
+    public static final int kRearLeftTurningCanId = 17;
+    public static final int kRearRightTurningCanId = 15;
 
     public static final boolean kFrontLeftDrivingInverted = false;
     public static final boolean kFrontRightDrivingInverted = false;
     public static final boolean kRearLeftDrivingInverted = false;
     public static final boolean kRearRightDrivingInverted = false;
 
-    public static final boolean kFrontLeftTurningInverted = false;
-    public static final boolean kFrontRightTurningInverted = false;
-    public static final boolean kRearLeftTurningInverted = false;
-    public static final boolean kRearRightTurningInverted = false;
+    public static final boolean kFrontLeftTurningInverted = true;
+    public static final boolean kFrontRightTurningInverted = true;
+    public static final boolean kRearLeftTurningInverted = true;
+    public static final boolean kRearRightTurningInverted = true;
 
-    public static final boolean kFrontLeftTurningEncoderInverted = true;
-    public static final boolean kFrontRightTurningEncoderInverted = true;
-    public static final boolean kRearLeftTurningEncoderInverted = true;
-    public static final boolean kRearRightTurningEncoderInverted = true;
+    public static final boolean kFrontLeftTurningEncoderInverted = false;
+    public static final boolean kFrontRightTurningEncoderInverted = false;
+    public static final boolean kRearLeftTurningEncoderInverted = false;
+    public static final boolean kRearRightTurningEncoderInverted = false;
 
     // Pigeon 2 CAN ID
     public static final int kGyroCanId = 4;

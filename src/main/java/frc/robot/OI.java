@@ -42,7 +42,7 @@ public class OI {
     // Get the deadbanded y speed of the OI
     // This is the left joystick X axis, think field
     public double getYSpeed() {
-        return deadBand(m_driverController.getLeftX());
+        return -deadBand(m_driverController.getLeftX());
     }
 
     // Get the deadbanded rotation speed of the OI
