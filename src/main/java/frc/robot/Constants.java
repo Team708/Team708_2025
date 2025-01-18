@@ -80,6 +80,7 @@ public final class Constants {
     public static final double kFrontRightCanOffset = .05;
     public static final double kRearLeftCanOffset = 0.3;
     public static final double kRearRightCanOffset = .96;
+    
   }
 
   public static final class ModuleConstants {

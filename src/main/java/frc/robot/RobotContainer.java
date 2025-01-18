@@ -5,10 +5,14 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj.XboxController;
-import frc.robot.Constants.OIConstants;
+import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.commands.DriveWithController;
 import frc.robot.subsystems.drive.Drivetrain;
+import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+
+import com.pathplanner.lib.auto.AutoBuilder;
 
 /*
  * This class is where the bulk of the robot should be declared.  Since Command-based is a
@@ -21,22 +25,33 @@ public class RobotContainer {
     private final OI m_oi = new OI();
 
     // The robot's subsystems
-    private final Drivetrain m_drivetrain = new Drivetrain();
+    private final Drivetrain m_drivetrain = new Drivetrain(); // Ask if this should be in the constructor or not.
 
-
-    // The driver's controller
-    XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
+    // Selector for different automonous modes
+    private final SendableChooser<Command> autoChooser;
 
     /**
      * The container for the robot. Contains subsystems, OI devices, and commands.
      */
     public RobotContainer() {
+        
         // Configure the button bindings
         configureButtonBindings();
 
          m_drivetrain
                  .setDefaultCommand(new DriveWithController(m_drivetrain, m_oi::getXSpeed, m_oi::getYSpeed, m_oi::getRotation));
+    
+        // Build an auto chooser. This will use Commands.none() as the default option.
+        autoChooser = AutoBuilder.buildAutoChooser();
+        SmartDashboard.putData("Auto Chooser", autoChooser);
     }
+    public Command getAutonomousCommand() {
+        // This method loads the auto when it is called, however, it is recommended
+        // to first load your paths/autos when code starts, then return the
+        // pre-loaded auto/path
+        return autoChooser.getSelected();
+    }
+    
 
     /**
      * Use this method to define your button->command mappings. Buttons can be

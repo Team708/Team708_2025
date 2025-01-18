@@ -8,7 +8,6 @@ import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.SwerveModulePosition;
 import edu.wpi.first.math.kinematics.SwerveModuleState;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 
 import frc.robot.Constants.ModuleConstants;
 
@@ -51,7 +50,7 @@ public class SwerveModule {
    * Encoder.
    */
   public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset, boolean invertDrivingMotor, boolean invertTurningMotor, boolean invertTurningEncoder) {
-    // Motor and config definitions
+    // Motor and config
     m_drivingSparkFlex = new SparkFlex(drivingCANId, MotorType.kBrushless);
     m_drivingConfig = new SparkFlexConfig();
     m_turningSparkFlex = new SparkFlex(turningCANId, MotorType.kBrushless);
