@@ -163,8 +163,8 @@ public final class Constants {
     public static final double kdrivingPos = 4.0;
 
     //motor IDs
-    public static final int kMasterID = 100;
-    public static final int kSlaveID = 101;
+    public static final int kLeaderCanID = 100;
+    public static final int kFollowerCanID = 101;
 
     //PID Constants
     public static final double kElevatorP = 0.1;
