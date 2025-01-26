@@ -149,24 +149,22 @@ public final class Constants {
 
   public static final class ElevatorConstants
   {
-    //all need to get updated to actual values
-    public static final double kL4pos = 4.0;
-    public static final double kL3pos = 4.0;
-    public static final double kL2pos = 4.0;
-    public static final double kL1pos = 4.0;
+    // Heights
+    public static final double kL0Coral = 0;
+    public static final double kL1Coral = 1;
+    public static final double kL2Coral = 2;
+    public static final double kL3Coral = 3;
+    public static final double kL4Coral = 4;
 
-    public static final double kAlgaeL2pos = 4.0;
-    public static final double kAlgaeL1pos = 4.0;
+    public static final double kL0Algae = 0;
+    public static final double kL1Algae = 1;
+    public static final double kL2Algae = 2;
 
-    public static final double kProcessorPos = 4.0;
-    //normal position to move to when driving
-    public static final double kdrivingPos = 4.0;
-
-    //motor IDs
+    // Motor IDs
     public static final int kLeaderCanID = 100;
     public static final int kFollowerCanID = 101;
 
-    //PID Constants
+    // PID Constants
     public static final double kElevatorP = 0.1;
     public static final double kElevatorI = 0;
     public static final double kElevatorD = 0;
@@ -174,7 +172,7 @@ public final class Constants {
     public static final double kElevatorMinOutput = -1;
     public static final double kElevatorMaxOutput = 1;
 
-    //threshold
+    // Thesholds
     public static final double kDeadBand = 0.1;
   }
 }

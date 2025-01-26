@@ -71,10 +71,6 @@ public class Elevator extends SubsystemBase {
     return m_LeaderEncoder.getPosition();
   }
 
-  public void moveToNormalPos() {
-    m_ElevatorPID.setReference(ElevatorConstants.kdrivingPos, ControlType.kPosition);
-  }
-
   public boolean endCheck(double desiredPos) {
     double difference = desiredPos - this.getCurrentPos();
     if (difference < ElevatorConstants.kDeadBand) {
