@@ -132,6 +132,22 @@ public final class Constants {
     public static final String kCanBusId = "rio";
   }
 
+  public static final class ManipulatorConstants{
+
+    public static int kPivotCANID;
+    public static int kGamePieceCANID;
+    public static boolean kPivotSparkFlexInverted;
+    public static double kPivotEncoderPositionFactor;
+    public static double kPivotEncoderVelocityFactor;
+    public static double kPivotP;
+    public static double kPivotI;
+    public static double kPivotD;
+    public static double kPivotMinOutput;
+    public static double kPivotMaxOutput;
+    public static int kPivotMotorStallLimit;
+    public static IdleMode kPivotMotorIdleMode;
+    
+  }
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
     // Deadband prevent very slight inputs from driving the motor
