@@ -2,6 +2,8 @@ package frc.robot;
 
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.LockWheels;
+import frc.robot.commands.manipulator.PivotToPosition;
+import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
@@ -52,7 +54,9 @@ public class OI {
     }
 
     // Configure non joystick inputs
-    public static void configureButtonBindings(Drivetrain m_drivetrain) {
+    public static void configureButtonBindings(Drivetrain m_drivetrain, Manipulator m_manipulator) {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new LockWheels(m_drivetrain));
+        new JoystickButton(m_driverController, Button.kB.value).whileTrue(new PivotToPosition(m_manipulator, 0));
+        new JoystickButton(m_driverController, Button.kY.value).whileTrue(new PivotToPosition(m_manipulator, Math.PI));
     }
 }

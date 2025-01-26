@@ -1,17 +1,18 @@
 package frc.robot.subsystems;
 
+import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.RelativeEncoder;
-import com.revrobotics.sim.SparkAbsoluteEncoderSim;
-import com.revrobotics.sim.SparkAnalogSensorSim;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkBase.ControlType;
+import com.revrobotics.spark.SparkBase.PersistMode;
+import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
-import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 
 import frc.robot.Constants.ManipulatorConstants;
-
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Manipulator extends SubsystemBase {
@@ -22,11 +23,17 @@ public class Manipulator extends SubsystemBase {
     private final SparkFlex m_gamePieceSparkFlex;
     private final SparkFlexConfig m_gamePieceConfig;
 
-    private final RelativeEncoder m_pivotEncoder;
+    // Encoder
+    private final AbsoluteEncoder m_pivotEncoder;
+    private final RelativeEncoder m_gamePieceEncoder;
 
+    // Closed loop controller
     private final SparkClosedLoopController m_pivotClosedLoopController;
+    private final SparkClosedLoopController m_gamePieceClosedLoopController;
+
     // Insert game piece sensor
 
+    private double m_desiredAngle;
 
     public Manipulator(){
         // Creates motors and configs
@@ -36,57 +43,89 @@ public class Manipulator extends SubsystemBase {
         m_gamePieceConfig = new SparkFlexConfig();
 
         // Creates encoder
-        m_pivotEncoder = m_pivotSparkFlex.getEncoder();
+        m_pivotEncoder = m_pivotSparkFlex.getAbsoluteEncoder();
+        m_gamePieceEncoder = m_gamePieceSparkFlex.getEncoder();
 
         // Creates ClosedLoop Controller
         m_pivotClosedLoopController = m_pivotSparkFlex.getClosedLoopController();
+        m_gamePieceClosedLoopController = m_gamePieceSparkFlex.getClosedLoopController();
 
+        // Determines motor direction
         m_pivotConfig.inverted(ManipulatorConstants.kPivotSparkFlexInverted);
+        m_gamePieceConfig.inverted(ManipulatorConstants.kGamePieceSparkFlexInverted);
 
-        m_pivotConfig.encoder
+        // Encoder config
+        m_pivotConfig.absoluteEncoder
             .positionConversionFactor(ManipulatorConstants.kPivotEncoderPositionFactor)
-            .velocityConversionFactor(ManipulatorConstants.kPivotEncoderVelocityFactor);
+            .velocityConversionFactor(ManipulatorConstants.kPivotEncoderVelocityFactor)
+            .inverted(ManipulatorConstants.kPivotEncoderInverted);
+        m_gamePieceConfig.encoder
+            .positionConversionFactor(ManipulatorConstants.kGamePieceEncoderPositionFactor)
+            .velocityConversionFactor(ManipulatorConstants.kGamePieceEncoderVelocityFactor)
+            .inverted(ManipulatorConstants.kGamePieceEncoderInverted);
 
         // PID controller config
-        m_pivotConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+        m_pivotConfig.closedLoop.feedbackSensor(FeedbackSensor.kAbsoluteEncoder)
             .p(ManipulatorConstants.kPivotP)
             .i(ManipulatorConstants.kPivotI)
             .d(ManipulatorConstants.kPivotD)
             .outputRange(ManipulatorConstants.kPivotMinOutput,
                 ManipulatorConstants.kPivotMaxOutput);
-
-        m_pivotConfig.idleMode(ManipulatorConstants.kPivotMotorIdleMode);
-
-        m_pivotConfig.smartCurrentLimit(ManipulatorConstants.kPivotMotorStallLimit);
-
-    }
-
-    public void pivotToPosition(){
-
-    }
-
-    public void intakeCoral(){
-
-    }
-
-    public void outtakeCoral(){
-
-    }
-
-    public void intakeAlgae(){
-
-    }
-
-    public void outtakeAlgae(){
-
-    }
-
-    public void stopPivotMotor(){
-
-    }
-
-    public void stopGamePieceMotor(){
+        m_gamePieceConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+            .p(ManipulatorConstants.kGamePieceP)
+            .i(ManipulatorConstants.kGamePieceI)
+            .d(ManipulatorConstants.kGamePieceD)
+            .outputRange(ManipulatorConstants.kGamePieceMinOutput,
+                ManipulatorConstants.kGamePieceMaxOutput);
         
+        // Allows sensor to wrap around in a continuous range (can get to 0 and 1)
+        m_pivotConfig.closedLoop.positionWrappingEnabled(ManipulatorConstants.kPivotPositionWrapping)
+            .positionWrappingInputRange(0, 2 * Math.PI);
+
+        // Determines idle mode (coast or brake) and current limit 
+        m_pivotConfig.idleMode(ManipulatorConstants.kPivotMotorIdleMode);
+        m_gamePieceConfig.idleMode(ManipulatorConstants.kGamePieceMotorIdleMode);
+        m_pivotConfig.smartCurrentLimit(ManipulatorConstants.kPivotMotorStallLimit);
+        m_gamePieceConfig.smartCurrentLimit(ManipulatorConstants.kGamePieceMotorStallLimit);
+
+        // Writes config to motor controller
+        m_pivotSparkFlex.configure(m_pivotConfig, ResetMode.kResetSafeParameters , PersistMode.kPersistParameters);
+        m_gamePieceSparkFlex.configure(m_gamePieceConfig, ResetMode.kResetSafeParameters , PersistMode.kPersistParameters);
+    }
+
+    @Override
+    public void periodic(){
+        SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
+        SmartDashboard.putBoolean("Is at desired Angle: ", isAtDesiredAngle());
+    }
+
+    public void pivotToPosition(double desiredAngle){
+        m_desiredAngle = desiredAngle;
+        // Tells closed loop the desired angle and control type
+        m_pivotClosedLoopController.setReference(m_desiredAngle, ControlType.kPosition);
+    }
+
+    public boolean isAtDesiredAngle() {
+        // Determines if the difference between current angle and desired angle is below a set threshold
+        return (Math.abs(m_desiredAngle - m_pivotEncoder.getPosition()) < ManipulatorConstants.kPivotThreshold);
+    }
+
+    public void runGamePiece(double speed){
+        // Tells closed loop the desired angle and control type
+        m_gamePieceClosedLoopController.setReference(speed, ControlType.kVelocity);
+    }
+
+    public void stopGamePiece(){
+        m_gamePieceSparkFlex.stopMotor();
+        // m_gamePieceClosedLoopController.setReference(0, ControlType.kVelocity);
+    }
+
+    public boolean hasCoral(){
+        return false;
+    }
+
+    public boolean hasAlgae(){
+        return false;
     }
 
     // Make function for detecting game pieces

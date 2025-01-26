@@ -8,6 +8,7 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.commands.DriveWithController;
+import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
@@ -25,7 +26,8 @@ public class RobotContainer {
     private final OI m_oi = new OI();
 
     // The robot's subsystems
-    private final Drivetrain m_drivetrain = new Drivetrain(); // Ask if this should be in the constructor or not.
+    private final Drivetrain m_drivetrain = new Drivetrain();
+    private final Manipulator m_manipulator = new Manipulator();
 
     // Selector for different automonous modes
     private final SendableChooser<Command> autoChooser;
@@ -65,6 +67,6 @@ public class RobotContainer {
      * {@link JoystickButton}.
      */
     private void configureButtonBindings() {
-        OI.configureButtonBindings(m_drivetrain);
+        OI.configureButtonBindings(m_drivetrain, m_manipulator);
     }
 }
