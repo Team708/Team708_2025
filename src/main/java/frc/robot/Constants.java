@@ -161,8 +161,8 @@ public final class Constants {
     public static final double kL2Algae = 2;
 
     // Motor IDs
-    public static final int kLeaderCanID = 100;
-    public static final int kFollowerCanID = 101;
+    public static final int kLeaderCanID = 61;
+    public static final int kFollowerCanID = 62;
 
     // PID Constants
     public static final double kElevatorP = 0.1;

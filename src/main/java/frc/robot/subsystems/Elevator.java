@@ -6,6 +6,7 @@ import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkLimitSwitch;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 import com.revrobotics.spark.config.SparkFlexConfig;
@@ -27,6 +28,9 @@ public class Elevator extends SubsystemBase {
 
   // PID Controllers, grab off leader
   private final SparkClosedLoopController m_ElevatorPID;
+
+  // Limit switch
+  private final SparkLimitSwitch m_bottomLimit;
 
   public Elevator() {
     // Setup Motors
@@ -57,6 +61,16 @@ public class Elevator extends SubsystemBase {
 
     m_Leader.configure(m_LeaderConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     m_Follower.configure(m_FollowerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
+    // Define limit switch
+    m_bottomLimit = m_Leader.getReverseLimitSwitch();
+  }
+
+  @Override
+  public void periodic() {
+    if (m_bottomLimit.isPressed()) {
+      m_LeaderEncoder.setPosition(0);
+    }
   }
   
   // Move to position using close loop pid controller
@@ -77,5 +91,4 @@ public class Elevator extends SubsystemBase {
     }
     return false;
   }
-
 }
