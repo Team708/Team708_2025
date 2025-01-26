@@ -16,19 +16,20 @@ import frc.robot.Constants.ElevatorConstants;
 import frc.robot.Constants.ModuleConstants;
 
 public class Elevator extends SubsystemBase {
-  // change names
+  // Motors and configs
   private final SparkFlex m_Leader;
-  private final SparkFlex m_Follower;
   private final SparkFlexConfig m_LeaderConfig;
+  private final SparkFlex m_Follower;
   private final SparkFlexConfig m_FollowerConfig;
 
-  // Encoders, change names
+  // Encoders
   private final RelativeEncoder m_LeaderEncoder;
 
   // PID Controllers, grab off leader
   private final SparkClosedLoopController m_ElevatorPID;
 
   public Elevator() {
+    // Setup Motors
     m_Leader = new SparkFlex(Constants.ElevatorConstants.kLeaderCanID, MotorType.kBrushless);
     m_LeaderConfig = new SparkFlexConfig();
     m_Follower = new SparkFlex(Constants.ElevatorConstants.kFollowerCanID, MotorType.kBrushless);
@@ -57,22 +58,20 @@ public class Elevator extends SubsystemBase {
     m_Leader.configure(m_LeaderConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     m_Follower.configure(m_FollowerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
   }
-
-  // can do this later
-  public void operateByController() {
-    //
+  
+  // Move to position using close loop pid controller
+  public void moveToPosition(double desiredPosition) {
+    m_ElevatorPID.setReference(desiredPosition, ControlType.kPosition);
   }
 
-  public void moveToPos(double desiredPos) {
-    m_ElevatorPID.setReference(desiredPos, ControlType.kPosition);
-  }
-
-  public double getCurrentPos() {
+  // Get current position off encoder
+  public double getCurrentPosition() {
     return m_LeaderEncoder.getPosition();
   }
 
-  public boolean endCheck(double desiredPos) {
-    double difference = desiredPos - this.getCurrentPos();
+  // Check if we've moved to our desired position.
+  public boolean endCheck(double desiredPosition) {
+    double difference = desiredPosition - this.getCurrentPosition();
     if (difference < ElevatorConstants.kDeadBand) {
       return true;
     }

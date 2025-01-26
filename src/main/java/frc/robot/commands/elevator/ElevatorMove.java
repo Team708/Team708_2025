@@ -6,11 +6,11 @@ import frc.robot.subsystems.Elevator;
 public class ElevatorMove extends Command{
     
     private final Elevator m_elevator;
-    private final double m_wantedPos;
+    private final double m_desiredPosition;
 
     public ElevatorMove(Elevator elevator, double wantedPos) {
         this.m_elevator = elevator;
-        this.m_wantedPos = wantedPos;
+        this.m_desiredPosition = wantedPos;
         addRequirements(m_elevator);
     }
 
@@ -21,7 +21,7 @@ public class ElevatorMove extends Command{
 
     @Override
     public void execute() {
-        m_elevator.moveToPos(m_wantedPos);
+        m_elevator.moveToPosition(m_desiredPosition);
     }
 
     @Override
@@ -31,6 +31,6 @@ public class ElevatorMove extends Command{
 
     @Override
     public boolean isFinished() {
-        return m_elevator.endCheck(m_wantedPos);
+        return m_elevator.endCheck(m_desiredPosition);
     }
 }
