@@ -179,6 +179,9 @@ public final class Constants {
     public static double kCoralSpeed = 0.1;
     public static double kAlgaeIntakeSpeed = -0.1;
     public static double kAlgaeOuttakeSpeed = 0.1;
+
+    // Sensor channels
+    public static int kCoralSensorChannel = 0;
   }
 
   public static final class OIConstants {

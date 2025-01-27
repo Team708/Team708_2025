@@ -12,6 +12,7 @@ import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 
 import frc.robot.Constants.ManipulatorConstants;
+import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -26,6 +27,9 @@ public class Manipulator extends SubsystemBase {
     // Encoder
     private final AbsoluteEncoder m_pivotEncoder;
     private final RelativeEncoder m_gamePieceEncoder;
+
+    // Sensors
+    private final DigitalInput m_coralSensor;
 
     // Closed loop controller
     private final SparkClosedLoopController m_pivotClosedLoopController;
@@ -45,6 +49,9 @@ public class Manipulator extends SubsystemBase {
         // Creates encoder
         m_pivotEncoder = m_pivotSparkFlex.getAbsoluteEncoder();
         m_gamePieceEncoder = m_gamePieceSparkFlex.getEncoder();
+
+        // Creates sensors to detect game pieces
+        m_coralSensor = new DigitalInput(ManipulatorConstants.kCoralSensorChannel);
 
         // Creates ClosedLoop Controller
         m_pivotClosedLoopController = m_pivotSparkFlex.getClosedLoopController();
@@ -96,6 +103,7 @@ public class Manipulator extends SubsystemBase {
     public void periodic(){
         SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
         SmartDashboard.putBoolean("Is at desired Angle: ", isAtDesiredAngle());
+        SmartDashboard.putBoolean("Coral Sensor: ", hasCoral());
     }
 
     public void pivotToPosition(double desiredAngle){
@@ -120,7 +128,7 @@ public class Manipulator extends SubsystemBase {
     }
 
     public boolean hasCoral(){
-        return false;
+        return m_coralSensor.get();
     }
 
     public boolean hasAlgae(){
