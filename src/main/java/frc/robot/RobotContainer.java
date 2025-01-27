@@ -8,6 +8,7 @@ import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.commands.DriveWithController;
+import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
@@ -26,6 +27,7 @@ public class RobotContainer {
 
     // The robot's subsystems
     private final Drivetrain m_drivetrain = new Drivetrain(); // Ask if this should be in the constructor or not.
+    private final Climber m_climber = new Climber();
 
     // Selector for different automonous modes
     private final SendableChooser<Command> autoChooser;

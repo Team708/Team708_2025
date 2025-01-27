@@ -132,6 +132,15 @@ public final class Constants {
     public static final String kCanBusId = "rio";
   }
 
+  public static final class ClimberConstants {
+
+    public static int kClimberCANID;
+    public static boolean kClimberInverted;
+    public static IdleMode kClimberIdleMode;
+    public static int kClimberStallLimit;
+
+  }
+
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
     // Deadband prevent very slight inputs from driving the motor
