@@ -30,6 +30,8 @@ public class Manipulator extends SubsystemBase {
 
     // Sensors
     private final DigitalInput m_coralSensor;
+    // Make sensor for reef branch alignment
+    // Make sensor for detecting loaded algae
 
     // Closed loop controller
     private final SparkClosedLoopController m_pivotClosedLoopController;
