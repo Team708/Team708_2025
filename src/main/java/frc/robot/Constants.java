@@ -134,7 +134,7 @@ public final class Constants {
 
   public static final class ManipulatorConstants{
     // CAN IDs
-    public static int kPivotCANID = 60;//31;
+    public static int kPivotCANID = 61;//31;
     public static int kGamePieceCANID = 32;
 
     // Conversion factors

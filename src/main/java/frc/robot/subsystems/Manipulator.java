@@ -61,8 +61,7 @@ public class Manipulator extends SubsystemBase {
             .inverted(ManipulatorConstants.kPivotEncoderInverted);
         m_gamePieceConfig.encoder
             .positionConversionFactor(ManipulatorConstants.kGamePieceEncoderPositionFactor)
-            .velocityConversionFactor(ManipulatorConstants.kGamePieceEncoderVelocityFactor)
-            .inverted(ManipulatorConstants.kGamePieceEncoderInverted);
+            .velocityConversionFactor(ManipulatorConstants.kGamePieceEncoderVelocityFactor);
 
         // PID controller config
         m_pivotConfig.closedLoop.feedbackSensor(FeedbackSensor.kAbsoluteEncoder)
