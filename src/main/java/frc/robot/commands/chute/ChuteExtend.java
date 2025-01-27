@@ -6,7 +6,7 @@ import frc.robot.subsystems.Chute;
 public class ChuteExtend extends Command {
     private final Chute m_chute;
 
-    public void Chute(Chute chute){
+    public ChuteExtend(Chute chute){
         m_chute = chute;
         addRequirements(m_chute);
     }
@@ -18,11 +18,11 @@ public class ChuteExtend extends Command {
 
     @Override
     public void execute(){
-        Chute.extend();
+        m_chute.extend();
     }
 
     @Override
     public boolean isFinished(){
-        return true;
+        return m_chute.isExtended();
     }
 }
