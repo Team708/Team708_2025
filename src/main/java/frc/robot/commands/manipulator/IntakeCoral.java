@@ -2,6 +2,7 @@ package frc.robot.commands.manipulator;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Manipulator;
+import frc.robot.Constants.ManipulatorConstants;
 
 public class IntakeCoral extends Command {
     private final Manipulator m_manipulator;
@@ -18,7 +19,7 @@ public class IntakeCoral extends Command {
 
     @Override
     public void execute(){
-        m_manipulator.runGamePiece();
+        m_manipulator.runGamePiece(ManipulatorConstants.kCoralSpeed);
     }
 
     @Override
