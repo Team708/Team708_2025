@@ -1,12 +1,12 @@
-package frc.robot.commands;
+package frc.robot.commands.climber;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Climber;
 
-public class ClimberExtend extends Command {
+public class ClimberRetract extends Command {
     private final Climber m_climber;
 
-    public ClimberExtend(Climber climber) {
+    public ClimberRetract(Climber climber) {
         m_climber = climber;
         addRequirements(m_climber);
     }
@@ -16,10 +16,11 @@ public class ClimberExtend extends Command {
     }
 
     public void execute() {
-        m_climber.extend();
+        m_climber.retract();
     }
 
     public boolean isFinished() {
-        return m_climber.isExtended();
+        return m_climber.isRetracted();
     }
 }
+
