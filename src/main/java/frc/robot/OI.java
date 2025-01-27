@@ -1,8 +1,8 @@
 package frc.robot;
 
 import frc.robot.Constants.OIConstants;
-import frc.robot.commands.ClimberExtend;
-import frc.robot.commands.ClimberRetract;
+import frc.robot.commands.climber.ClimberExtend;
+import frc.robot.commands.climber.ClimberRetract;
 import frc.robot.commands.LockWheels;
 import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.drive.Drivetrain;
