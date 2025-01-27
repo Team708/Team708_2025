@@ -4,6 +4,7 @@ import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
+import com.revrobotics.spark.SparkLimitSwitch;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
@@ -30,8 +31,8 @@ public class Manipulator extends SubsystemBase {
 
     // Sensors
     private final DigitalInput m_coralSensor;
+    private final SparkLimitSwitch m_algaeLimitSwitch;
     // Make sensor for reef branch alignment
-    // Make sensor for detecting loaded algae
 
     // Closed loop controller
     private final SparkClosedLoopController m_pivotClosedLoopController;
@@ -54,6 +55,7 @@ public class Manipulator extends SubsystemBase {
 
         // Creates sensors to detect game pieces
         m_coralSensor = new DigitalInput(ManipulatorConstants.kCoralSensorChannel);
+        m_algaeLimitSwitch = m_gamePieceSparkFlex.getReverseLimitSwitch(); // Maybe change to foward
 
         // Creates ClosedLoop Controller
         m_pivotClosedLoopController = m_pivotSparkFlex.getClosedLoopController();
@@ -134,7 +136,7 @@ public class Manipulator extends SubsystemBase {
     }
 
     public boolean hasAlgae(){
-        return false;
+        return m_algaeLimitSwitch.isPressed();
     }
 
     // Make function for detecting game pieces
