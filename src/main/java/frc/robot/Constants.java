@@ -177,6 +177,8 @@ public final class Constants {
 
     // Motor speeds
     public static double kCoralSpeed = 0.1;
+    public static double kAlgaeIntakeSpeed = -0.1;
+    public static double kAlgaeOuttakeSpeed = 0.1;
   }
 
   public static final class OIConstants {
