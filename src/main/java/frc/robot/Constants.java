@@ -134,10 +134,15 @@ public final class Constants {
 
   public static final class ClimberConstants {
 
-    public static int kClimberCANID;
-    public static boolean kClimberInverted;
-    public static IdleMode kClimberIdleMode;
-    public static int kClimberStallLimit;
+    // CAN ID
+    public static int kClimberCANID = 51;
+
+    // Determines motor inversion
+    public static boolean kClimberInverted = false;
+
+    // Determines idle mode and current limit
+    public static IdleMode kClimberIdleMode = IdleMode.kBrake;
+    public static int kClimberStallLimit = 40;
 
   }
 
