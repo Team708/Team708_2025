@@ -132,6 +132,36 @@ public final class Constants {
     public static final String kCanBusId = "rio";
   }
 
+  public static final class ChuteConstants{
+    // CAN ID
+    public static int kChuteCANID = 21;
+
+    // Conversion factors
+    public static double kChuteEncoderPositionFactor = 1; // Update when we get gear ratios
+    public static double kChuteEncoderVelocityFactor = kChuteEncoderPositionFactor/60;
+
+    // PID constants
+    public static double kChuteP = 0.01;
+    public static double kChuteI = 0;
+    public static double kChuteD = 0;
+    public static double kChuteMinOutput = -1;
+    public static double kChuteMaxOutput = 1;
+
+    // Determines inversion
+    public static boolean kChuteInverted = false;
+
+    // Determines Idle Mode
+    public static IdleMode kChuteIdleMode = IdleMode.kBrake;
+
+    // DEtermines current limit
+    public static int kChuteStallLimit = 40;
+
+    // Chute positions
+    public static double kChuteExtendedPosition = 0;
+    public static double kChuteRetractedPosition = -100; // Update when we get more info about lead screw
+
+  }
+
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
     // Deadband prevent very slight inputs from driving the motor
@@ -147,3 +177,4 @@ public final class Constants {
     public static final double kFreeSpeedRpm = 6784;
   }
 }
+ 
