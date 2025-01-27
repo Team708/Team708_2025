@@ -67,6 +67,6 @@ public class RobotContainer {
      * {@link JoystickButton}.
      */
     private void configureButtonBindings() {
-        OI.configureButtonBindings(m_drivetrain);
+        OI.configureButtonBindings(m_drivetrain, m_climber);
     }
 }

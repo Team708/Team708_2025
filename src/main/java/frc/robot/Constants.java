@@ -135,7 +135,7 @@ public final class Constants {
   public static final class ClimberConstants {
 
     // CAN ID
-    public static int kClimberCANID = 51;
+    public static int kClimberCANID = 61; // 51;
 
     // Determines motor inversion
     public static boolean kClimberInverted = false;

@@ -1,7 +1,10 @@
 package frc.robot;
 
 import frc.robot.Constants.OIConstants;
+import frc.robot.commands.ClimberExtend;
+import frc.robot.commands.ClimberRetract;
 import frc.robot.commands.LockWheels;
+import frc.robot.subsystems.Climber;
 import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
@@ -52,7 +55,11 @@ public class OI {
     }
 
     // Configure non joystick inputs
-    public static void configureButtonBindings(Drivetrain m_drivetrain) {
+    public static void configureButtonBindings(Drivetrain m_drivetrain, Climber climber) {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new LockWheels(m_drivetrain));
+
+        // Test buttons
+        new JoystickButton(m_driverController, Button.kY.value).whileTrue(new ClimberExtend(climber));
+        new JoystickButton(m_driverController, Button.kB.value).whileTrue(new ClimberRetract(climber));
     }
 }

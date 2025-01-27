@@ -8,7 +8,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkFlexConfig;
 
 import frc.robot.Constants.ClimberConstants;
-
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Climber extends SubsystemBase {
@@ -40,16 +40,20 @@ public class Climber extends SubsystemBase {
         m_climberSparkFlex.configure(m_climberConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
+    public void periodic(){
+        SmartDashboard.putBoolean("Is extended: ", isExtended());
+        SmartDashboard.putBoolean("Is retracted: ", isRetracted());
+    }
+
     public void extend(){
-        m_climberSparkFlex.set(1);
+        m_climberSparkFlex.set(.01);
     }
 
     public void retract(){
-        m_climberSparkFlex.set(-1);
+        m_climberSparkFlex.set(-.01);
     }
 
     public void stopMotor(){
-        // Stops motor
         m_climberSparkFlex.stopMotor();
     }
 

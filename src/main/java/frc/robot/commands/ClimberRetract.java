@@ -22,5 +22,10 @@ public class ClimberRetract extends Command {
     public boolean isFinished() {
         return m_climber.isRetracted();
     }
+
+    @Override
+    public void end(boolean interrupted){
+        m_climber.stopMotor();
+    }
 }
 

@@ -22,4 +22,9 @@ public class ClimberExtend extends Command {
     public boolean isFinished() {
         return m_climber.isExtended();
     }
+
+    @Override
+    public void end(boolean interrupted){
+        m_climber.stopMotor();
+    }
 }
