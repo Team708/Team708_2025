@@ -19,7 +19,7 @@ public class OuttakeCoral extends Command {
 
     @Override
     public void execute(){
-        m_manipulator.runGamePiece(ManipulatorConstants.kCoralSpeed);
+        m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeed);
     }
 
     @Override

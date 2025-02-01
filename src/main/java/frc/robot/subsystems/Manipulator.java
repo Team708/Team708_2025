@@ -42,11 +42,11 @@ public class Manipulator extends SubsystemBase {
 
     private double m_desiredAngle;
 
-    public Manipulator(){
+    public Manipulator() {
         // Creates motors and configs
-        m_pivotSparkFlex = new SparkFlex(ManipulatorConstants.kPivotCANID, MotorType.kBrushless);
+        m_pivotSparkFlex = new SparkFlex(ManipulatorConstants.kPivotCanId, MotorType.kBrushless);
         m_pivotConfig = new SparkFlexConfig();
-        m_gamePieceSparkFlex = new SparkFlex(ManipulatorConstants.kGamePieceCANID, MotorType.kBrushless);
+        m_gamePieceSparkFlex = new SparkFlex(ManipulatorConstants.kGamePieceCanId, MotorType.kBrushless);
         m_gamePieceConfig = new SparkFlexConfig();
 
         // Creates encoder
@@ -67,53 +67,69 @@ public class Manipulator extends SubsystemBase {
 
         // Encoder config
         m_pivotConfig.absoluteEncoder
-            .positionConversionFactor(ManipulatorConstants.kPivotEncoderPositionFactor)
-            .velocityConversionFactor(ManipulatorConstants.kPivotEncoderVelocityFactor)
-            .inverted(ManipulatorConstants.kPivotEncoderInverted);
+                .positionConversionFactor(ManipulatorConstants.kPivotEncoderPositionFactor)
+                .velocityConversionFactor(ManipulatorConstants.kPivotEncoderVelocityFactor)
+                .inverted(ManipulatorConstants.kPivotEncoderInverted);
         m_gamePieceConfig.encoder
-            .positionConversionFactor(ManipulatorConstants.kGamePieceEncoderPositionFactor)
-            .velocityConversionFactor(ManipulatorConstants.kGamePieceEncoderVelocityFactor);
+                .positionConversionFactor(ManipulatorConstants.kGamePieceEncoderPositionFactor)
+                .velocityConversionFactor(ManipulatorConstants.kGamePieceEncoderVelocityFactor);
 
         // PID controller config
         m_pivotConfig.closedLoop.feedbackSensor(FeedbackSensor.kAbsoluteEncoder)
-            .p(ManipulatorConstants.kPivotP)
-            .i(ManipulatorConstants.kPivotI)
-            .d(ManipulatorConstants.kPivotD)
-            .outputRange(ManipulatorConstants.kPivotMinOutput,
-                ManipulatorConstants.kPivotMaxOutput);
+                .p(ManipulatorConstants.kPivotP)
+                .i(ManipulatorConstants.kPivotI)
+                .d(ManipulatorConstants.kPivotD)
+                .outputRange(ManipulatorConstants.kPivotMinOutput,
+                        ManipulatorConstants.kPivotMaxOutput);
         m_gamePieceConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-            .p(ManipulatorConstants.kGamePieceP)
-            .i(ManipulatorConstants.kGamePieceI)
-            .d(ManipulatorConstants.kGamePieceD)
-            .outputRange(ManipulatorConstants.kGamePieceMinOutput,
-                ManipulatorConstants.kGamePieceMaxOutput);
-        
+                .p(ManipulatorConstants.kGamePieceP)
+                .i(ManipulatorConstants.kGamePieceI)
+                .d(ManipulatorConstants.kGamePieceD)
+                .outputRange(ManipulatorConstants.kGamePieceMinOutput,
+                        ManipulatorConstants.kGamePieceMaxOutput);
+
         // Allows sensor to wrap around in a continuous range (can get to 0 and 1)
         m_pivotConfig.closedLoop.positionWrappingEnabled(ManipulatorConstants.kPivotPositionWrapping)
-            .positionWrappingInputRange(0, 2 * Math.PI);
+                .positionWrappingInputRange(0, 2 * Math.PI);
 
-        // Determines idle mode (coast or brake) and current limit 
+        // Determines idle mode (coast or brake) and current limit
         m_pivotConfig.idleMode(ManipulatorConstants.kPivotMotorIdleMode);
         m_gamePieceConfig.idleMode(ManipulatorConstants.kGamePieceMotorIdleMode);
         m_pivotConfig.smartCurrentLimit(ManipulatorConstants.kPivotMotorStallLimit);
         m_gamePieceConfig.smartCurrentLimit(ManipulatorConstants.kGamePieceMotorStallLimit);
 
         // Writes config to motor controller
-        m_pivotSparkFlex.configure(m_pivotConfig, ResetMode.kResetSafeParameters , PersistMode.kPersistParameters);
-        m_gamePieceSparkFlex.configure(m_gamePieceConfig, ResetMode.kResetSafeParameters , PersistMode.kPersistParameters);
+        m_pivotSparkFlex.configure(m_pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        m_gamePieceSparkFlex.configure(m_gamePieceConfig, ResetMode.kResetSafeParameters,
+                PersistMode.kPersistParameters);
     }
 
     @Override
-    public void periodic(){
+    public void periodic() {
         SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
         SmartDashboard.putBoolean("Is at desired Angle: ", isAtDesiredAngle());
         SmartDashboard.putBoolean("Coral Sensor: ", hasCoral());
     }
 
-    public void pivotToPosition(double desiredAngle){
+    public void pivotToPosition(double desiredAngle) {
         m_desiredAngle = desiredAngle;
         // Tells closed loop the desired angle and control type
         m_pivotClosedLoopController.setReference(m_desiredAngle, ControlType.kPosition);
+    }
+
+    /**
+     * @param velocity The target velocity of the motor holding the game pieces. (To
+     *                 Do) Add which unit the encoder
+     *                 measures for velocity.
+     */
+    public void runGamePieceMotor(double velocity) {
+        // Tells closed loop the desired angle and control type
+        m_gamePieceClosedLoopController.setReference(velocity, ControlType.kVelocity);
+    }
+
+    public void stopGamePiece() {
+        // Stops the setReference method for closedLoopControllers as well
+        m_gamePieceSparkFlex.stopMotor();
     }
 
     public boolean isAtDesiredAngle() {
@@ -121,23 +137,11 @@ public class Manipulator extends SubsystemBase {
         return (Math.abs(m_desiredAngle - m_pivotEncoder.getPosition()) < ManipulatorConstants.kPivotThreshold);
     }
 
-    public void runGamePiece(double speed){
-        // Tells closed loop the desired angle and control type
-        m_gamePieceClosedLoopController.setReference(speed, ControlType.kVelocity);
-    }
-
-    public void stopGamePiece(){
-        m_gamePieceSparkFlex.stopMotor();
-        // m_gamePieceClosedLoopController.setReference(0, ControlType.kVelocity);
-    }
-
-    public boolean hasCoral(){
+    public boolean hasCoral() {
         return m_coralSensor.get();
     }
 
-    public boolean hasAlgae(){
+    public boolean hasAlgae() {
         return m_algaeLimitSwitch.isPressed();
     }
-
-    // Make function for detecting game pieces
 }
