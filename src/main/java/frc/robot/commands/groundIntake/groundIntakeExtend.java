@@ -26,7 +26,7 @@ public class GroundIntakeExtend extends Command {
             m_groundIntake.extend();
         }
         else {
-            m_groundIntake.stopMotor();
+            m_groundIntake.stopExtensionMotor();
         }
     }
 

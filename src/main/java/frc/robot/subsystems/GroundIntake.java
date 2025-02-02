@@ -88,12 +88,17 @@ public class GroundIntake extends SubsystemBase {
         m_extensionClosedLoopController.setReference(GroundIntakeConstants.kMaxRetraction, ControlType.kPosition);
     }
 
-    public void stopMotor(){
+    public void stopExtensionMotor(){
         // Stops motor and closed loop
         m_extensionSparkFlex.stopMotor();
     }
 
-    public void intake(){
+    public void stopIntakeMotor(){
+        // Stops motor and closed loop
+        m_intakeSparkMax.stopMotor();
+    }
+
+    public void intakeAlgae(){
         m_extensionSparkFlex.set(GroundIntakeConstants.kIntakeSpeed);
     }
 

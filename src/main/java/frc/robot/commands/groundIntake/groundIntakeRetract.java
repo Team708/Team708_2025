@@ -25,7 +25,7 @@ public class GroundIntakeRetract extends Command {
             m_groundIntake.retract();
         }
         else {
-            m_groundIntake.stopMotor();
+            m_groundIntake.stopExtensionMotor();
         }
     }
 
