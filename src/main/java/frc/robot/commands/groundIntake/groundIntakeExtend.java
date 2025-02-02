@@ -4,11 +4,11 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.GroundIntake;
 
-public class groundIntakeExtend extends Command {
+public class GroundIntakeExtend extends Command {
     private final GroundIntake m_groundIntake;
     private final Elevator m_elevator;
     
-    public groundIntakeExtend(GroundIntake groundIntake, Elevator elevator){
+    public GroundIntakeExtend(GroundIntake groundIntake, Elevator elevator){
         m_groundIntake = groundIntake;
         m_elevator = elevator;
 
