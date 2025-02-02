@@ -176,5 +176,34 @@ public final class Constants {
   public static final class NeoMotorConstants {
     public static final double kFreeSpeedRpm = 6784;
   }
+
+  public static final class ElevatorConstants
+  {
+    // Heights
+    public static final double kL0Coral = 0;
+    public static final double kL1Coral = 1;
+    public static final double kL2Coral = 2;
+    public static final double kL3Coral = 3;
+    public static final double kL4Coral = 4;
+
+    public static final double kL0Algae = 0;
+    public static final double kL1Algae = 1;
+    public static final double kL2Algae = 2;
+
+    // Motor IDs
+    public static final int kLeaderCanID = 61;
+    public static final int kFollowerCanID = 62;
+
+    // PID Constants
+    public static final double kElevatorP = 0.1;
+    public static final double kElevatorI = 0;
+    public static final double kElevatorD = 0;
+    public static final double kElevatorFF = 0.2850;
+    public static final double kElevatorMinOutput = -1;
+    public static final double kElevatorMaxOutput = 1;
+
+    // Thesholds
+    public static final double kDeadBand = 0.1;
+  }
 }
  
