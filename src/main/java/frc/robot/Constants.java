@@ -160,6 +160,9 @@ public final class Constants {
     public static final double kL1Algae = 1;
     public static final double kL2Algae = 2;
 
+    // Max height of danger zone
+    public static double kDangerZone = 5; // TODO Update when we get the elevator
+
   }
 
   public static final class ManipulatorConstants {
@@ -214,6 +217,41 @@ public final class Constants {
     public static int kCoralSensorChannel = 0;
   }
 
+  public static final class GroundIntakeConstants {
+    // CAN IDs
+    public static int kExtensionCanId = 41;
+    public static int kIntakeCanId = 42;
+
+    // Conversion factor
+    public static double kExtensionEncoderPositionFactor = 1; // Update when we get gear ratios
+    public static double kExtensionEncoderVelocityFactor = kExtensionEncoderPositionFactor/60;
+
+    // PID values
+    public static double kExtensionP = 0.01;
+    public static double kExtensionI = 1;
+    public static double kExtensionD = 1;
+    public static double kExtensionMinOutput = -1;
+    public static double kExtensionMaxOutput = 1;
+
+    // Determines inversions
+    public static boolean kExtensionInverted = false;
+    public static boolean kIntakeInverted = false;
+
+    // Determines idle mode and current limit
+    public static IdleMode kExtensionIdleMode = IdleMode.kBrake;
+    public static IdleMode kIntakeIdleMode = IdleMode.kCoast;
+    public static int kExtensionStallLimit = 40;
+    public static int kIntakeStallLimit = 40;
+
+    // The positions for extending and retracting
+    public static double kMaxExtension = 1; // Placeholder values, update later
+    public static double kMaxRetraction = 0; // ^^^
+
+    // The speed of the intake
+    public static double kIntakeSpeed = 0.1; // TODO change direction after we get the ground intake
+
+  }
+
   public static final class ChuteConstants {
     // CAN ID
     public static int kChuteCANID = 51;
@@ -254,6 +292,10 @@ public final class Constants {
     // Determines idle mode and current limit
     public static IdleMode kClimberIdleMode = IdleMode.kBrake;
     public static int kClimberStallLimit = 40;
+
+    // The climber extending and retracting speeds
+    public static double kExtendSpeed = 0.1;
+    public static double kRetractSpeed = -0.1;
   }
 
   public static final class OIConstants {

@@ -91,4 +91,9 @@ public class Elevator extends SubsystemBase {
     }
     return false;
   }
+
+  // Checks if manipulator is in the danger zone
+  public boolean isSafe(){
+    return (getCurrentPosition() > ElevatorConstants.kDangerZone);
+  }
 }

@@ -2,11 +2,12 @@ package frc.robot;
 
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.LockWheels;
-import frc.robot.subsystems.Chute;
-import frc.robot.subsystems.Climber;
+import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
-import frc.robot.subsystems.drive.Drivetrain;
+import frc.robot.subsystems.GroundIntake;
+import frc.robot.subsystems.Chute;
+import frc.robot.subsystems.Climber;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
@@ -17,8 +18,7 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 public class OI {
     private final static XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
 
-
-    public OI () {
+    public OI() {
 
     }
 
@@ -31,8 +31,7 @@ public class OI {
     private static double deadBand(double input) {
         if (Math.abs(input) > Math.abs(OIConstants.kDriveDeadband)) {
             return input;
-        }
-        else {
+        } else {
             return 0.0;
         }
     }
@@ -56,7 +55,13 @@ public class OI {
     }
 
     // Configure non joystick inputs
-    public static void configureButtonBindings(Drivetrain drivetrain,Elevator elevator, Manipulator manipulator, Chute chute, Climber climber) {
+    public static void configureButtonBindings(
+            Drivetrain drivetrain,
+            Elevator elevator,
+            Manipulator manipulator,
+            GroundIntake groundIntake,
+            Chute chute,
+            Climber climber) {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new LockWheels(drivetrain));
     }
 }

@@ -48,11 +48,11 @@ public class Climber extends SubsystemBase {
     }
 
     public void extend(){
-        m_climberSparkFlex.set(.01);
+        m_climberSparkFlex.set(ClimberConstants.kExtendSpeed);
     }
 
     public void retract(){
-        m_climberSparkFlex.set(-.01);
+        m_climberSparkFlex.set(ClimberConstants.kRetractSpeed);
     }
 
     public void stopMotor(){
