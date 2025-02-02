@@ -9,6 +9,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.commands.DriveWithController;
 import frc.robot.subsystems.Climber;
+import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
@@ -28,6 +29,7 @@ public class RobotContainer {
     // The robot's subsystems
     private final Drivetrain m_drivetrain = new Drivetrain(); // Ask if this should be in the constructor or not.
     private final Climber m_climber = new Climber();
+    private final Manipulator m_manipulator = new Manipulator();
 
     // Selector for different automonous modes
     private final SendableChooser<Command> autoChooser;
@@ -36,18 +38,18 @@ public class RobotContainer {
      * The container for the robot. Contains subsystems, OI devices, and commands.
      */
     public RobotContainer() {
-        
+
         // Configure the button bindings
         configureButtonBindings();
 
          m_drivetrain
                  .setDefaultCommand(new DriveWithController(m_drivetrain, m_oi::getXSpeed, m_oi::getYSpeed, m_oi::getRotation));
-    
+
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
         SmartDashboard.putData("Auto Chooser", autoChooser);
     }
-    
+
     public Command getAutonomousCommand() {
         // This method loads the auto when it is called, however, it is recommended
         // to first load your paths/autos when code starts, then return the
@@ -55,7 +57,7 @@ public class RobotContainer {
         System.out.println(autoChooser.getSelected().getName());
         return autoChooser.getSelected();
     }
-    
+
 
     /**
      * Use this method to define your button->command mappings. Buttons can be
@@ -67,6 +69,6 @@ public class RobotContainer {
      * {@link JoystickButton}.
      */
     private void configureButtonBindings() {
-        OI.configureButtonBindings(m_drivetrain, m_climber);
+        OI.configureButtonBindings(m_drivetrain, m_climber, m_manipulator);
     }
 }

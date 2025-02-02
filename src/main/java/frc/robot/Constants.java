@@ -173,6 +173,58 @@ public final class Constants {
     public static int kClimberStallLimit = 40;
   }
 
+  public static final class ManipulatorConstants{
+    // CAN IDs
+    public static int kPivotCanId = 61;//31;
+    public static int kGamePieceCanId = 32;
+
+    // Conversion factors
+    public static double kPivotEncoderPositionFactor = 2 * Math.PI;
+    public static double kPivotEncoderVelocityFactor = kPivotEncoderPositionFactor/60;
+    public static double kGamePieceEncoderPositionFactor = 1; //change once we get gear ratios
+    public static double kGamePieceEncoderVelocityFactor = kGamePieceEncoderPositionFactor/60;
+
+    // PID values
+    public static double kPivotP = 0.01;
+    public static double kPivotI = 0;
+    public static double kPivotD = 0;
+    public static double kPivotMinOutput = -1;
+    public static double kPivotMaxOutput = 1;
+    public static double kGamePieceP = 0.01;
+    public static double kGamePieceI = 0;
+    public static double kGamePieceD = 0;
+    public static double kGamePieceMinOutput = -1;
+    public static double kGamePieceMaxOutput = 1;
+
+    // Current limit
+    public static int kPivotMotorStallLimit = 40;
+    public static int kGamePieceMotorStallLimit = 40;
+
+    // Idle mode
+    public static IdleMode kPivotMotorIdleMode = IdleMode.kBrake;
+    public static IdleMode kGamePieceMotorIdleMode = IdleMode.kBrake;
+
+    // Determines inversions
+    public static boolean kPivotSparkFlexInverted = false;
+    public static boolean kGamePieceSparkFlexInverted = false;
+    public static boolean kPivotEncoderInverted = false;
+    public static boolean kGamePieceEncoderInverted = false;
+
+    // Determines threshold of pivot motor encoder
+    public static double kPivotThreshold = .01;
+
+    // Allows for sensor to read in a continuous range
+    public static boolean kPivotPositionWrapping = true;
+
+    // Motor speeds
+    public static double kCoralSpeed = 0.1;
+    public static double kAlgaeIntakeSpeed = -0.1;
+    public static double kAlgaeOuttakeSpeed = 0.1;
+
+    // Sensor channels
+    public static int kCoralSensorChannel = 0;
+  }
+
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
     // Deadband prevent very slight inputs from driving the motor
