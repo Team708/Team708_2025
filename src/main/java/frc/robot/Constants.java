@@ -80,7 +80,7 @@ public final class Constants {
     public static final double kFrontRightCanOffset = .05;
     public static final double kRearLeftCanOffset = 0.3;
     public static final double kRearRightCanOffset = .96;
-    
+
   }
 
   public static final class ModuleConstants {
@@ -160,6 +160,17 @@ public final class Constants {
     public static double kChuteExtendedPosition = 0;
     public static double kChuteRetractedPosition = -100; // Update when we get more info about lead screw
 
+  public static final class ClimberConstants {
+
+    // CAN ID
+    public static int kClimberCANID = 61; // 51;
+
+    // Determines motor inversion
+    public static boolean kClimberInverted = false;
+
+    // Determines idle mode and current limit
+    public static IdleMode kClimberIdleMode = IdleMode.kBrake;
+    public static int kClimberStallLimit = 40;
   }
 
   public static final class OIConstants {
@@ -206,4 +217,3 @@ public final class Constants {
     public static final double kDeadBand = 0.1;
   }
 }
- 
