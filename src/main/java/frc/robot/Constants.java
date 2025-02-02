@@ -159,6 +159,7 @@ public final class Constants {
     // Chute positions
     public static double kChuteExtendedPosition = 0;
     public static double kChuteRetractedPosition = -100; // Update when we get more info about lead screw
+  }
 
   public static final class ClimberConstants {
 
