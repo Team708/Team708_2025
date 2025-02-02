@@ -24,8 +24,9 @@ public class Climber extends SubsystemBase {
         m_climberConfig = new SparkFlexConfig();
 
         // Creates limit switches
-        m_extendLimitSwitch = m_climberSparkFlex.getForwardLimitSwitch(); // Find correct directions after tesing
-        m_retractLimitSwitch = m_climberSparkFlex.getReverseLimitSwitch(); //^^^
+        // TODO Find correct directions after testing, for both
+        m_extendLimitSwitch = m_climberSparkFlex.getForwardLimitSwitch(); 
+        m_retractLimitSwitch = m_climberSparkFlex.getReverseLimitSwitch(); 
 
         // Determines motor inversion
         m_climberConfig.inverted(ClimberConstants.kClimberInverted);
@@ -41,6 +42,7 @@ public class Climber extends SubsystemBase {
     }
 
     public void periodic(){
+        // Shows current state of climber
         SmartDashboard.putBoolean("Is extended: ", isExtended());
         SmartDashboard.putBoolean("Is retracted: ", isRetracted());
     }
