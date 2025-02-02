@@ -6,29 +6,29 @@ import frc.robot.Constants.ManipulatorConstants;
 
 public class IntakeAlgae extends Command {
     private final Manipulator m_manipulator;
-    
-    public IntakeAlgae(Manipulator manipulator){
+
+    public IntakeAlgae(Manipulator manipulator) {
         m_manipulator = manipulator;
         addRequirements(m_manipulator);
     }
 
     @Override
-    public void initialize(){
+    public void initialize() {
 
     }
 
     @Override
-    public void execute(){
+    public void execute() {
         m_manipulator.runGamePieceMotor(ManipulatorConstants.kAlgaeIntakeSpeed);
     }
 
     @Override
-    public boolean isFinished(){
+    public boolean isFinished() {
         return m_manipulator.hasAlgae();
     }
 
     @Override
-    public void end(boolean interrupted){
+    public void end(boolean interrupted) {
         m_manipulator.stopGamePiece();
     }
 

@@ -6,29 +6,29 @@ import frc.robot.Constants.ManipulatorConstants;
 
 public class IntakeCoral extends Command {
     private final Manipulator m_manipulator;
-    
-    public IntakeCoral(Manipulator manipulator){
+
+    public IntakeCoral(Manipulator manipulator) {
         m_manipulator = manipulator;
         addRequirements(m_manipulator);
     }
 
     @Override
-    public void initialize(){
+    public void initialize() {
 
     }
 
     @Override
-    public void execute(){
+    public void execute() {
         m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeed);
     }
 
     @Override
-    public boolean isFinished(){
+    public boolean isFinished() {
         return m_manipulator.hasCoral();
     }
 
     @Override
-    public void end(boolean interrupted){
+    public void end(boolean interrupted) {
         m_manipulator.stopGamePiece();
     }
 

@@ -72,7 +72,7 @@ public class Elevator extends SubsystemBase {
       m_LeaderEncoder.setPosition(0);
     }
   }
-  
+
   // Move to position using close loop pid controller
   public void moveToPosition(double desiredPosition) {
     m_ElevatorPID.setReference(desiredPosition, ControlType.kPosition);
@@ -93,7 +93,7 @@ public class Elevator extends SubsystemBase {
   }
 
   // Checks if manipulator is in the danger zone
-  public boolean isSafe(){
+  public boolean isSafe() {
     return (getCurrentPosition() > ElevatorConstants.kDangerZone);
   }
 }

@@ -6,23 +6,23 @@ import frc.robot.subsystems.Chute;
 public class ChuteRetract extends Command {
     private final Chute m_chute;
 
-    public ChuteRetract(Chute chute){
+    public ChuteRetract(Chute chute) {
         m_chute = chute;
         addRequirements(m_chute);
     }
 
     @Override
-    public void initialize(){
+    public void initialize() {
 
     }
 
     @Override
-    public void execute(){
+    public void execute() {
         m_chute.retract();
     }
 
     @Override
-    public boolean isFinished(){
+    public boolean isFinished() {
         return m_chute.isRetracted();
     }
 }

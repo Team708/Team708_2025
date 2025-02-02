@@ -17,16 +17,15 @@ public class Climber extends SubsystemBase {
     private final SparkLimitSwitch m_extendLimitSwitch;
     private final SparkLimitSwitch m_retractLimitSwitch;
 
-
-    public Climber(){
+    public Climber() {
         // Creates motor and config
         m_climberSparkFlex = new SparkFlex(ClimberConstants.kClimberCANID, MotorType.kBrushless);
         m_climberConfig = new SparkFlexConfig();
 
         // Creates limit switches
         // TODO Find correct directions after testing, for both
-        m_extendLimitSwitch = m_climberSparkFlex.getForwardLimitSwitch(); 
-        m_retractLimitSwitch = m_climberSparkFlex.getReverseLimitSwitch(); 
+        m_extendLimitSwitch = m_climberSparkFlex.getForwardLimitSwitch();
+        m_retractLimitSwitch = m_climberSparkFlex.getReverseLimitSwitch();
 
         // Determines motor inversion
         m_climberConfig.inverted(ClimberConstants.kClimberInverted);
@@ -41,29 +40,29 @@ public class Climber extends SubsystemBase {
         m_climberSparkFlex.configure(m_climberConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
-    public void periodic(){
+    public void periodic() {
         // Shows current state of climber
         SmartDashboard.putBoolean("Is extended: ", isExtended());
         SmartDashboard.putBoolean("Is retracted: ", isRetracted());
     }
 
-    public void extend(){
+    public void extend() {
         m_climberSparkFlex.set(ClimberConstants.kExtendSpeed);
     }
 
-    public void retract(){
+    public void retract() {
         m_climberSparkFlex.set(ClimberConstants.kRetractSpeed);
     }
 
-    public void stopMotor(){
+    public void stopMotor() {
         m_climberSparkFlex.stopMotor();
     }
 
-    public boolean isExtended(){
+    public boolean isExtended() {
         return m_extendLimitSwitch.isPressed();
     }
 
-    public boolean isRetracted(){
+    public boolean isRetracted() {
         return m_retractLimitSwitch.isPressed();
     }
 }

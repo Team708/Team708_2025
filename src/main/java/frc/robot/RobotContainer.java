@@ -36,7 +36,6 @@ public class RobotContainer {
     private final GroundIntake m_groundIntake = new GroundIntake();
     private final Chute m_chute = new Chute();
     private final Climber m_climber = new Climber();
-    
 
     // Selector for different automonous modes
     private final SendableChooser<Command> autoChooser;
@@ -49,8 +48,9 @@ public class RobotContainer {
         // Configure the button bindings
         configureButtonBindings();
 
-         m_drivetrain
-                 .setDefaultCommand(new DriveWithController(m_drivetrain, m_oi::getXSpeed, m_oi::getYSpeed, m_oi::getRotation));
+        m_drivetrain
+                .setDefaultCommand(
+                        new DriveWithController(m_drivetrain, m_oi::getXSpeed, m_oi::getYSpeed, m_oi::getRotation));
 
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
@@ -64,7 +64,6 @@ public class RobotContainer {
         System.out.println(autoChooser.getSelected().getName());
         return autoChooser.getSelected();
     }
-
 
     /**
      * Use this method to define your button->command mappings. Buttons can be

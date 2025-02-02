@@ -309,6 +309,7 @@ public class Drivetrain extends SubsystemBase {
    * correct ModuleState calcuation
    */
   public double getAngle() {
-    return -m_gyro.getYaw().getValueAsDouble(); // Direction was reversed compared to the normal settings for                                                // ModuleState calcuations
+    return -m_gyro.getYaw().getValueAsDouble(); // Direction was reversed compared to the normal settings for //
+                                                // ModuleState calcuations
   }
 }

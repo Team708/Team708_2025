@@ -224,7 +224,7 @@ public final class Constants {
 
     // Conversion factor
     public static double kExtensionEncoderPositionFactor = 1; // Update when we get gear ratios
-    public static double kExtensionEncoderVelocityFactor = kExtensionEncoderPositionFactor/60;
+    public static double kExtensionEncoderVelocityFactor = kExtensionEncoderPositionFactor / 60;
 
     // PID values
     public static double kExtensionP = 0.01;

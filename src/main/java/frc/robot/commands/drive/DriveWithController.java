@@ -12,7 +12,8 @@ public class DriveWithController extends Command {
     private final Supplier<Double> m_ySpeed;
     private final Supplier<Double> m_rotation;
 
-    public DriveWithController(Drivetrain driveTrain, Supplier<Double> xSpeed, Supplier<Double> ySpeed, Supplier<Double> rotation) {
+    public DriveWithController(Drivetrain driveTrain, Supplier<Double> xSpeed, Supplier<Double> ySpeed,
+            Supplier<Double> rotation) {
         this.m_drivetrain = driveTrain;
         m_xSpeed = xSpeed;
         m_ySpeed = ySpeed;

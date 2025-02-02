@@ -133,7 +133,8 @@ public class Manipulator extends SubsystemBase {
     }
 
     public boolean isAtDesiredAngle() {
-        // Determines if the difference between current angle and desired angle is below a set threshold
+        // Determines if the difference between current angle and desired angle is below
+        // a set threshold
         return (Math.abs(m_desiredAngle - m_pivotEncoder.getPosition()) < ManipulatorConstants.kPivotThreshold);
     }
 

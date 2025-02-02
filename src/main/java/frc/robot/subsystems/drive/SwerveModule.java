@@ -49,7 +49,8 @@ public class SwerveModule {
    * MAXSwerve Module built with NEOs, SPARKS MAX, and a Through Bore
    * Encoder.
    */
-  public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset, boolean invertDrivingMotor, boolean invertTurningMotor, boolean invertTurningEncoder) {
+  public SwerveModule(int drivingCANId, int turningCANId, double turningCANCoderOffset, boolean invertDrivingMotor,
+      boolean invertTurningMotor, boolean invertTurningEncoder) {
     // Motor and config
     m_drivingSparkFlex = new SparkFlex(drivingCANId, MotorType.kBrushless);
     m_drivingConfig = new SparkFlexConfig();
@@ -104,7 +105,6 @@ public class SwerveModule {
         .inverted(invertTurningEncoder);
     // .zeroOffset(turningCANCoderOffset);
 
-
     // Write configs
     m_drivingSparkFlex.configure(m_drivingConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     m_turningSparkFlex.configure(m_turningConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
@@ -148,7 +148,8 @@ public class SwerveModule {
     // Apply chassis angular offset to the desired state.
     SwerveModuleState correctedDesiredState = new SwerveModuleState();
     correctedDesiredState.speedMetersPerSecond = desiredState.speedMetersPerSecond;
-    //correctedDesiredState.angle = desiredState.angle.plus(Rotation2d.fromRadians(m_chassisAngularOffset));
+    // correctedDesiredState.angle =
+    // desiredState.angle.plus(Rotation2d.fromRadians(m_chassisAngularOffset));
     correctedDesiredState.angle = desiredState.angle;
 
     // Optimize the reference state to avoid spinning further than 90 degrees.

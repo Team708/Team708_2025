@@ -3,8 +3,8 @@ package frc.robot.commands.elevator;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Elevator;
 
-public class MoveElevator extends Command{
-    
+public class MoveElevator extends Command {
+
     private final Elevator m_elevator;
     private final double m_desiredPosition;
 
@@ -25,8 +25,8 @@ public class MoveElevator extends Command{
     }
 
     @Override
-    public void end (boolean interrupted) {
-        
+    public void end(boolean interrupted) {
+
     }
 
     @Override

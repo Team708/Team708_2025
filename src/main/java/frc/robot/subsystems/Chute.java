@@ -23,32 +23,32 @@ public class Chute extends SubsystemBase {
     private final SparkLimitSwitch m_retractLimitSwitch;
     private final SparkClosedLoopController m_chuteClosedLoopController;
 
-    public Chute(){
+    public Chute() {
         // Creates motor and config
         m_chuteSparkFlex = new SparkFlex(ChuteConstants.kChuteCANID, MotorType.kBrushless);
         m_chuteConfig = new SparkFlexConfig();
 
-        //Creates encoder
+        // Creates encoder
         m_chuteEncoder = m_chuteSparkFlex.getEncoder();
 
         // Creates limit switches
         m_extendLimitSwitch = m_chuteSparkFlex.getForwardLimitSwitch(); // Find correct directions after tesing
-        m_retractLimitSwitch = m_chuteSparkFlex.getReverseLimitSwitch(); //^^^
+        m_retractLimitSwitch = m_chuteSparkFlex.getReverseLimitSwitch(); // ^^^
 
         // Creates closed loop controller
         m_chuteClosedLoopController = m_chuteSparkFlex.getClosedLoopController();
 
         // Applies position and conversion factors
         m_chuteConfig.encoder
-        .positionConversionFactor(ChuteConstants.kChuteEncoderPositionFactor)
-        .velocityConversionFactor(ChuteConstants.kChuteEncoderVelocityFactor);
+                .positionConversionFactor(ChuteConstants.kChuteEncoderPositionFactor)
+                .velocityConversionFactor(ChuteConstants.kChuteEncoderVelocityFactor);
 
         // Sets PID gains for motor
         m_chuteConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-        .p(ChuteConstants.kChuteP)
-        .i(ChuteConstants.kChuteI)
-        .d(ChuteConstants.kChuteD)
-        .outputRange(ChuteConstants.kChuteMinOutput, ChuteConstants.kChuteMaxOutput);
+                .p(ChuteConstants.kChuteP)
+                .i(ChuteConstants.kChuteI)
+                .d(ChuteConstants.kChuteD)
+                .outputRange(ChuteConstants.kChuteMinOutput, ChuteConstants.kChuteMaxOutput);
 
         // Determines motor inversion
         m_chuteConfig.inverted(ChuteConstants.kChuteInverted);
@@ -61,34 +61,35 @@ public class Chute extends SubsystemBase {
 
         m_chuteSparkFlex.configure(m_chuteConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
-    
+
     @Override
-    public void periodic(){
+    public void periodic() {
         // Sets position to zero when extended
-        if (isExtended()){
+        if (isExtended()) {
             m_chuteEncoder.setPosition(0);
         }
-        // Make bottom limit switch set a position once we have more info about the lead screw
+        // Make bottom limit switch set a position once we have more info about the lead
+        // screw
     }
 
-    public void extend(){
+    public void extend() {
         m_chuteClosedLoopController.setReference(ChuteConstants.kChuteExtendedPosition, ControlType.kPosition);
     }
 
-    public void retract(){
+    public void retract() {
         m_chuteClosedLoopController.setReference(ChuteConstants.kChuteRetractedPosition, ControlType.kPosition);
     }
 
-    public void stopMotor(){
+    public void stopMotor() {
         // Stops motor and closed loop
         m_chuteSparkFlex.stopMotor();
     }
 
-    public boolean isExtended(){
+    public boolean isExtended() {
         return m_extendLimitSwitch.isPressed();
     }
 
-    public boolean isRetracted(){
+    public boolean isRetracted() {
         return m_retractLimitSwitch.isPressed();
     }
 }

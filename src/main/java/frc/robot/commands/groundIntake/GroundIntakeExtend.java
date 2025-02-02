@@ -7,8 +7,8 @@ import frc.robot.subsystems.GroundIntake;
 public class GroundIntakeExtend extends Command {
     private final GroundIntake m_groundIntake;
     private final Elevator m_elevator;
-    
-    public GroundIntakeExtend(GroundIntake groundIntake, Elevator elevator){
+
+    public GroundIntakeExtend(GroundIntake groundIntake, Elevator elevator) {
         m_groundIntake = groundIntake;
         m_elevator = elevator;
 
@@ -16,22 +16,21 @@ public class GroundIntakeExtend extends Command {
     }
 
     @Override
-    public void initialize(){
+    public void initialize() {
 
     }
 
     @Override
-    public void execute(){
-        if (m_elevator.isSafe()){
+    public void execute() {
+        if (m_elevator.isSafe()) {
             m_groundIntake.extend();
-        }
-        else {
+        } else {
             m_groundIntake.stopExtensionMotor();
         }
     }
 
     @Override
-    public boolean isFinished(){
+    public boolean isFinished() {
         return m_groundIntake.isExtended();
     }
 }

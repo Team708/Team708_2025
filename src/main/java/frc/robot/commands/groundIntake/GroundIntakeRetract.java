@@ -7,30 +7,29 @@ import frc.robot.subsystems.GroundIntake;
 public class GroundIntakeRetract extends Command {
     private final GroundIntake m_groundIntake;
     private final Elevator m_elevator;
-    
-    public GroundIntakeRetract(GroundIntake groundIntake, Elevator elevator){
+
+    public GroundIntakeRetract(GroundIntake groundIntake, Elevator elevator) {
         m_groundIntake = groundIntake;
         m_elevator = elevator;
         addRequirements(m_groundIntake, m_elevator);
     }
 
     @Override
-    public void initialize(){
+    public void initialize() {
 
     }
 
     @Override
-    public void execute(){
-        if (m_elevator.isSafe()){
+    public void execute() {
+        if (m_elevator.isSafe()) {
             m_groundIntake.retract();
-        }
-        else {
+        } else {
             m_groundIntake.stopExtensionMotor();
         }
     }
 
     @Override
-    public boolean isFinished(){
+    public boolean isFinished() {
         return m_groundIntake.isRetracted();
     }
 }

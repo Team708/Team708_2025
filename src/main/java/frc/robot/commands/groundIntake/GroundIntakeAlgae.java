@@ -5,29 +5,29 @@ import frc.robot.subsystems.GroundIntake;
 
 public class GroundIntakeAlgae extends Command {
     private final GroundIntake m_groundIntake;
-    
-    public GroundIntakeAlgae(GroundIntake groundIntake){
+
+    public GroundIntakeAlgae(GroundIntake groundIntake) {
         m_groundIntake = groundIntake;
         addRequirements(m_groundIntake);
     }
 
     @Override
-    public void initialize(){
+    public void initialize() {
 
     }
 
     @Override
-    public void execute(){
+    public void execute() {
         m_groundIntake.intakeAlgae();
     }
 
     @Override
-    public boolean isFinished(){
+    public boolean isFinished() {
         return false;
     }
 
     @Override
-    public void end(boolean interrupted){
+    public void end(boolean interrupted) {
         m_groundIntake.stopIntakeMotor();
     }
 }

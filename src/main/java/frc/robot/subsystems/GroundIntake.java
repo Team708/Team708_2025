@@ -34,34 +34,34 @@ public class GroundIntake extends SubsystemBase {
     // Closed loop controller
     private final SparkClosedLoopController m_extensionClosedLoopController;
 
-    public GroundIntake(){
+    public GroundIntake() {
         // Creates motors and configs
         m_extensionSparkFlex = new SparkFlex(GroundIntakeConstants.kExtensionCanId, MotorType.kBrushless);
         m_extensionConfig = new SparkFlexConfig();
         m_intakeSparkMax = new SparkMax(GroundIntakeConstants.kIntakeCanId, null);
         m_intakeConfig = new SparkMaxConfig();
 
-        //Creates encoder
+        // Creates encoder
         m_extensionEncoder = m_extensionSparkFlex.getEncoder();
 
         // Creates limit switches
         m_extendLimitSwitch = m_extensionSparkFlex.getForwardLimitSwitch(); // Find correct directions after tesing
-        m_retractLimitSwitch = m_extensionSparkFlex.getReverseLimitSwitch(); //^^^
+        m_retractLimitSwitch = m_extensionSparkFlex.getReverseLimitSwitch(); // ^^^
 
         // Creates closed loop controller
         m_extensionClosedLoopController = m_extensionSparkFlex.getClosedLoopController();
 
         // Applies position and conversion factors
         m_extensionConfig.encoder
-        .positionConversionFactor(GroundIntakeConstants.kExtensionEncoderPositionFactor)
-        .velocityConversionFactor(GroundIntakeConstants.kExtensionEncoderVelocityFactor);
+                .positionConversionFactor(GroundIntakeConstants.kExtensionEncoderPositionFactor)
+                .velocityConversionFactor(GroundIntakeConstants.kExtensionEncoderVelocityFactor);
 
         // Sets PID gains for motors
         m_extensionConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
-        .p(GroundIntakeConstants.kExtensionP)
-        .i(GroundIntakeConstants.kExtensionI)
-        .d(GroundIntakeConstants.kExtensionD)
-        .outputRange(GroundIntakeConstants.kExtensionMinOutput, GroundIntakeConstants.kExtensionMaxOutput);
+                .p(GroundIntakeConstants.kExtensionP)
+                .i(GroundIntakeConstants.kExtensionI)
+                .d(GroundIntakeConstants.kExtensionD)
+                .outputRange(GroundIntakeConstants.kExtensionMinOutput, GroundIntakeConstants.kExtensionMaxOutput);
 
         // Determines motor inversion
         m_extensionConfig.inverted(GroundIntakeConstants.kExtensionInverted);
@@ -76,37 +76,38 @@ public class GroundIntake extends SubsystemBase {
         m_intakeConfig.smartCurrentLimit(GroundIntakeConstants.kIntakeStallLimit);
 
         // Writes config
-        m_extensionSparkFlex.configure(m_extensionConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+        m_extensionSparkFlex.configure(m_extensionConfig, ResetMode.kResetSafeParameters,
+                PersistMode.kPersistParameters);
         m_intakeSparkMax.configure(m_intakeConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     }
 
- public void extend(){
+    public void extend() {
         m_extensionClosedLoopController.setReference(GroundIntakeConstants.kMaxExtension, ControlType.kPosition);
     }
 
-    public void retract(){
+    public void retract() {
         m_extensionClosedLoopController.setReference(GroundIntakeConstants.kMaxRetraction, ControlType.kPosition);
     }
 
-    public void stopExtensionMotor(){
+    public void stopExtensionMotor() {
         // Stops motor and closed loop
         m_extensionSparkFlex.stopMotor();
     }
 
-    public void stopIntakeMotor(){
+    public void stopIntakeMotor() {
         // Stops motor and closed loop
         m_intakeSparkMax.stopMotor();
     }
 
-    public void intakeAlgae(){
+    public void intakeAlgae() {
         m_extensionSparkFlex.set(GroundIntakeConstants.kIntakeSpeed);
     }
 
-    public boolean isExtended(){
+    public boolean isExtended() {
         return m_extendLimitSwitch.isPressed();
     }
 
-    public boolean isRetracted(){
+    public boolean isRetracted() {
         return m_retractLimitSwitch.isPressed();
     }
 }
