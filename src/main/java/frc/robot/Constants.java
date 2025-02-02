@@ -92,9 +92,10 @@ public final class Constants {
 
     // Calculations required for driving motor conversion factors and feed forward
     public static final double kDrivingMotorFreeSpeedRps = NeoMotorConstants.kFreeSpeedRpm / 60;
-    public static final double kWheelDiameterMeters = 0.1016; //Outer diameter
+    public static final double kWheelDiameterMeters = 0.1016; // Outer diameter
     public static final double kWheelCircumferenceMeters = kWheelDiameterMeters * Math.PI;
-    // 45 teeth on the wheel's bevel gear, 22 teeth on the first-stage spur gear, 15 teeth
+    // 45 teeth on the wheel's bevel gear, 22 teeth on the first-stage spur gear, 15
+    // teeth
     public static final double kDrivingMotorReduction = 5.9; // Grabbed from website documentation
     public static final double kDriveWheelFreeSpeedRps = (kDrivingMotorFreeSpeedRps * kWheelCircumferenceMeters)
         / kDrivingMotorReduction;
@@ -132,58 +133,45 @@ public final class Constants {
     public static final String kCanBusId = "rio";
   }
 
-  public static final class ChuteConstants{
-    // CAN ID
-    public static int kChuteCANID = 21;
+  public static final class ElevatorConstants {
+    // Motor IDs
+    public static final int kLeaderCanID = 21;
+    public static final int kFollowerCanID = 22;
 
-    // Conversion factors
-    public static double kChuteEncoderPositionFactor = 1; // Update when we get gear ratios
-    public static double kChuteEncoderVelocityFactor = kChuteEncoderPositionFactor/60;
+    // PID Constants
+    public static final double kElevatorP = 0.1;
+    public static final double kElevatorI = 0;
+    public static final double kElevatorD = 0;
+    public static final double kElevatorFF = 0.2850;
+    public static final double kElevatorMinOutput = -1;
+    public static final double kElevatorMaxOutput = 1;
 
-    // PID constants
-    public static double kChuteP = 0.01;
-    public static double kChuteI = 0;
-    public static double kChuteD = 0;
-    public static double kChuteMinOutput = -1;
-    public static double kChuteMaxOutput = 1;
+    // Thesholds
+    public static final double kDeadBand = 0.1;
 
-    // Determines inversion
-    public static boolean kChuteInverted = false;
+    // Heights
+    public static final double kL0Coral = 0;
+    public static final double kL1Coral = 1;
+    public static final double kL2Coral = 2;
+    public static final double kL3Coral = 3;
+    public static final double kL4Coral = 4;
 
-    // Determines Idle Mode
-    public static IdleMode kChuteIdleMode = IdleMode.kBrake;
+    public static final double kL0Algae = 0;
+    public static final double kL1Algae = 1;
+    public static final double kL2Algae = 2;
 
-    // DEtermines current limit
-    public static int kChuteStallLimit = 40;
-
-    // Chute positions
-    public static double kChuteExtendedPosition = 0;
-    public static double kChuteRetractedPosition = -100; // Update when we get more info about lead screw
   }
 
-  public static final class ClimberConstants {
-
-    // CAN ID
-    public static int kClimberCANID = 61; // 51;
-
-    // Determines motor inversion
-    public static boolean kClimberInverted = false;
-
-    // Determines idle mode and current limit
-    public static IdleMode kClimberIdleMode = IdleMode.kBrake;
-    public static int kClimberStallLimit = 40;
-  }
-
-  public static final class ManipulatorConstants{
+  public static final class ManipulatorConstants {
     // CAN IDs
-    public static int kPivotCanId = 61;//31;
+    public static int kPivotCanId = 31;
     public static int kGamePieceCanId = 32;
 
     // Conversion factors
     public static double kPivotEncoderPositionFactor = 2 * Math.PI;
-    public static double kPivotEncoderVelocityFactor = kPivotEncoderPositionFactor/60;
-    public static double kGamePieceEncoderPositionFactor = 1; //change once we get gear ratios
-    public static double kGamePieceEncoderVelocityFactor = kGamePieceEncoderPositionFactor/60;
+    public static double kPivotEncoderVelocityFactor = kPivotEncoderPositionFactor / 60;
+    public static double kGamePieceEncoderPositionFactor = 1; // change once we get gear ratios
+    public static double kGamePieceEncoderVelocityFactor = kGamePieceEncoderPositionFactor / 60;
 
     // PID values
     public static double kPivotP = 0.01;
@@ -226,6 +214,48 @@ public final class Constants {
     public static int kCoralSensorChannel = 0;
   }
 
+  public static final class ChuteConstants {
+    // CAN ID
+    public static int kChuteCANID = 51;
+
+    // Conversion factors
+    public static double kChuteEncoderPositionFactor = 1; // Update when we get gear ratios
+    public static double kChuteEncoderVelocityFactor = kChuteEncoderPositionFactor / 60;
+
+    // PID constants
+    public static double kChuteP = 0.01;
+    public static double kChuteI = 0;
+    public static double kChuteD = 0;
+    public static double kChuteMinOutput = -1;
+    public static double kChuteMaxOutput = 1;
+
+    // Determines inversion
+    public static boolean kChuteInverted = false;
+
+    // Determines Idle Mode
+    public static IdleMode kChuteIdleMode = IdleMode.kBrake;
+
+    // DEtermines current limit
+    public static int kChuteStallLimit = 40;
+
+    // Chute positions
+    public static double kChuteExtendedPosition = 0;
+    public static double kChuteRetractedPosition = -100; // Update when we get more info about lead screw
+  }
+
+  public static final class ClimberConstants {
+
+    // CAN ID
+    public static int kClimberCANID = 61;
+
+    // Determines motor inversion
+    public static boolean kClimberInverted = false;
+
+    // Determines idle mode and current limit
+    public static IdleMode kClimberIdleMode = IdleMode.kBrake;
+    public static int kClimberStallLimit = 40;
+  }
+
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
     // Deadband prevent very slight inputs from driving the motor
@@ -241,32 +271,4 @@ public final class Constants {
     public static final double kFreeSpeedRpm = 6784;
   }
 
-  public static final class ElevatorConstants
-  {
-    // Heights
-    public static final double kL0Coral = 0;
-    public static final double kL1Coral = 1;
-    public static final double kL2Coral = 2;
-    public static final double kL3Coral = 3;
-    public static final double kL4Coral = 4;
-
-    public static final double kL0Algae = 0;
-    public static final double kL1Algae = 1;
-    public static final double kL2Algae = 2;
-
-    // Motor IDs
-    public static final int kLeaderCanID = 61;
-    public static final int kFollowerCanID = 62;
-
-    // PID Constants
-    public static final double kElevatorP = 0.1;
-    public static final double kElevatorI = 0;
-    public static final double kElevatorD = 0;
-    public static final double kElevatorFF = 0.2850;
-    public static final double kElevatorMinOutput = -1;
-    public static final double kElevatorMaxOutput = 1;
-
-    // Thesholds
-    public static final double kDeadBand = 0.1;
-  }
 }
