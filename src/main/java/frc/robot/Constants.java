@@ -132,6 +132,24 @@ public final class Constants {
     public static final String kCanBusId = "rio";
   }
 
+  public static final class VisionConstants {
+    public static final double kElevationOffsetDegrees = 38.5;            // Degree offset of lens from horizontal due to camera mount
+    public static final double kAzimuthalAngleDegrees = -0.50;            // Degree azimuthal offset of limelight
+    public static final double kTargetCenterHeightFromLensInches = 81.0;  // Center Height of the Target in inches above the lens
+    public static final double kTrackToleranceRadians = 0.0200;           // Allowable Limelight angle error in radians
+  
+    public static final int kVisionLedOn = 0;
+    public static final int kVisionLedOff = 1;
+
+    public static final double kLineupSpeed = 0.3;
+    public static final double kLineupAccuracy = 2.0;
+
+    public static final String klimelightName = "limelight";
+    
+    public static final int kPipelineMain = 0;
+    public static final int kPipelineNull = 7;    // Pipeline in Limelight made specifically to disable the camera
+  }
+
   public static final class OIConstants {
     public static final int kDriverControllerPort = 0;
     // Deadband prevent very slight inputs from driving the motor

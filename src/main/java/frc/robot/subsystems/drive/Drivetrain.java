@@ -23,6 +23,7 @@ import edu.wpi.first.networktables.NetworkTableEntry;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants.DriveConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -76,8 +77,9 @@ public class Drivetrain extends SubsystemBase {
 
   // Odometry class for tracking robot pose
   public static final Pose2d START_POSITION_1 = new Pose2d(1.0, 2.0, Rotation2d.fromDegrees(0));
-  SwerveDrivePoseEstimator m_poseEstimator = new SwerveDrivePoseEstimator(DriveConstants.kDriveKinematics,
+  public final SwerveDrivePoseEstimator m_poseEstimator = new SwerveDrivePoseEstimator(DriveConstants.kDriveKinematics,
       m_gyro.getRotation2d(), getPositions(), START_POSITION_1);
+
 
   /** Creates a new DriveSubsystem. */
   public Drivetrain() {
@@ -156,6 +158,7 @@ public class Drivetrain extends SubsystemBase {
     publishPose();
 
     m_ntPosePublisher.set(new Pose2d[] { getPose() });
+
   }
 
   /**
