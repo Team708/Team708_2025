@@ -127,6 +127,11 @@ public class Manipulator extends SubsystemBase {
         m_gamePieceClosedLoopController.setReference(velocity, ControlType.kVelocity);
     }
 
+    public void stopPivot() {
+        // Stops the setReference method for closedLoopControllers as well
+        m_pivotSparkFlex.stopMotor();
+    }
+
     public void stopGamePiece() {
         // Stops the setReference method for closedLoopControllers as well
         m_gamePieceSparkFlex.stopMotor();

@@ -83,6 +83,10 @@ public class Elevator extends SubsystemBase {
     return m_LeaderEncoder.getPosition();
   }
 
+  public void stopElevator() {
+    m_Leader.stopMotor();
+  }
+
   // Check if we've moved to our desired position.
   public boolean endCheck(double desiredPosition) {
     double difference = desiredPosition - this.getCurrentPosition();

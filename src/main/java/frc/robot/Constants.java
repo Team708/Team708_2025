@@ -163,6 +163,9 @@ public final class Constants {
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
 
+    // Position where the manipulator can pivot safely
+    public static double kSafePosition = kDangerZone + 5; // TODO Change when we get the elevator
+
   }
 
   public static final class ManipulatorConstants {
