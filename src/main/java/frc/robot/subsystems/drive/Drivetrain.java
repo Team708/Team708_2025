@@ -25,6 +25,7 @@ import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants.DriveConstants;
+import frc.robot.Constants.fieldElements;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Drivetrain extends SubsystemBase {
@@ -311,5 +312,18 @@ public class Drivetrain extends SubsystemBase {
   public double getAngle() {
     return -m_gyro.getYaw().getValueAsDouble(); // Direction was reversed compared to the normal settings for //
                                                 // ModuleState calcuations
+  }
+
+  public double getRobotPositionX() {
+    return this.getPose().getX();
+  }
+
+  public double getRobotVelocityX() {
+    ChassisSpeeds cs = this.getRobotRelativeSpeeds();
+    return cs.vxMetersPerSecond;//returns the forward/backward velocity of the robot (x direction)
+  }
+
+  public double distanceToBargeCenter() {
+    return Math.abs(fieldElements.kBargeCenterX - getRobotPositionX());
   }
 }

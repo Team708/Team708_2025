@@ -160,6 +160,8 @@ public final class Constants {
     public static final double kL1Algae = 1;
     public static final double kL2Algae = 2;
 
+    public static final double kBargeHeight = 5; //update when we get elevator and we make decisions
+
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
 
@@ -269,7 +271,7 @@ public final class Constants {
     public static double kChuteD = 0;
     public static double kChuteMinOutput = -1;
     public static double kChuteMaxOutput = 1;
-
+    
     // Determines inversion
     public static boolean kChuteInverted = false;
 
@@ -314,6 +316,10 @@ public final class Constants {
 
   public static final class NeoMotorConstants {
     public static final double kFreeSpeedRpm = 6784;
+  }
+
+  public static final class fieldElements {
+    public static final double kBargeCenterX = 8.457;//measurements are in onenote, converted to meters 
   }
 
 }

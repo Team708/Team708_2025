@@ -17,6 +17,8 @@ import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
+import java.util.TreeMap;
+
 public class Manipulator extends SubsystemBase {
     // Motors
     private final SparkFlex m_pivotSparkFlex;
@@ -41,6 +43,10 @@ public class Manipulator extends SubsystemBase {
     // Insert game piece sensor
 
     private double m_desiredAngle;
+
+    private boolean m_bargeMode;
+
+    TreeMap<Integer, String> interpolate;
 
     public Manipulator() {
         // Creates motors and configs
@@ -102,6 +108,9 @@ public class Manipulator extends SubsystemBase {
         m_pivotSparkFlex.configure(m_pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         m_gamePieceSparkFlex.configure(m_gamePieceConfig, ResetMode.kResetSafeParameters,
                 PersistMode.kPersistParameters);
+
+        m_bargeMode = false;
+        interpolate = new TreeMap<>();
     }
 
     @Override
@@ -149,5 +158,9 @@ public class Manipulator extends SubsystemBase {
 
     public boolean hasAlgae() {
         return m_algaeLimitSwitch.isPressed();
+    }
+
+    public double getPivotAngle() {
+        return m_pivotEncoder.getPosition();
     }
 }

@@ -64,6 +64,8 @@ public class Elevator extends SubsystemBase {
 
     // Define limit switch
     m_bottomLimit = m_Leader.getReverseLimitSwitch();
+    //when this is on, the driver will only have to drive the robot, the "shooting" will be taken 
+    //care of by the robot
   }
 
   @Override
