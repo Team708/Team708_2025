@@ -16,6 +16,7 @@ import frc.robot.Constants.ManipulatorConstants;
 import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.math.interpolation.InterpolatingDoubleTreeMap;
 
 import java.util.TreeMap;
 
@@ -44,9 +45,7 @@ public class Manipulator extends SubsystemBase {
 
     private double m_desiredAngle;
 
-    private boolean m_bargeMode;
-
-    TreeMap<Integer, String> interpolate;
+    private InterpolatingDoubleTreeMap interpolatingTreeMap = new InterpolatingDoubleTreeMap();
 
     public Manipulator() {
         // Creates motors and configs
@@ -109,8 +108,7 @@ public class Manipulator extends SubsystemBase {
         m_gamePieceSparkFlex.configure(m_gamePieceConfig, ResetMode.kResetSafeParameters,
                 PersistMode.kPersistParameters);
 
-        m_bargeMode = false;
-        interpolate = new TreeMap<>();
+        //put values for interpolating tree map here when you get there        
     }
 
     @Override
@@ -118,6 +116,7 @@ public class Manipulator extends SubsystemBase {
         SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
         SmartDashboard.putBoolean("Is at desired Angle: ", isAtDesiredAngle());
         SmartDashboard.putBoolean("Coral Sensor: ", hasCoral());
+
     }
 
     public void pivotToPosition(double desiredAngle) {
@@ -158,6 +157,10 @@ public class Manipulator extends SubsystemBase {
 
     public boolean hasAlgae() {
         return m_algaeLimitSwitch.isPressed();
+    }
+
+    public double findBestArmAngle(double distance) {//returns best arm angle to go to based on distance
+        return interpolatingTreeMap.get(distance);
     }
 
     public double getPivotAngle() {

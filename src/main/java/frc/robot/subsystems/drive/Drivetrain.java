@@ -319,7 +319,7 @@ public class Drivetrain extends SubsystemBase {
   }
 
   public double getRobotVelocityX() {
-    ChassisSpeeds cs = this.getRobotRelativeSpeeds();
+    ChassisSpeeds cs = getRobotRelativeSpeeds();
     return cs.vxMetersPerSecond;//returns the forward/backward velocity of the robot (x direction)
   }
 

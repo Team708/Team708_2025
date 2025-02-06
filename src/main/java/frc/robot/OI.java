@@ -2,6 +2,7 @@ package frc.robot;
 
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.drive.LockWheels;
+import frc.robot.commands.manipulator.BargeModeCommand;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
@@ -17,6 +18,7 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
  */
 public class OI {
     private final static XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
+    private final static XboxController m_operatorController = new XboxController(OIConstants.kOperatorControllerPort);
 
     public OI() {
 
@@ -63,5 +65,6 @@ public class OI {
             Chute chute,
             Climber climber) {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new LockWheels(drivetrain));
+        new JoystickButton(m_operatorController, Button.kY.value).onTrue(new BargeModeCommand());
     }
 }
