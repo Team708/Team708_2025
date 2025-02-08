@@ -80,6 +80,8 @@ public class Drivetrain extends SubsystemBase {
   SwerveDrivePoseEstimator m_poseEstimator = new SwerveDrivePoseEstimator(DriveConstants.kDriveKinematics,
       m_gyro.getRotation2d(), getPositions(), START_POSITION_1);
 
+  private boolean m_autoRotEnabled = false;
+
   /** Creates a new DriveSubsystem. */
   public Drivetrain() {
     m_gyro.reset();
@@ -326,4 +328,10 @@ public class Drivetrain extends SubsystemBase {
   public double distanceToBargeCenter() {
     return Math.abs(fieldElements.kBargeCenterX - getRobotPositionX());
   }
+
+  public void setAutoRot(boolean autoRotEnabled) {
+    m_autoRotEnabled = autoRotEnabled;
+  }
+
+  
 }
