@@ -139,7 +139,7 @@ public final class Constants {
     public static HashMap<Integer,Double> kHeightMapCoral = new HashMap<Integer,Double>();
     public static HashMap<Integer,Double> kHeightMapAlgae = new HashMap<Integer,Double>();
 
-    public ElevatorConstants() {
+    static {
       kHeightMapCoral.put(0, 0.0);
       kHeightMapCoral.put(1, 1.0);
       kHeightMapCoral.put(2, 2.0);
