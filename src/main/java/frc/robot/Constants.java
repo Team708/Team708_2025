@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import java.util.HashMap;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 // import com.revrobotics.Spark.SparkFlex.IdleMode;
 
@@ -134,6 +135,23 @@ public final class Constants {
   }
 
   public static final class ElevatorConstants {
+
+    public static HashMap<Integer,Double> kHeightMapCoral = new HashMap<Integer,Double>();
+    public static HashMap<Integer,Double> kHeightMapAlgae = new HashMap<Integer,Double>();
+
+    public ElevatorConstants() {
+      kHeightMapCoral.put(0, 0.0);
+      kHeightMapCoral.put(1, 1.0);
+      kHeightMapCoral.put(2, 2.0);
+      kHeightMapCoral.put(3, 3.0);
+      kHeightMapCoral.put(4, 4.0);
+      kHeightMapAlgae.put(0, 0.0);
+      kHeightMapAlgae.put(1, 1.0);
+      kHeightMapAlgae.put(2, 2.0);
+      kHeightMapAlgae.put(3, 3.0);
+      kHeightMapAlgae.put(4, 4.0);
+    }
+
     // Motor IDs
     public static final int kLeaderCanID = 21;
     public static final int kFollowerCanID = 22;
@@ -159,6 +177,7 @@ public final class Constants {
     public static final double kL0Algae = 0;
     public static final double kL1Algae = 1;
     public static final double kL2Algae = 2;
+    public static final double kL3Algae = 3;
 
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
@@ -218,6 +237,14 @@ public final class Constants {
 
     // Sensor channels
     public static int kCoralSensorChannel = 0;
+    public static int kReefSensorChannel = 1;
+
+    // Absolute encoder values
+    public static double kCoral = 0;
+    public static double kCoralHigh = 0.1;
+    public static double kAlgae = 0.2;
+    public static double kAlgaeBarge = 0.3;
+
   }
 
   public static final class GroundIntakeConstants {

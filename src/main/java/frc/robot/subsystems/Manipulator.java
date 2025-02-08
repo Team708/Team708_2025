@@ -31,6 +31,7 @@ public class Manipulator extends SubsystemBase {
 
     // Sensors
     private final DigitalInput m_coralSensor;
+    private final DigitalInput m_reefSensor;
     private final SparkLimitSwitch m_algaeLimitSwitch;
     // Make sensor for reef branch alignment
 
@@ -38,7 +39,10 @@ public class Manipulator extends SubsystemBase {
     private final SparkClosedLoopController m_pivotClosedLoopController;
     private final SparkClosedLoopController m_gamePieceClosedLoopController;
 
-    // Insert game piece sensor
+    // Mode
+    private boolean m_isCoralMode;
+
+    // TODO Insert game piece sensor
 
     private double m_desiredAngle;
 
@@ -55,6 +59,7 @@ public class Manipulator extends SubsystemBase {
 
         // Creates sensors to detect game pieces
         m_coralSensor = new DigitalInput(ManipulatorConstants.kCoralSensorChannel);
+        m_reefSensor = new DigitalInput(ManipulatorConstants.kReefSensorChannel);
         m_algaeLimitSwitch = m_gamePieceSparkFlex.getReverseLimitSwitch(); // Maybe change to foward
 
         // Creates ClosedLoop Controller
@@ -102,6 +107,9 @@ public class Manipulator extends SubsystemBase {
         m_pivotSparkFlex.configure(m_pivotConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
         m_gamePieceSparkFlex.configure(m_gamePieceConfig, ResetMode.kResetSafeParameters,
                 PersistMode.kPersistParameters);
+
+        // Set initial mode
+        m_isCoralMode = true;
     }
 
     @Override
@@ -149,5 +157,9 @@ public class Manipulator extends SubsystemBase {
 
     public boolean hasAlgae() {
         return m_algaeLimitSwitch.isPressed();
+    }
+
+    public boolean isCoralMode() {
+        return m_isCoralMode;
     }
 }
