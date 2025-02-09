@@ -4,7 +4,7 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.commands.elevator.MoveElevatorToSafety;
 import frc.robot.commands.groundIntake.GroundIntakeExtend;
-import frc.robot.commands.groundIntake.GroundIntakeOn;
+import frc.robot.commands.commandGroup.IntakeGroundAlgae;
 import frc.robot.commands.groundIntake.GroundIntakeRetract;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
@@ -16,7 +16,7 @@ public class GroundIntakeAlgae extends SequentialCommandGroup {
         addCommands(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae),
                     new GroundIntakeExtend(groundIntake, elevator),
                     new MoveToLevel(elevator, manipulator, 0),
-                    new GroundIntakeOn(groundIntake, manipulator),
+                    new IntakeGroundAlgae(manipulator, groundIntake),
                     new MoveElevatorToSafety(elevator),
                     new GroundIntakeRetract(groundIntake, elevator));
     }
