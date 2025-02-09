@@ -38,7 +38,7 @@ public class GroundIntake extends SubsystemBase {
         // Creates motors and configs
         m_extensionSparkFlex = new SparkFlex(GroundIntakeConstants.kExtensionCanId, MotorType.kBrushless);
         m_extensionConfig = new SparkFlexConfig();
-        m_intakeSparkMax = new SparkMax(GroundIntakeConstants.kIntakeCanId, null);
+        m_intakeSparkMax = new SparkMax(GroundIntakeConstants.kIntakeCanId, MotorType.kBrushless);
         m_intakeConfig = new SparkMaxConfig();
 
         // Creates encoder
