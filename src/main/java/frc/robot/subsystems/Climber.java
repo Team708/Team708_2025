@@ -8,6 +8,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkFlexConfig;
 
 import frc.robot.Constants.ClimberConstants;
+import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -16,6 +17,7 @@ public class Climber extends SubsystemBase {
     private final SparkFlexConfig m_climberConfig;
     private final SparkLimitSwitch m_extendLimitSwitch;
     private final SparkLimitSwitch m_retractLimitSwitch;
+    private final DigitalInput m_beamSwitch;
 
     public Climber() {
         // Creates motor and config
@@ -26,6 +28,9 @@ public class Climber extends SubsystemBase {
         // TODO Find correct directions after testing, for both
         m_extendLimitSwitch = m_climberSparkFlex.getForwardLimitSwitch();
         m_retractLimitSwitch = m_climberSparkFlex.getReverseLimitSwitch();
+
+        // Digital IO for beam breaks
+        m_beamSwitch = new DigitalInput(ClimberConstants.kBeamBreak);
 
         // Determines motor inversion
         m_climberConfig.inverted(ClimberConstants.kClimberInverted);
@@ -64,5 +69,9 @@ public class Climber extends SubsystemBase {
 
     public boolean isRetracted() {
         return m_retractLimitSwitch.isPressed();
+    }
+
+    public boolean isEngaged() {
+        return m_beamSwitch.get();
     }
 }
