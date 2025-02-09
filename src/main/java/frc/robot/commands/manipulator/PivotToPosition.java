@@ -20,7 +20,7 @@ public class PivotToPosition extends Command {
         m_manipulator = manipulator;
         m_elevator = elevator;
         m_desiredPosition = desiredPosition;
-        addRequirements(m_manipulator, m_elevator);
+        addRequirements(m_manipulator);
     }
 
     @Override
