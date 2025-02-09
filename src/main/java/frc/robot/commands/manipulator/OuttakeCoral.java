@@ -31,4 +31,5 @@ public class OuttakeCoral extends Command {
     public void end(boolean interrupted) {
         m_manipulator.stopGamePiece();
     }
+
 }
