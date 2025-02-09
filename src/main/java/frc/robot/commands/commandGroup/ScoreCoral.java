@@ -7,7 +7,7 @@ import frc.robot.subsystems.Manipulator;
 
 public class ScoreCoral extends SequentialCommandGroup {
     public ScoreCoral(Elevator elevator, Manipulator manipulator) {
-        addCommands(new OuttakeCoral(manipulator),
+        addCommands(new OuttakeCoral(manipulator).withTimeout(2),
                     new MoveToLevel(elevator, manipulator, 0));
     }
 }
