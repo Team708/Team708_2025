@@ -7,15 +7,15 @@ import frc.robot.commands.elevator.MoveElevator;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 
-public class PivotMove extends SequentialCommandGroup {
-    public PivotMove(Elevator elevator, Manipulator manipulator, int level) { 
-        boolean isCoralMode = manipulator.isCoralMode();      
+public class MoveToLevel extends SequentialCommandGroup {
+    public MoveToLevel(Elevator elevator, Manipulator manipulator, int level) { 
+        boolean isCoralMode = manipulator.isCoralMode();
         if (level < 4 && isCoralMode) {
             addCommands(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral),
                         new MoveElevator(elevator,  ElevatorConstants.kHeightMapCoral.get(level)));
         }
         if (level == 4 && isCoralMode) {
-            addCommands(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoralHigh),
+            addCommands(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoralL4),
                         new MoveElevator(elevator,  ElevatorConstants.kHeightMapCoral.get(level)));
         }
         if (level < 4 && !isCoralMode) {

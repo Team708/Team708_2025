@@ -162,4 +162,8 @@ public class Manipulator extends SubsystemBase {
     public boolean isCoralMode() {
         return m_isCoralMode;
     }
+
+    public void setIsCoralMode(boolean isCoralMode) {
+        m_isCoralMode = isCoralMode;
+    }
 }

@@ -241,7 +241,7 @@ public final class Constants {
 
     // Absolute encoder values
     public static double kCoral = 0;
-    public static double kCoralHigh = 0.1;
+    public static double kCoralL4 = 0.1;
     public static double kAlgae = 0.2;
     public static double kAlgaeBarge = 0.3;
 
