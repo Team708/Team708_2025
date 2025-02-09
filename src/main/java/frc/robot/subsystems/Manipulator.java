@@ -13,9 +13,11 @@ import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 
 import frc.robot.Constants.ManipulatorConstants;
-import edu.wpi.first.wpilibj.DigitalInput;
+import frc.robot.commands.manipulator.OuttakeCoral;
+import edu.wpi.first.wpilibj.DigitalInput;   
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.wpilibj2.command.Command;
 
 public class Manipulator extends SubsystemBase {
     // Motors
@@ -42,9 +44,11 @@ public class Manipulator extends SubsystemBase {
     // Mode
     private boolean m_isCoralMode;
 
-    // TODO Insert game piece sensor
-
+    //
     private double m_desiredAngle;
+
+    // boolean to track game command
+    private final Command m_outtakeCoralCommand = new OuttakeCoral(this);
 
     public Manipulator() {
         // Creates motors and configs
@@ -117,6 +121,12 @@ public class Manipulator extends SubsystemBase {
         SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
         SmartDashboard.putBoolean("Is at desired Angle: ", isAtDesiredAngle());
         SmartDashboard.putBoolean("Coral Sensor: ", hasCoral());
+        SmartDashboard.putBoolean("Is Coral Mode: ", m_isCoralMode);
+
+        // TODO unsure if reef sensor is true or false on detection
+        if (isCoralMode() && hasCoral() && m_reefSensor.get() && !m_outtakeCoralCommand.isScheduled()) {
+            m_outtakeCoralCommand.schedule();
+        }
     }
 
     public void pivotToPosition(double desiredAngle) {

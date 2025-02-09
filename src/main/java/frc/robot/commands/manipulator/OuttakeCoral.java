@@ -24,12 +24,11 @@ public class OuttakeCoral extends Command {
 
     @Override
     public boolean isFinished() {
-        return m_manipulator.hasCoral();
+        return !m_manipulator.hasCoral();
     }
 
     @Override
     public void end(boolean interrupted) {
         m_manipulator.stopGamePiece();
     }
-
 }
