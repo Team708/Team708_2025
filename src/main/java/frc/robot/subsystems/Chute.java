@@ -80,6 +80,14 @@ public class Chute extends SubsystemBase {
         m_chuteClosedLoopController.setReference(ChuteConstants.kChuteRetractedPosition, ControlType.kPosition);
     }
 
+    public void manualExtend(){
+        m_chuteSparkFlex.set(ChuteConstants.kChuteManualSpeed);
+    }
+
+    public void manualRetract(){
+        m_chuteSparkFlex.set(ChuteConstants.kChuteManualSpeed*-1);
+    }
+
     public void stopMotor() {
         // Stops motor and closed loop
         m_chuteSparkFlex.stopMotor();

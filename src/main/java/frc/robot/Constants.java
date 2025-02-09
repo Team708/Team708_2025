@@ -310,6 +310,9 @@ public final class Constants {
     // Chute positions
     public static double kChuteExtendedPosition = 0;
     public static double kChuteRetractedPosition = -100; // Update when we get more info about lead screw
+
+    // Manual speed
+    public static double kChuteManualSpeed;
   }
 
   public static final class ClimberConstants {
@@ -332,7 +335,8 @@ public final class Constants {
   public static final class OIConstants {
     // Controller ports
     public static final int kDriverControllerPort = 0;
-    public static final int KOperatorControllerPort = 0;
+    public static final int kOperatorControllerPort = 0;
+    public static int kTestControllerPort = 0;
     
     // Deadband prevent very slight inputs from driving the motor
     // Reduces how twitchy it is
