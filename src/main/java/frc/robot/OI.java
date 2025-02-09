@@ -1,6 +1,10 @@
 package frc.robot;
 
+import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
+import frc.robot.commands.climber.ClimberExtend;
+import frc.robot.commands.commandGroup.MoveToLevel;
+import frc.robot.commands.commandGroup.PivotSafely;
 import frc.robot.commands.drive.LockWheels;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
@@ -17,6 +21,7 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
  */
 public class OI {
     private final static XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
+    private final static XboxController m_operatorController = new XboxController(OIConstants.KOperatorControllerPort);
 
     public OI() {
 
@@ -63,5 +68,15 @@ public class OI {
             Chute chute,
             Climber climber) {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new LockWheels(drivetrain));
+
+        new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae));
+        new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral));
+        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new ClimberExtend(climber));
+
+        new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0));
+        new JoystickButton(m_operatorController, Button.kRightBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 1));
+        new JoystickButton(m_operatorController, Button.kX.value).onTrue(new MoveToLevel(elevator, manipulator, 2));
+        new JoystickButton(m_operatorController, Button.kLeftBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 3));
+        new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(new MoveToLevel(elevator, manipulator, 4));
     }
 }
