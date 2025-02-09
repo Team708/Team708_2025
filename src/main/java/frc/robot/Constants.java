@@ -330,6 +330,9 @@ public final class Constants {
     // The climber extending and retracting speeds
     public static double kExtendSpeed = 0.1;
     public static double kRetractSpeed = -0.1;
+
+    // Sensor DIO ports
+    public static int kBeamBreak = 3;
   }
 
   public static final class OIConstants {

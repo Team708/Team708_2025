@@ -6,9 +6,11 @@ import frc.robot.commands.chute.ChuteStop;
 import frc.robot.commands.chute.ManualChuteExtend;
 import frc.robot.commands.chute.ManualChuteRetract;
 import frc.robot.commands.climber.ClimberExtend;
+
 import frc.robot.commands.climber.ClimberStop;
 import frc.robot.commands.climber.ManualClimberExtend;
 import frc.robot.commands.climber.ManualClimberRetract;
+import frc.robot.commands.commandGroup.Climb;
 import frc.robot.commands.commandGroup.GroundIntakeAlgae;
 import frc.robot.commands.commandGroup.MoveToLevel;
 import frc.robot.commands.commandGroup.PivotSafely;
@@ -87,7 +89,7 @@ public class OI {
         // Operator controller
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae));
         new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral));
-        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new ClimberExtend(climber));
+        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute));
         new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake));
 
         new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0));

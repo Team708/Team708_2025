@@ -16,15 +16,12 @@ public class ClimberRetract extends Command {
     }
 
     public void execute() {
-        m_climber.retract();
+        if (m_climber.isEngaged()) {
+            m_climber.retract();
+        }
     }
 
     public boolean isFinished() {
-        return m_climber.isRetracted();
-    }
-
-    @Override
-    public void end(boolean interrupted) {
-        m_climber.stopMotor();
+        return false;
     }
 }
