@@ -14,12 +14,12 @@ public class IntakeCoral extends Command {
 
     @Override
     public void initialize() {
-
+        m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeed);
     }
 
     @Override
     public void execute() {
-        m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeed);
+        
     }
 
     @Override

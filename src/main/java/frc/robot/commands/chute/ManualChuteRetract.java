@@ -13,17 +13,21 @@ public class ManualChuteRetract extends Command {
 
     @Override
     public void initialize(){
-
-    }
-
-    @Override
-    public void execute(){
         m_chute.manualRetract();
     }
 
     @Override
-    public boolean isFinished(){
-        return true;
+    public void execute(){
+        
     }
 
+    @Override
+    public boolean isFinished(){
+        return false;
+    }
+
+@Override
+    public void end(boolean interrupted){
+        m_chute.stopMotor();
+    }
 }

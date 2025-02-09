@@ -2,12 +2,10 @@ package frc.robot;
 
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
-import frc.robot.commands.chute.ChuteStop;
 import frc.robot.commands.chute.ManualChuteExtend;
 import frc.robot.commands.chute.ManualChuteRetract;
 import frc.robot.commands.climber.ClimberExtend;
 
-import frc.robot.commands.climber.ClimberStop;
 import frc.robot.commands.climber.ManualClimberExtend;
 import frc.robot.commands.climber.ManualClimberRetract;
 import frc.robot.commands.commandGroup.Climb;
@@ -16,7 +14,13 @@ import frc.robot.commands.commandGroup.MoveToLevel;
 import frc.robot.commands.commandGroup.PivotSafely;
 import frc.robot.commands.drive.LockWheels;
 import frc.robot.commands.drive.SlowDrive;
+import frc.robot.commands.groundIntake.ManualGroundIntake;
+import frc.robot.commands.groundIntake.ManualGroundIntakeExtend;
+import frc.robot.commands.groundIntake.ManualGroundIntakeRetract;
+import frc.robot.commands.groundIntake.ManualGroundOuttake;
 import frc.robot.commands.manipulator.IntakeAlgae;
+import frc.robot.commands.manipulator.ManualGamePieceBackward;
+import frc.robot.commands.manipulator.ManualGamePieceFoward;
 import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
@@ -27,6 +31,7 @@ import frc.robot.subsystems.Climber;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+import edu.wpi.first.wpilibj2.command.button.POVButton;
 
 /*
  * Operator Interface, basical IO
@@ -99,9 +104,15 @@ public class OI {
         new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(new MoveToLevel(elevator, manipulator, 4));
 
         // Test controller
-        new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualChuteExtend(chute)).whileFalse(new ChuteStop(chute));
-        new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualChuteRetract(chute)).whileFalse(new ChuteStop(chute));
-        new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualClimberExtend(climber)).whileFalse(new ClimberStop(climber));
-        new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualClimberRetract(climber)).whileFalse(new ClimberStop(climber));
+        new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualChuteExtend(chute));
+        new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualChuteRetract(chute));
+        new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualClimberExtend(climber));
+        new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualClimberRetract(climber));
+        new POVButton(m_testController, 270).whileTrue(new ManualGroundIntakeExtend(groundIntake));
+        new POVButton(m_testController, 180).whileTrue(new ManualGroundIntakeRetract(groundIntake));
+        new POVButton(m_testController, 0).whileTrue(new ManualGroundIntake(groundIntake));
+        new POVButton(m_testController, 90).whileTrue(new ManualGroundOuttake(groundIntake));
+        new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(new ManualGamePieceFoward(manipulator));
+        new JoystickButton(m_testController, Button.kRightBumper.value).whileTrue(new ManualGamePieceBackward(manipulator));
     }
 }

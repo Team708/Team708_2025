@@ -89,6 +89,14 @@ public class GroundIntake extends SubsystemBase {
         m_extensionClosedLoopController.setReference(GroundIntakeConstants.kMaxRetraction, ControlType.kPosition);
     }
 
+    public void manualExtend() {
+        m_extensionSparkFlex.set(GroundIntakeConstants.kExtensionSpeed);
+    }
+
+    public void manualRetract() {
+        m_extensionSparkFlex.set(GroundIntakeConstants.kExtensionSpeed * -1);
+    }
+
     public void stopExtensionMotor() {
         // Stops motor and closed loop
         m_extensionSparkFlex.stopMotor();
@@ -101,6 +109,10 @@ public class GroundIntake extends SubsystemBase {
 
     public void intakeAlgae() {
         m_extensionSparkFlex.set(GroundIntakeConstants.kIntakeSpeed);
+    }
+
+    public void outtakeAlgae() {
+        m_extensionSparkFlex.set(GroundIntakeConstants.kIntakeSpeed * -1);
     }
 
     public boolean isExtended() {

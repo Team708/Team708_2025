@@ -12,14 +12,19 @@ public class ManualClimberRetract extends Command{
     }
 
     public void initialize() {
-
-    }
-
-    public void execute() {
         m_climber.retract();
     }
 
+    public void execute() {
+    
+    }
+
     public boolean isFinished() {
-        return true;
+        return false;
+    }
+
+    @Override
+    public void end(boolean interrupted){
+        m_climber.stopMotor();
     }
 }

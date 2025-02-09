@@ -14,12 +14,12 @@ public class IntakeAlgae extends Command {
 
     @Override
     public void initialize() {
-
+        m_manipulator.runGamePieceMotor(ManipulatorConstants.kAlgaeIntakeSpeed);
     }
 
     @Override
     public void execute() {
-        m_manipulator.runGamePieceMotor(ManipulatorConstants.kAlgaeIntakeSpeed);
+        
     }
 
     @Override

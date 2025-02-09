@@ -146,6 +146,14 @@ public class Manipulator extends SubsystemBase {
         m_gamePieceSparkFlex.stopMotor();
     }
 
+    public void manualGamePieceFoward(){
+        m_gamePieceSparkFlex.set(ManipulatorConstants.kGamePieceManualSpeed);
+    }
+
+    public void manualGamePieceBackward(){
+        m_gamePieceSparkFlex.set(ManipulatorConstants.kGamePieceManualSpeed * -1);
+    }
+
     public boolean isAtDesiredAngle() {
         // Determines if the difference between current angle and desired angle is below
         // a set threshold

@@ -13,16 +13,21 @@ public class ManualChuteExtend extends Command{
 
     @Override
     public void initialize(){
-
-    }
-
-    @Override
-    public void execute(){
         m_chute.manualExtend();
     }
 
     @Override
+    public void execute(){
+        
+    }
+
+    @Override
     public boolean isFinished(){
-        return true;
+        return false;
+    }
+
+    @Override
+    public void end(boolean interrupted){
+        m_chute.stopMotor();;
     }
 }

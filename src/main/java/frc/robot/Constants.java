@@ -235,6 +235,7 @@ public final class Constants {
     public static double kCoralSpeed = 0.5;
     public static double kAlgaeIntakeSpeed = -0.5;
     public static double kAlgaeOuttakeSpeed = 0.5;
+    public static double kGamePieceManualSpeed = 0.2;
 
     // Sensor channels
     public static int kCoralSensorChannel = 0;
@@ -245,6 +246,7 @@ public final class Constants {
     public static double kCoralL4 = 0.1;
     public static double kAlgae = 0.2;
     public static double kAlgaeBarge = 0.3;
+    
 
   }
 
@@ -278,8 +280,9 @@ public final class Constants {
     public static double kMaxExtension = 1; // Placeholder values, update later
     public static double kMaxRetraction = 0; // ^^^
 
-    // The speed of the intake
+    // Motor speed
     public static double kIntakeSpeed = 0.1; // TODO change direction after we get the ground intake
+    public static double kExtensionSpeed = 0.1;
 
   }
 
