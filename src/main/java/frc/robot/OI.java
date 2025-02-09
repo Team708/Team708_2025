@@ -6,6 +6,7 @@ import frc.robot.commands.climber.ClimberExtend;
 import frc.robot.commands.commandGroup.MoveToLevel;
 import frc.robot.commands.commandGroup.PivotSafely;
 import frc.robot.commands.drive.LockWheels;
+import frc.robot.commands.drive.SlowDrive;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
@@ -68,6 +69,7 @@ public class OI {
             Chute chute,
             Climber climber) {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new LockWheels(drivetrain));
+        new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));
 
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae));
         new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral));

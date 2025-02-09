@@ -30,6 +30,7 @@ public final class Constants {
     // the robot, rather the allowed maximum speeds
     public static final double kMaxSpeedMetersPerSecond = 8;
     public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
+    public static final double kMinSpeedMetersPerSecond = 2;
 
     // Chassis dimensions configuration
     // Distance between centers of right and left wheels on robot

@@ -79,6 +79,9 @@ public class Drivetrain extends SubsystemBase {
   SwerveDrivePoseEstimator m_poseEstimator = new SwerveDrivePoseEstimator(DriveConstants.kDriveKinematics,
       m_gyro.getRotation2d(), getPositions(), START_POSITION_1);
 
+  // Drive speed
+  private double m_driveSpeed = DriveConstants.kMaxSpeedMetersPerSecond;
+
   /** Creates a new DriveSubsystem. */
   public Drivetrain() {
     m_gyro.reset();
@@ -229,7 +232,7 @@ public class Drivetrain extends SubsystemBase {
   }
 
   public void setStates(SwerveModuleState[] targetStates) {
-    SwerveDriveKinematics.desaturateWheelSpeeds(targetStates, DriveConstants.kMaxSpeedMetersPerSecond);
+    SwerveDriveKinematics.desaturateWheelSpeeds(targetStates, m_driveSpeed);
     m_frontLeft.setDesiredState(targetStates[0]);
     m_frontRight.setDesiredState(targetStates[1]);
     m_rearLeft.setDesiredState(targetStates[2]);
@@ -259,8 +262,8 @@ public class Drivetrain extends SubsystemBase {
    */
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
     // Convert the commanded speeds into the correct units for the drivetrain
-    double xSpeedDelivered = xSpeed * DriveConstants.kMaxSpeedMetersPerSecond;
-    double ySpeedDelivered = ySpeed * DriveConstants.kMaxSpeedMetersPerSecond;
+    double xSpeedDelivered = xSpeed * m_driveSpeed;
+    double ySpeedDelivered = ySpeed * m_driveSpeed;
     double rotDelivered = rot * DriveConstants.kMaxAngularSpeed;
 
     // For field relative, we need feed in our pigeon 2 position
@@ -271,7 +274,7 @@ public class Drivetrain extends SubsystemBase {
             : new ChassisSpeeds(xSpeedDelivered, ySpeedDelivered, rotDelivered));
 
     SwerveDriveKinematics.desaturateWheelSpeeds(
-        swerveModuleStates, DriveConstants.kMaxSpeedMetersPerSecond);
+        swerveModuleStates, m_driveSpeed);
 
     // Set the module states to the calculate 'desired' state
     m_frontLeft.setDesiredState(swerveModuleStates[0]);
@@ -287,7 +290,7 @@ public class Drivetrain extends SubsystemBase {
    */
   public void setModuleStates(SwerveModuleState[] desiredStates) {
     SwerveDriveKinematics.desaturateWheelSpeeds(
-        desiredStates, DriveConstants.kMaxSpeedMetersPerSecond);
+        desiredStates, m_driveSpeed);
     m_frontLeft.setDesiredState(desiredStates[0]);
     m_frontRight.setDesiredState(desiredStates[1]);
     m_rearLeft.setDesiredState(desiredStates[2]);
@@ -311,5 +314,13 @@ public class Drivetrain extends SubsystemBase {
   public double getAngle() {
     return -m_gyro.getYaw().getValueAsDouble(); // Direction was reversed compared to the normal settings for //
                                                 // ModuleState calcuations
+  }
+
+  public void setSpeedFast() {
+    m_driveSpeed = DriveConstants.kMaxSpeedMetersPerSecond;
+  }
+
+  public void setSpeedSlow() {
+    m_driveSpeed = DriveConstants.kMinSpeedMetersPerSecond;
   }
 }
