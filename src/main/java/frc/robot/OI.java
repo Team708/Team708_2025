@@ -3,10 +3,13 @@ package frc.robot;
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.climber.ClimberExtend;
+import frc.robot.commands.commandGroup.GroundIntakeAlgae;
 import frc.robot.commands.commandGroup.MoveToLevel;
 import frc.robot.commands.commandGroup.PivotSafely;
 import frc.robot.commands.drive.LockWheels;
 import frc.robot.commands.drive.SlowDrive;
+import frc.robot.commands.manipulator.IntakeAlgae;
+import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
@@ -68,12 +71,15 @@ public class OI {
             GroundIntake groundIntake,
             Chute chute,
             Climber climber) {
-        new JoystickButton(m_driverController, Button.kX.value).whileTrue(new LockWheels(drivetrain));
         new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));
+        new JoystickButton(m_driverController, Button.kB.value).whileTrue(new LockWheels(drivetrain));
+        new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator));
+        new JoystickButton(m_driverController, Button.kX.value).whileTrue(new OuttakeAlgae(manipulator));
 
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae));
         new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral));
         new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new ClimberExtend(climber));
+        new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake));
 
         new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0));
         new JoystickButton(m_operatorController, Button.kRightBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 1));
