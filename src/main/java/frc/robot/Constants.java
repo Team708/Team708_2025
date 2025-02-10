@@ -168,18 +168,6 @@ public final class Constants {
     // Thesholds
     public static final double kDeadBand = 0.1;
 
-    // Heights
-    public static final double kL0Coral = 0;
-    public static final double kL1Coral = 1;
-    public static final double kL2Coral = 2;
-    public static final double kL3Coral = 3;
-    public static final double kL4Coral = 4;
-
-    public static final double kL0Algae = 0;
-    public static final double kL1Algae = 1;
-    public static final double kL2Algae = 2;
-    public static final double kL3Algae = 3;
-
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
 
