@@ -176,7 +176,7 @@ public class Manipulator extends SubsystemBase {
         m_isCoralMode = isCoralMode;
     }
 
-    public boolean detectReef() {
+    public boolean isReefDetected() {
         return m_reefSensor.get();
     }
 }

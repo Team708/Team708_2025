@@ -80,7 +80,7 @@ public class RobotContainer {
         OI.configureButtonBindings(m_drivetrain, m_elevator, m_manipulator, m_groundIntake, m_chute, m_climber);
         Trigger coralTrigger = new Trigger(() -> m_manipulator.hasCoral() && 
                                                  m_manipulator.isCoralMode() && 
-                                                 m_manipulator.detectReef());
+                                                 m_manipulator.isReefDetected());
 
         coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
     }
