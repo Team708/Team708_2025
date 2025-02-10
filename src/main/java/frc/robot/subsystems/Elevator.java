@@ -15,6 +15,8 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.Constants.ModuleConstants;
+import frc.robot.Constants.OIConstants;
+import frc.robot.OI;
 
 public class Elevator extends SubsystemBase {
   // Motors and configs
@@ -86,7 +88,7 @@ public class Elevator extends SubsystemBase {
   public void stopElevator() {
     m_Leader.stopMotor();
   }
-
+  
   // Check if we've moved to our desired position.
   public boolean endCheck(double desiredPosition) {
     double difference = desiredPosition - this.getCurrentPosition();

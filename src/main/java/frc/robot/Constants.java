@@ -173,7 +173,6 @@ public final class Constants {
 
     // Position where the manipulator can pivot safely
     public static double kSafePosition = kDangerZone + 5; // TODO Change when we get the elevator
-
   }
 
   public static final class ManipulatorConstants {
@@ -335,6 +334,7 @@ public final class Constants {
     // Deadband prevent very slight inputs from driving the motor
     // Reduces how twitchy it is
     public static final double kDriveDeadband = 0.15;
+    public static final double kTestDeadBandLeftY = 0.05;
   }
 
   public static final class AutoConstants {

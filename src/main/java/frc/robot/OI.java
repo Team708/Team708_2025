@@ -54,7 +54,8 @@ public class OI {
     private static double deadBand(double input) {
         if (Math.abs(input) > Math.abs(OIConstants.kDriveDeadband)) {
             return input;
-        } else {
+        } 
+        else {
             return 0.0;
         }
     }
@@ -75,6 +76,10 @@ public class OI {
     // This is the right joystick X axis
     public double getRotation() {
         return -deadBand(m_driverController.getRightX());
+    }
+
+    public static double getTestLeftY() {
+        return deadBand(m_testController.getLeftY());
     }
 
     // Configure non joystick inputs
