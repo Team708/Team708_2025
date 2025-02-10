@@ -13,6 +13,7 @@ import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.GroundIntake;
 import frc.robot.commands.commandGroup.ScoreCoral;
 import frc.robot.commands.drive.DriveWithController;
+import frc.robot.commands.elevator.ManualMoveElevator;
 import frc.robot.subsystems.Chute;
 import frc.robot.subsystems.Climber;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -78,10 +79,13 @@ public class RobotContainer {
      */
     private void configureButtonBindings() {
         OI.configureButtonBindings(m_drivetrain, m_elevator, m_manipulator, m_groundIntake, m_chute, m_climber);
+        
         Trigger coralTrigger = new Trigger(() -> m_manipulator.hasCoral() && 
                                                  m_manipulator.isCoralMode() && 
                                                  m_manipulator.isReefDetected());
-
         coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
+
+        Trigger leftJoystickTrigger = new Trigger(() -> (Math.abs(m_oi.getTestLeftY()) > 0));
+        leftJoystickTrigger.onTrue(new ManualMoveElevator(m_elevator, m_oi.getTestLeftY()));
     }
 }

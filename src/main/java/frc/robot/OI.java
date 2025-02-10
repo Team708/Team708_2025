@@ -78,7 +78,7 @@ public class OI {
         return -deadBand(m_driverController.getRightX());
     }
 
-    public static double getTestLeftY() {
+    public double getTestLeftY() {
         return deadBand(m_testController.getLeftY());
     }
 
