@@ -6,10 +6,8 @@ import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLimitSwitch;
-import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 import com.revrobotics.spark.config.SparkFlexConfig;
-import com.revrobotics.spark.config.SparkMaxConfig;
 import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
@@ -21,8 +19,8 @@ public class GroundIntake extends SubsystemBase {
     // motors and configs
     private final SparkFlex m_extensionSparkFlex;
     private final SparkFlexConfig m_extensionConfig;
-    private final SparkMax m_intakeSparkMax;
-    private final SparkMaxConfig m_intakeConfig;
+    private final SparkFlex m_intakeSparkMax;
+    private final SparkFlexConfig m_intakeConfig;
 
     // Encoder
     private final RelativeEncoder m_extensionEncoder;
@@ -38,8 +36,8 @@ public class GroundIntake extends SubsystemBase {
         // Creates motors and configs
         m_extensionSparkFlex = new SparkFlex(GroundIntakeConstants.kExtensionCanId, MotorType.kBrushless);
         m_extensionConfig = new SparkFlexConfig();
-        m_intakeSparkMax = new SparkMax(GroundIntakeConstants.kIntakeCanId, MotorType.kBrushless);
-        m_intakeConfig = new SparkMaxConfig();
+        m_intakeSparkMax = new SparkFlex(GroundIntakeConstants.kIntakeCanId, MotorType.kBrushless);
+        m_intakeConfig = new SparkFlexConfig();
 
         // Creates encoder
         m_extensionEncoder = m_extensionSparkFlex.getEncoder();

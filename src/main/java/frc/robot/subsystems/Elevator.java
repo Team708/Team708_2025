@@ -15,8 +15,6 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.Constants.ModuleConstants;
-import frc.robot.Constants.OIConstants;
-import frc.robot.OI;
 
 public class Elevator extends SubsystemBase {
   // Motors and configs

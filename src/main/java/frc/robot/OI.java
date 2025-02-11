@@ -4,7 +4,6 @@ import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.chute.ManualChuteExtend;
 import frc.robot.commands.chute.ManualChuteRetract;
-import frc.robot.commands.climber.ClimberExtend;
 
 import frc.robot.commands.climber.ManualClimberExtend;
 import frc.robot.commands.climber.ManualClimberRetract;

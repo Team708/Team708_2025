@@ -4,7 +4,6 @@ import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.commands.elevator.MoveElevatorToSafety;
 import frc.robot.commands.groundIntake.GroundIntakeExtend;
-import frc.robot.commands.commandGroup.IntakeGroundAlgae;
 import frc.robot.commands.groundIntake.GroundIntakeRetract;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
