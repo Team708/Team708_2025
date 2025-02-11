@@ -31,6 +31,7 @@ public final class Constants {
     public static final double kMaxSpeedMetersPerSecond = 8;
     public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
     public static final double kMinSpeedMetersPerSecond = 2;
+    public static final double kMinAngularSpeed = 1 * Math.PI;
 
     // Chassis dimensions configuration
     // Distance between centers of right and left wheels on robot
@@ -82,6 +83,11 @@ public final class Constants {
     public static final double kFrontRightCanOffset = .05;
     public static final double kRearLeftCanOffset = 0.3;
     public static final double kRearRightCanOffset = .96;
+
+    // Slew values
+    public static final double kSlewX = 12.0;
+    public static final double kSlewY = 12.0;
+    public static final double kSlewR = 20.0;
 
   }
 

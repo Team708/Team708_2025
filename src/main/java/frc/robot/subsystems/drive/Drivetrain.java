@@ -12,6 +12,7 @@ import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 
 import edu.wpi.first.math.estimator.SwerveDrivePoseEstimator;
+import edu.wpi.first.math.filter.SlewRateLimiter;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.kinematics.ChassisSpeeds;
@@ -81,6 +82,12 @@ public class Drivetrain extends SubsystemBase {
 
   // Drive speed
   private double m_driveSpeed = DriveConstants.kMaxSpeedMetersPerSecond;
+  private double m_rotSpeed = DriveConstants.kMaxAngularSpeed;
+
+  // Slew
+  private final SlewRateLimiter m_slewX = new SlewRateLimiter(DriveConstants.kSlewX);
+  private final SlewRateLimiter m_slewY = new SlewRateLimiter(DriveConstants.kSlewY);
+  private final SlewRateLimiter m_slewR = new SlewRateLimiter(DriveConstants.kSlewR);
 
   /** Creates a new DriveSubsystem. */
   public Drivetrain() {
@@ -262,9 +269,9 @@ public class Drivetrain extends SubsystemBase {
    */
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
     // Convert the commanded speeds into the correct units for the drivetrain
-    double xSpeedDelivered = xSpeed * m_driveSpeed;
-    double ySpeedDelivered = ySpeed * m_driveSpeed;
-    double rotDelivered = rot * DriveConstants.kMaxAngularSpeed;
+    double xSpeedDelivered = m_slewX.calculate(xSpeed * m_driveSpeed);
+    double ySpeedDelivered = m_slewY.calculate(ySpeed * m_driveSpeed);
+    double rotDelivered = m_slewR.calculate(rot * m_rotSpeed);
 
     // For field relative, we need feed in our pigeon 2 position
     var swerveModuleStates = DriveConstants.kDriveKinematics.toSwerveModuleStates(
@@ -318,9 +325,11 @@ public class Drivetrain extends SubsystemBase {
 
   public void setSpeedFast() {
     m_driveSpeed = DriveConstants.kMaxSpeedMetersPerSecond;
+    m_rotSpeed = DriveConstants.kMaxAngularSpeed;
   }
 
   public void setSpeedSlow() {
     m_driveSpeed = DriveConstants.kMinSpeedMetersPerSecond;
+    m_rotSpeed = DriveConstants.kMinAngularSpeed;
   }
 }
