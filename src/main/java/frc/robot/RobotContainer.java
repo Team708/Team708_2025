@@ -14,6 +14,7 @@ import frc.robot.subsystems.GroundIntake;
 import frc.robot.commands.commandGroup.ScoreCoral;
 import frc.robot.commands.drive.DriveWithController;
 import frc.robot.commands.elevator.ManualMoveElevator;
+import frc.robot.commands.manipulator.ManualPivot;
 import frc.robot.subsystems.Chute;
 import frc.robot.subsystems.Climber;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -87,5 +88,8 @@ public class RobotContainer {
 
         Trigger leftJoystickTrigger = new Trigger(() -> (Math.abs(m_oi.getTestLeftY()) > 0));
         leftJoystickTrigger.onTrue(new ManualMoveElevator(m_elevator, m_oi.getTestLeftY()));
+
+        Trigger rightJoystickTrigger = new Trigger(() -> (Math.abs(m_oi.getTestRightY()) > 0));
+        rightJoystickTrigger.onTrue(new ManualPivot(m_manipulator, m_oi.getTestRightY()));
     }
 }

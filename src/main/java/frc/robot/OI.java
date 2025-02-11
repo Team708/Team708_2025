@@ -81,6 +81,10 @@ public class OI {
         return deadBand(m_testController.getLeftY());
     }
 
+    public double getTestRightY() {
+        return deadBand(m_testController.getRightY());
+    }
+
     // Configure non joystick inputs
     public static void configureButtonBindings(
             Drivetrain drivetrain,
