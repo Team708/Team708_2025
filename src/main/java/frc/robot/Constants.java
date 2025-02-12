@@ -45,14 +45,14 @@ public final class Constants {
         new Translation2d(-kWheelBase / 2, -kTrackWidth / 2));
 
     // SPARK FLEX CAN IDs
-    public static final int kFrontLeftDrivingCanId = 13;
+    public static final int kFrontLeftDrivingCanId = 12;
     public static final int kFrontRightDrivingCanId = 14;
-    public static final int kRearLeftDrivingCanId = 12;
+    public static final int kRearLeftDrivingCanId = 13;
     public static final int kRearRightDrivingCanId = 11;
 
-    public static final int kFrontLeftTurningCanId = 17;
+    public static final int kFrontLeftTurningCanId = 16;
     public static final int kFrontRightTurningCanId = 18;
-    public static final int kRearLeftTurningCanId = 16;
+    public static final int kRearLeftTurningCanId = 17;
     public static final int kRearRightTurningCanId = 15;
 
     public static final boolean kFrontLeftDrivingInverted = false;
@@ -130,7 +130,7 @@ public final class Constants {
     public static final double kTurningMaxOutput = 1;
 
     // Brake mode
-    public static final IdleMode kDrivingMotorIdleMode = IdleMode.kBrake;
+    public static final IdleMode kDrivingMotorIdleMode = IdleMode.kCoast;
     public static final IdleMode kTurningMotorIdleMode = IdleMode.kBrake;
 
     // Current limits
