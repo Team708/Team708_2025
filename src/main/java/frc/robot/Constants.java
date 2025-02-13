@@ -8,6 +8,8 @@ import java.util.HashMap;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 // import com.revrobotics.Spark.SparkFlex.IdleMode;
 
+import edu.wpi.first.math.geometry.Pose2d;
+import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.kinematics.SwerveDriveKinematics;
 import edu.wpi.first.math.util.Units;
@@ -89,6 +91,13 @@ public final class Constants {
     public static final double kSlewY = 12.0;
     public static final double kSlewR = 20.0;
 
+    // Reef positions
+    // Rotation2d() does not matter for calculations but is required for constructor
+    public static final Pose2d kRedReefPosition = new Pose2d(4.5, 0.0, new Rotation2d()); 
+    public static final Pose2d kBlueReefPosition = new Pose2d(13.07, 4.0, new Rotation2d());
+    public static double kCenteringP;
+    public static double kCenteringI;
+    public static double kCenteringD;
   }
 
   public static final class ModuleConstants {
