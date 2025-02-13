@@ -13,6 +13,7 @@ import frc.robot.commands.commandGroup.MoveToLevel;
 import frc.robot.commands.commandGroup.PivotSafely;
 import frc.robot.commands.drive.LockWheels;
 import frc.robot.commands.drive.SlowDrive;
+import frc.robot.commands.manipulator.BargeModeCommand;
 import frc.robot.commands.manipulator.IntakeAlgae;
 import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.commands.manual.ManualGamePieceBackward;
@@ -104,6 +105,7 @@ public class OI {
         new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral));
         new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute));
         new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake));
+        new JoystickButton(m_operatorController, Button.kBack.value).onTrue(new BargeModeCommand(elevator, manipulator, drivetrain));
 
         new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0));
         new JoystickButton(m_operatorController, Button.kRightBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 1));

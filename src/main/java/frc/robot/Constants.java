@@ -351,4 +351,8 @@ public final class Constants {
     public static final double kFreeSpeedRpm = 6784;
   }
 
+  public static final class fieldElementConstants {
+    public static final double kBargeCenterX = 8.457;//measurements are in onenote, converted to meters 
+  }
+
 }

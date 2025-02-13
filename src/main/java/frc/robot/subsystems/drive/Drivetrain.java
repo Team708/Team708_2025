@@ -25,6 +25,7 @@ import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import frc.robot.Constants;
 import frc.robot.Constants.DriveConstants;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -331,5 +332,18 @@ public class Drivetrain extends SubsystemBase {
   public void setSpeedSlow() {
     m_driveSpeed = DriveConstants.kMinSpeedMetersPerSecond;
     m_rotSpeed = DriveConstants.kMinAngularSpeed;
+  }
+
+  public double getRobotPositionX() {
+    return this.getPose().getX();
+  }
+
+  public double getRobotVelocityX() {
+    ChassisSpeeds cs = getRobotRelativeSpeeds();
+    return cs.vxMetersPerSecond;//returns the forward/backward velocity of the robot (x direction)
+  }
+
+  public double distanceToBargeCenter() {
+    return Math.abs(Constants.fieldElementConstants.kBargeCenterX - getRobotPositionX());
   }
 }
