@@ -18,35 +18,35 @@ import frc.robot.Constants.ModuleConstants;
 
 public class Elevator extends SubsystemBase {
   // Motors and configs
-  private final SparkFlex m_Leader;
-  private final SparkFlexConfig m_LeaderConfig;
-  private final SparkFlex m_Follower;
-  private final SparkFlexConfig m_FollowerConfig;
+  private final SparkFlex m_leader;
+  private final SparkFlexConfig m_leaderConfig;
+  private final SparkFlex m_follower;
+  private final SparkFlexConfig m_followerConfig;
 
   // Encoders
-  private final RelativeEncoder m_LeaderEncoder;
+  private final RelativeEncoder m_leaderEncoder;
 
   // PID Controllers, grab off leader
-  private final SparkClosedLoopController m_ElevatorPID;
+  private final SparkClosedLoopController m_elevatorPID;
 
   // Limit switch
   private final SparkLimitSwitch m_bottomLimit;
 
   public Elevator() {
     // Setup Motors
-    m_Leader = new SparkFlex(Constants.ElevatorConstants.kLeaderCanID, MotorType.kBrushless);
-    m_LeaderConfig = new SparkFlexConfig();
-    m_Follower = new SparkFlex(Constants.ElevatorConstants.kFollowerCanID, MotorType.kBrushless);
-    m_FollowerConfig = new SparkFlexConfig();
+    m_leader = new SparkFlex(Constants.ElevatorConstants.kLeaderCanID, MotorType.kBrushless);
+    m_leaderConfig = new SparkFlexConfig();
+    m_follower = new SparkFlex(Constants.ElevatorConstants.kFollowerCanID, MotorType.kBrushless);
+    m_followerConfig = new SparkFlexConfig();
 
     // Setup encoders
-    m_LeaderEncoder = m_Leader.getEncoder();
+    m_leaderEncoder = m_leader.getEncoder();
 
     // Setup PID Controllers
     // Closed loop feedback PIDControllers
-    m_ElevatorPID = m_Leader.getClosedLoopController();
+    m_elevatorPID = m_leader.getClosedLoopController();
 
-    m_LeaderConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+    m_leaderConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
         // Closed Loop slot defaults to slot 0
         .p(ElevatorConstants.kElevatorP)
         .i(ElevatorConstants.kElevatorI)
@@ -54,37 +54,37 @@ public class Elevator extends SubsystemBase {
         .outputRange(ElevatorConstants.kElevatorMinOutput,
             ElevatorConstants.kElevatorMaxOutput);
 
-    m_LeaderConfig.idleMode(ModuleConstants.kDrivingMotorIdleMode);
-    m_LeaderConfig.smartCurrentLimit(ModuleConstants.kDrivingMotorStallLimit);
+    m_leaderConfig.idleMode(ModuleConstants.kDrivingMotorIdleMode);
+    m_leaderConfig.smartCurrentLimit(ModuleConstants.kDrivingMotorStallLimit);
 
-    m_FollowerConfig.follow(Constants.ElevatorConstants.kLeaderCanID);
+    m_followerConfig.follow(Constants.ElevatorConstants.kLeaderCanID);
 
-    m_Leader.configure(m_LeaderConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-    m_Follower.configure(m_FollowerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    m_leader.configure(m_leaderConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    m_follower.configure(m_followerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
 
     // Define limit switch
-    m_bottomLimit = m_Leader.getReverseLimitSwitch();
+    m_bottomLimit = m_leader.getReverseLimitSwitch();
   }
 
   @Override
   public void periodic() {
     if (m_bottomLimit.isPressed()) {
-      m_LeaderEncoder.setPosition(0);
+      m_leaderEncoder.setPosition(0);
     }
   }
 
   // Move to position using close loop pid controller
   public void moveToPosition(double desiredPosition) {
-    m_ElevatorPID.setReference(desiredPosition, ControlType.kPosition);
+    m_elevatorPID.setReference(desiredPosition, ControlType.kPosition);
   }
 
   // Get current position off encoder
   public double getCurrentPosition() {
-    return m_LeaderEncoder.getPosition();
+    return m_leaderEncoder.getPosition();
   }
 
   public void stopElevator() {
-    m_Leader.stopMotor();
+    m_leader.stopMotor();
   }
   
   // Check if we've moved to our desired position.
