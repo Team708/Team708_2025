@@ -1,4 +1,4 @@
-package frc.robot.commands.chute;
+package frc.robot.commands.manual;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Chute;

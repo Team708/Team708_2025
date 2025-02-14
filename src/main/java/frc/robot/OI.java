@@ -2,11 +2,6 @@ package frc.robot;
 
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
-import frc.robot.commands.chute.ManualChuteExtend;
-import frc.robot.commands.chute.ManualChuteRetract;
-
-import frc.robot.commands.climber.ManualClimberExtend;
-import frc.robot.commands.climber.ManualClimberRetract;
 import frc.robot.commands.commandGroup.Climb;
 import frc.robot.commands.commandGroup.GroundIntakeAlgae;
 import frc.robot.commands.commandGroup.MoveToLevel;
@@ -15,6 +10,10 @@ import frc.robot.commands.drive.LockWheels;
 import frc.robot.commands.drive.SlowDrive;
 import frc.robot.commands.manipulator.IntakeAlgae;
 import frc.robot.commands.manipulator.OuttakeAlgae;
+import frc.robot.commands.manual.ManualChuteExtend;
+import frc.robot.commands.manual.ManualChuteRetract;
+import frc.robot.commands.manual.ManualClimberExtend;
+import frc.robot.commands.manual.ManualClimberRetract;
 import frc.robot.commands.manual.ManualGamePieceBackward;
 import frc.robot.commands.manual.ManualGamePieceFoward;
 import frc.robot.commands.manual.ManualGroundIntake;
