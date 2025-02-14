@@ -12,9 +12,7 @@ import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 import com.revrobotics.spark.config.SparkFlexConfig;
 
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-import frc.robot.Constants;
 import frc.robot.Constants.ElevatorConstants;
-import frc.robot.Constants.ModuleConstants;
 
 public class Elevator extends SubsystemBase {
   // Motors and configs
@@ -34,9 +32,9 @@ public class Elevator extends SubsystemBase {
 
   public Elevator() {
     // Setup Motors
-    m_leader = new SparkFlex(Constants.ElevatorConstants.kLeaderCanID, MotorType.kBrushless);
+    m_leader = new SparkFlex(ElevatorConstants.kLeaderCanID, MotorType.kBrushless);
     m_leaderConfig = new SparkFlexConfig();
-    m_follower = new SparkFlex(Constants.ElevatorConstants.kFollowerCanID, MotorType.kBrushless);
+    m_follower = new SparkFlex(ElevatorConstants.kFollowerCanID, MotorType.kBrushless);
     m_followerConfig = new SparkFlexConfig();
 
     // Setup encoders
@@ -54,10 +52,10 @@ public class Elevator extends SubsystemBase {
         .outputRange(ElevatorConstants.kElevatorMinOutput,
             ElevatorConstants.kElevatorMaxOutput);
 
-    m_leaderConfig.idleMode(ModuleConstants.kDrivingMotorIdleMode);
-    m_leaderConfig.smartCurrentLimit(ModuleConstants.kDrivingMotorStallLimit);
+    m_leaderConfig.idleMode(ElevatorConstants.kElevatorMotorIdleMode);
+    m_leaderConfig.smartCurrentLimit(ElevatorConstants.kElevatorMotorStallLimit);
 
-    m_followerConfig.follow(Constants.ElevatorConstants.kLeaderCanID);
+    m_followerConfig.follow(ElevatorConstants.kLeaderCanID);
 
     m_leader.configure(m_leaderConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
     m_follower.configure(m_followerConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);

@@ -143,8 +143,8 @@ public final class Constants {
     public static final IdleMode kTurningMotorIdleMode = IdleMode.kBrake;
 
     // Current limits
-    public static final int kDrivingMotorStallLimit = 50; // amps
-    public static final int kTurningMotorStallLimit = 20; // amps
+    public static final int kDrivingMotorStallLimit = 60; // amps
+    public static final int kTurningMotorStallLimit = 30; // amps
 
     // CAN BUS
     public static final String kCanBusId = "rio";
@@ -188,6 +188,12 @@ public final class Constants {
 
     // Position where the manipulator can pivot safely
     public static double kSafePosition = kDangerZone + 5; // TODO Change when we get the elevator
+
+    // Current limits
+    public static int kElevatorMotorStallLimit = 60;
+
+    // Idle mode
+    public static IdleMode kElevatorMotorIdleMode = IdleMode.kBrake;
   }
 
   public static final class ManipulatorConstants {
@@ -330,7 +336,7 @@ public final class Constants {
 
     // Determines idle mode and current limit
     public static IdleMode kClimberIdleMode = IdleMode.kBrake;
-    public static int kClimberStallLimit = 40;
+    public static int kClimberStallLimit = 100;
 
     // The climber extending and retracting speeds
     public static double kExtendSpeed = 0.1;

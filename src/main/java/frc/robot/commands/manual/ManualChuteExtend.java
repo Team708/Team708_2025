@@ -28,6 +28,6 @@ public class ManualChuteExtend extends Command{
 
     @Override
     public void end(boolean interrupted){
-        m_chute.stopMotor();;
+        m_chute.stopMotor();
     }
 }
