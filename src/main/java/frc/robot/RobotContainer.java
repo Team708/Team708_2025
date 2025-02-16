@@ -15,7 +15,6 @@ import frc.robot.subsystems.CANdleSystem;
 import frc.robot.commands.commandGroup.MoveToLevel;
 import frc.robot.commands.commandGroup.ScoreCoral;
 import frc.robot.commands.drive.DriveWithController;
-import frc.robot.commands.manipulator.OuttakeCoral;
 import frc.robot.commands.manual.ManualMoveElevator;
 import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.Chute;
