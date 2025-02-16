@@ -336,14 +336,17 @@ public final class Constants {
 
     // Determines idle mode and current limit
     public static IdleMode kClimberIdleMode = IdleMode.kBrake;
-    public static int kClimberStallLimit = 100;
+    public static int kClimberStallLimit = 40;
 
     // The climber extending and retracting speeds
     public static double kExtendSpeed = 0.1;
     public static double kRetractSpeed = -0.1;
 
     // Sensor DIO ports
-    public static int kBeamBreak = 3;
+    public static int kBeamBreak1;
+    public static int kBeamBreak2;
+    public static int kCageLimitSwitch1;
+    public static int kCageLimitSwitch2;
   }
 
   public static final class OIConstants {
