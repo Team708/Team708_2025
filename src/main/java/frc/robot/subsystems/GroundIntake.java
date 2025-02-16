@@ -13,6 +13,7 @@ import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkBase.ResetMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class GroundIntake extends SubsystemBase {
@@ -77,6 +78,13 @@ public class GroundIntake extends SubsystemBase {
         m_extensionSparkFlex.configure(m_extensionConfig, ResetMode.kResetSafeParameters,
                 PersistMode.kPersistParameters);
         m_intakeSparkMax.configure(m_intakeConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    }
+
+    @Override
+    public void periodic(){
+        SmartDashboard.putNumber("Ground Intake Extend Encoder: ", m_extensionEncoder.getPosition());
+        SmartDashboard.putBoolean("Ground Intake Extended: ", isExtended());
+        SmartDashboard.putBoolean("Ground Intake Retracted: ", isRetracted());
     }
 
     public void extend() {

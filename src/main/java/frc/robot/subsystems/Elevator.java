@@ -11,6 +11,7 @@ import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 import com.revrobotics.spark.config.SparkFlexConfig;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.ElevatorConstants;
 
@@ -69,6 +70,8 @@ public class Elevator extends SubsystemBase {
     if (m_bottomLimit.isPressed()) {
       m_leaderEncoder.setPosition(0);
     }
+    SmartDashboard.putNumber("Elevator Encoder: ", m_leaderEncoder.getPosition());
+    SmartDashboard.putBoolean("Elevator bottom limit reached: ", m_bottomLimit.isPressed());
   }
 
   // Move to position using close loop pid controller

@@ -27,7 +27,6 @@ public class Manipulator extends SubsystemBase {
 
     // Encoder
     private final AbsoluteEncoder m_pivotEncoder;
-    private final RelativeEncoder m_gamePieceEncoder;
 
     // Sensors
     private final DigitalInput m_coralSensor;
@@ -55,7 +54,6 @@ public class Manipulator extends SubsystemBase {
 
         // Creates encoder
         m_pivotEncoder = m_pivotSparkFlex.getAbsoluteEncoder();
-        m_gamePieceEncoder = m_gamePieceSparkFlex.getEncoder();
 
         // Creates sensors to detect game pieces
         m_coralSensor = new DigitalInput(ManipulatorConstants.kCoralSensorChannel);
@@ -115,8 +113,10 @@ public class Manipulator extends SubsystemBase {
     @Override
     public void periodic() {
         SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
-        SmartDashboard.putBoolean("Is at desired Angle: ", isAtDesiredAngle());
-        SmartDashboard.putBoolean("Coral Sensor: ", hasCoral());
+        SmartDashboard.putBoolean("Manipulator is at desired Angle: ", isAtDesiredAngle());
+        SmartDashboard.putBoolean("Has Coral: ", hasCoral());
+        SmartDashboard.putBoolean("Has Algae: ", hasAlgae());
+        SmartDashboard.putBoolean("Detects Reef: ", isReefDetected());
         SmartDashboard.putBoolean("Is Coral Mode: ", m_isCoralMode);
     }
 
