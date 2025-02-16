@@ -255,6 +255,9 @@ public final class Constants {
     public static double kAlgae = 0.2;
     public static double kAlgaeBarge = 0.3;
     
+    // Pose constants for coral intake
+    public static double kCoralStationZoneBlue = 2.8;
+    public static double kCoralStationZoneRed = 14.7;
 
   }
 
