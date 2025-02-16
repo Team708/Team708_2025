@@ -8,6 +8,7 @@ import frc.robot.commands.commandGroup.MoveToLevel;
 import frc.robot.commands.commandGroup.PivotSafely;
 import frc.robot.commands.drive.LockWheels;
 import frc.robot.commands.drive.SlowDrive;
+import frc.robot.commands.leds.SetTargetLEDs;
 import frc.robot.commands.manipulator.IntakeAlgae;
 import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.commands.manual.ManualChuteExtend;
@@ -20,12 +21,9 @@ import frc.robot.commands.manual.ManualGroundIntake;
 import frc.robot.commands.manual.ManualGroundIntakeExtend;
 import frc.robot.commands.manual.ManualGroundIntakeRetract;
 import frc.robot.commands.manual.ManualGroundOuttake;
+import frc.robot.commands.leds.SetTargetLEDs;
+import frc.robot.subsystems.*;
 import frc.robot.subsystems.drive.Drivetrain;
-import frc.robot.subsystems.Elevator;
-import frc.robot.subsystems.Manipulator;
-import frc.robot.subsystems.GroundIntake;
-import frc.robot.subsystems.Chute;
-import frc.robot.subsystems.Climber;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
@@ -91,7 +89,9 @@ public class OI {
             Manipulator manipulator,
             GroundIntake groundIntake,
             Chute chute,
-            Climber climber) {
+            Climber climber,
+            CANdleSystem CANdleSystem1,
+            CANdleSystem CANdleSystem2) {
         // Driver controller
         new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));
         new JoystickButton(m_driverController, Button.kB.value).whileTrue(new LockWheels(drivetrain));
@@ -122,5 +122,16 @@ public class OI {
         new POVButton(m_testController, 90).whileTrue(new ManualGroundOuttake(groundIntake));
         new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(new ManualGamePieceFoward(manipulator));
         new JoystickButton(m_testController, Button.kRightBumper.value).whileTrue(new ManualGamePieceBackward(manipulator));
+
+        new JoystickButton(m_testController, Button.kLeftStick.value)
+                                        .onTrue(new SetTargetLEDs(CANdleSystem1, 255,0,0))
+                                        .onFalse(new SetTargetLEDs(CANdleSystem1, 0,255,0))
+                                        .onTrue(new SetTargetLEDs(CANdleSystem2, 0,255,0))
+                                        .onFalse(new SetTargetLEDs(CANdleSystem2, 255,0,0));
+        new JoystickButton(m_testController, Button.kRightStick.value)
+                                        .onTrue(new SetTargetLEDs(CANdleSystem1, 0,0,255))
+                                        .onFalse(new SetTargetLEDs(CANdleSystem1, 255,255,255))
+                                        .onTrue(new SetTargetLEDs(CANdleSystem2, 255,255,255))
+                                        .onFalse(new SetTargetLEDs(CANdleSystem2, 0,0,255));                                                
     }
 }

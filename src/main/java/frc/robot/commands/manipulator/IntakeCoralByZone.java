@@ -5,11 +5,11 @@ import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.drive.Drivetrain;
 
-public class IntakeCoralZone extends Command {
+public class IntakeCoralByZone extends Command {
     private final Manipulator m_manipulator;
     private final Drivetrain m_drivetrain;
 
-    public IntakeCoralZone(Manipulator manipulator, Drivetrain drivetrain) {
+    public IntakeCoralByZone(Manipulator manipulator, Drivetrain drivetrain) {
         m_manipulator = manipulator;
         m_drivetrain = drivetrain;
         addRequirements(m_manipulator);

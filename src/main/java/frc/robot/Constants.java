@@ -349,8 +349,8 @@ public final class Constants {
   public static final class OIConstants {
     // Controller ports
     public static final int kDriverControllerPort = 0;
-    public static final int kOperatorControllerPort = 0;
-    public static int kTestControllerPort = 0;
+    public static final int kOperatorControllerPort = 1;
+    public static int kTestControllerPort = 2;
     
     // Deadband prevent very slight inputs from driving the motor
     // Reduces how twitchy it is

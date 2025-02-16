@@ -11,6 +11,7 @@ import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.GroundIntake;
+import frc.robot.subsystems.CANdleSystem;
 import frc.robot.commands.commandGroup.ScoreCoral;
 import frc.robot.commands.drive.DriveWithController;
 import frc.robot.commands.manual.ManualMoveElevator;
@@ -40,6 +41,8 @@ public class RobotContainer {
     private final GroundIntake m_groundIntake = new GroundIntake();
     private final Chute m_chute = new Chute();
     private final Climber m_climber = new Climber();
+    private final CANdleSystem m_candle1 = new CANdleSystem(1);
+    private final CANdleSystem m_candle2 = new CANdleSystem(2);
 
     // Selector for different automonous modes
     private final SendableChooser<Command> autoChooser;
@@ -79,7 +82,7 @@ public class RobotContainer {
      * {@link JoystickButton}.
      */
     private void configureButtonBindings() {
-        OI.configureButtonBindings(m_drivetrain, m_elevator, m_manipulator, m_groundIntake, m_chute, m_climber);
+        OI.configureButtonBindings(m_drivetrain, m_elevator, m_manipulator, m_groundIntake, m_chute, m_climber, m_candle1, m_candle2);
         
         Trigger coralTrigger = new Trigger(() -> m_manipulator.hasCoral() && 
                                                  m_manipulator.isCoralMode() && 
