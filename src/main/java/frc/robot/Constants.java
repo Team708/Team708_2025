@@ -346,10 +346,10 @@ public final class Constants {
     public static double kRetractSpeed = -0.1;
 
     // Sensor DIO ports
-    public static int kBeamBreak1;
-    public static int kBeamBreak2;
-    public static int kCageLimitSwitch1;
-    public static int kCageLimitSwitch2;
+    public static int kBeamBreak1=21;
+    public static int kBeamBreak2=22;
+    public static int kCageLimitSwitch1=23;
+    public static int kCageLimitSwitch2=24;
   }
 
   public static final class OIConstants {
