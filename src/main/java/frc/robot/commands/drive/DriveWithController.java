@@ -23,7 +23,6 @@ public class DriveWithController extends Command {
 
     @Override
     public void execute() {
-        SmartDashboard.putNumber("rotation get", m_rotation.get());
         m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), m_rotation.get(), true);
     }
 }
