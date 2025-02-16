@@ -99,10 +99,10 @@ public class RobotContainer {
                                                  m_manipulator.isReefDetected());
         coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
 
-        Trigger leftJoystickTrigger = new Trigger(() -> (Math.abs(m_oi.getTestLeftY()) > 0));
+        Trigger leftJoystickTrigger = new Trigger(() -> (Math.abs(m_oi.getTestLeftY()) > 0.1));
         leftJoystickTrigger.onTrue(new ManualMoveElevator(m_elevator, m_oi.getTestLeftY()));
 
-        Trigger rightJoystickTrigger = new Trigger(() -> (Math.abs(m_oi.getTestRightY()) > 0));
+        Trigger rightJoystickTrigger = new Trigger(() -> (Math.abs(m_oi.getTestRightY()) > 0.1));
         rightJoystickTrigger.onTrue(new ManualPivot(m_manipulator, m_oi.getTestRightY()));
     }
 }
