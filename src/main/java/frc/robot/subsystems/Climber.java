@@ -17,7 +17,10 @@ public class Climber extends SubsystemBase {
     private final SparkFlexConfig m_climberConfig;
     private final SparkLimitSwitch m_extendLimitSwitch;
     private final SparkLimitSwitch m_retractLimitSwitch;
-    private final DigitalInput m_beamBreak;
+    private final DigitalInput m_beamBreak1;
+    private final DigitalInput m_beamBreak2;
+    private final DigitalInput m_cageLimitSwitch1;
+    private final DigitalInput m_cageLimitSwitch2;
 
     public Climber() {
         // Creates motor and config
@@ -30,7 +33,12 @@ public class Climber extends SubsystemBase {
         m_retractLimitSwitch = m_climberSparkFlex.getReverseLimitSwitch();
 
         // Digital IO for beam breaks
-        m_beamBreak = new DigitalInput(ClimberConstants.kBeamBreak);
+        m_beamBreak1 = new DigitalInput(ClimberConstants.kBeamBreak1);
+        m_beamBreak2 = new DigitalInput(ClimberConstants.kBeamBreak2);
+
+        // Digital IO for limit cage switches
+        m_cageLimitSwitch1 = new DigitalInput(ClimberConstants.kCageLimitSwitch1);
+        m_cageLimitSwitch2 = new DigitalInput(ClimberConstants.kCageLimitSwitch2);
 
         // Determines motor inversion
         m_climberConfig.inverted(ClimberConstants.kClimberInverted);
@@ -72,6 +80,6 @@ public class Climber extends SubsystemBase {
     }
 
     public boolean isEngaged() {
-        return m_beamBreak.get();
+        return (m_beamBreak1.get() && m_beamBreak2.get() && m_cageLimitSwitch1.get() && m_cageLimitSwitch2.get());
     }
 }
