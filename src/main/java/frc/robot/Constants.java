@@ -368,6 +368,10 @@ public final class Constants {
 
   }
 
+  public static final class LEDConstants {
+    public static final double kBlinkInterval = 0.2;
+  }
+
   public static final class NeoMotorConstants {
     public static final double kFreeSpeedRpm = 6784;
   }

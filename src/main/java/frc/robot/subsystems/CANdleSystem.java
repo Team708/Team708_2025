@@ -1,7 +1,6 @@
 package frc.robot.subsystems;
 
 import com.ctre.phoenix.led.*;
-import com.ctre.phoenix.led.CANdle;
 import com.ctre.phoenix.led.CANdle.LEDStripType;
 import com.ctre.phoenix.led.CANdle.VBatOutputMode;
 
@@ -10,7 +9,6 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 public class CANdleSystem extends SubsystemBase{
     private CANdle m_candle;
     private int LedCount = 300;
-
     // private static CANdleSystem instance = null;
 
     // public static CANdle getInstance() {
@@ -31,6 +29,11 @@ public class CANdleSystem extends SubsystemBase{
         configAll.vBatOutputMode = VBatOutputMode.Modulated;
 
         m_candle.configAllSettings(configAll, 300);
+       
+    }
+
+    public void periodic() {
+        
     }
 
     public CANdle getCANdle() {

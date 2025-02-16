@@ -15,6 +15,7 @@ import frc.robot.subsystems.CANdleSystem;
 import frc.robot.commands.commandGroup.MoveToLevel;
 import frc.robot.commands.commandGroup.ScoreCoral;
 import frc.robot.commands.drive.DriveWithController;
+import frc.robot.commands.ledSubsystem.ledFunctions;
 import frc.robot.commands.manual.ManualMoveElevator;
 import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.Chute;
@@ -60,6 +61,8 @@ public class RobotContainer {
         m_drivetrain
                 .setDefaultCommand(
                         new DriveWithController(m_drivetrain, m_oi::getXSpeed, m_oi::getYSpeed, m_oi::getRotation));
+        
+        m_candle1.setDefaultCommand(new ledFunctions(m_candle1, m_candle2, m_manipulator, m_climber));
 
         // Named commands
         NamedCommands.registerCommand("MoveToLevel0", new MoveToLevel(m_elevator, m_manipulator, 0));
