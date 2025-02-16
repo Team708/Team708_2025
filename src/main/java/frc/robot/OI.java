@@ -9,6 +9,7 @@ import frc.robot.commands.commandGroup.PivotSafely;
 import frc.robot.commands.drive.LockWheels;
 import frc.robot.commands.drive.SlowDrive;
 import frc.robot.commands.leds.SetTargetLEDs;
+import frc.robot.commands.manipulator.BargeModeCommand;
 import frc.robot.commands.manipulator.IntakeAlgae;
 import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.commands.manual.ManualChuteExtend;
@@ -96,6 +97,7 @@ public class OI {
         new JoystickButton(m_driverController, Button.kB.value).whileTrue(new LockWheels(drivetrain));
         new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator).withTimeout(10));
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new OuttakeAlgae(manipulator).withTimeout(10));
+        new JoystickButton(m_driverController, Button.kY.value).onTrue(new BargeModeCommand(elevator, manipulator, drivetrain));
 
         // Operator controller
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));
