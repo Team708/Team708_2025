@@ -12,7 +12,7 @@ import com.revrobotics.spark.config.SparkFlexConfig;
 import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 
 import frc.robot.Constants.ChuteConstants;
-
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Chute extends SubsystemBase {
@@ -68,8 +68,9 @@ public class Chute extends SubsystemBase {
         if (isExtended()) {
             m_chuteEncoder.setPosition(0);
         }
-        // Make bottom limit switch set a position once we have more info about the lead
-        // screw
+        SmartDashboard.putNumber("Chute Encoder: ", m_chuteEncoder.getPosition());
+        SmartDashboard.putBoolean("Chute Extended: ", isExtended());
+        SmartDashboard.putBoolean("Chute Retracted: ", isRetracted());
     }
 
     public void extend() {
