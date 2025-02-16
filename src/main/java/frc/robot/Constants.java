@@ -326,7 +326,7 @@ public final class Constants {
     public static double kChuteRetractedPosition = -100; // Update when we get more info about lead screw
 
     // Manual speed
-    public static double kChuteManualSpeed;
+    public static double kChuteManualSpeed = 0.5;
   }
 
   public static final class ClimberConstants {
