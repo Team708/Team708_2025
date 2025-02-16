@@ -20,7 +20,7 @@ public class ManualPivot extends Command{
 
     @Override
     public void execute(){
-        m_manipulator.pivotToPosition(m_manipulator.getPivotPosition() + (m_input * 100));
+        m_manipulator.pivotToPosition(m_manipulator.getPivotPosition() + (m_input * 2));
     }
 
     @Override

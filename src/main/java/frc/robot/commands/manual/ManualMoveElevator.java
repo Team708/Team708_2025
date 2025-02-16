@@ -20,7 +20,7 @@ public class ManualMoveElevator extends Command{
 
     @Override
     public void execute(){
-        m_elevator.moveToPosition(m_elevator.getCurrentPosition() + (m_input * 100));
+        m_elevator.moveToPosition(m_elevator.getCurrentPosition() + (m_input * 2));
     }
 
     @Override
