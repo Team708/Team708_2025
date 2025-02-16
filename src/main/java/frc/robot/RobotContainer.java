@@ -72,6 +72,13 @@ public class RobotContainer {
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
         SmartDashboard.putData("Auto Chooser", autoChooser);
+
+        // Smartdashboard
+        SmartDashboard.putData(m_elevator);
+        SmartDashboard.putData(m_manipulator);
+        SmartDashboard.putData(m_groundIntake);
+        SmartDashboard.putData(m_chute);
+        SmartDashboard.putData(m_climber);
     }
 
     public Command getAutonomousCommand() {
