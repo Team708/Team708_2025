@@ -194,6 +194,9 @@ public final class Constants {
 
     // Idle mode
     public static IdleMode kElevatorMotorIdleMode = IdleMode.kBrake;
+
+    // Inverted
+    public static boolean kElevatorMotorInverted = false;
   }
 
   public static final class ManipulatorConstants {

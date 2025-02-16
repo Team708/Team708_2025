@@ -55,6 +55,7 @@ public class Elevator extends SubsystemBase {
 
     m_leaderConfig.idleMode(ElevatorConstants.kElevatorMotorIdleMode);
     m_leaderConfig.smartCurrentLimit(ElevatorConstants.kElevatorMotorStallLimit);
+    m_leaderConfig.inverted(ElevatorConstants.kElevatorMotorInverted);
 
     m_followerConfig.follow(ElevatorConstants.kLeaderCanID);
 
