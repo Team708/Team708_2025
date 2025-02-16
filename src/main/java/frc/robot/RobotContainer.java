@@ -12,8 +12,10 @@ import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.GroundIntake;
 import frc.robot.subsystems.CANdleSystem;
+import frc.robot.commands.commandGroup.MoveToLevel;
 import frc.robot.commands.commandGroup.ScoreCoral;
 import frc.robot.commands.drive.DriveWithController;
+import frc.robot.commands.manipulator.OuttakeCoral;
 import frc.robot.commands.manual.ManualMoveElevator;
 import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.Chute;
@@ -23,6 +25,7 @@ import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
 import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.auto.NamedCommands;
 
 /*
  * This class is where the bulk of the robot should be declared.  Since Command-based is a
@@ -58,6 +61,14 @@ public class RobotContainer {
         m_drivetrain
                 .setDefaultCommand(
                         new DriveWithController(m_drivetrain, m_oi::getXSpeed, m_oi::getYSpeed, m_oi::getRotation));
+
+        // Named commands
+        NamedCommands.registerCommand("MoveToLevel0", new MoveToLevel(m_elevator, m_manipulator, 0));
+        NamedCommands.registerCommand("MoveToLevel1", new MoveToLevel(m_elevator, m_manipulator, 1));
+        NamedCommands.registerCommand("MoveToLevel2", new MoveToLevel(m_elevator, m_manipulator, 2));
+        NamedCommands.registerCommand("MoveToLevel3", new MoveToLevel(m_elevator, m_manipulator, 3));
+        NamedCommands.registerCommand("MoveToLevel4", new MoveToLevel(m_elevator, m_manipulator, 4));
+        NamedCommands.registerCommand("OuttakeCoral", new ScoreCoral(m_elevator, m_manipulator));
 
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
