@@ -84,7 +84,7 @@ public class GroundIntake extends SubsystemBase {
     public void periodic(){
         SmartDashboard.putNumber("Ground Intake Extend Encoder: ", m_extensionEncoder.getPosition());
         SmartDashboard.putBoolean("Ground Intake Extended: ", isExtended());
-        SmartDashboard.putBoolean("Ground Intake Retracted: ", isRetracted());
+        // SmartDashboard.putBoolean("Ground Intake Retracted: ", isRetracted());
     }
 
     public void extend() {
@@ -114,11 +114,11 @@ public class GroundIntake extends SubsystemBase {
     }
 
     public void intakeAlgae() {
-        m_extensionSparkFlex.set(GroundIntakeConstants.kIntakeSpeed);
+        m_intakeSparkMax.set(GroundIntakeConstants.kIntakeSpeed);
     }
 
     public void outtakeAlgae() {
-        m_extensionSparkFlex.set(GroundIntakeConstants.kIntakeSpeed * -1);
+        m_intakeSparkMax.set(GroundIntakeConstants.kIntakeSpeed * -1);
     }
 
     public boolean isExtended() {

@@ -158,7 +158,7 @@ public final class Constants {
     static {
       kHeightMapCoral.put(0, 0.0);
       kHeightMapCoral.put(1, 1.0);
-      kHeightMapCoral.put(2, 2.0);
+      kHeightMapCoral.put(2, 20.0);
       kHeightMapCoral.put(3, 3.0);
       kHeightMapCoral.put(4, 4.0);
       kHeightMapAlgae.put(0, 0.0);
@@ -196,7 +196,7 @@ public final class Constants {
     public static IdleMode kElevatorMotorIdleMode = IdleMode.kBrake;
 
     // Inverted
-    public static boolean kElevatorMotorInverted = false;
+    public static boolean kElevatorMotorInverted = true;
   }
 
   public static final class ManipulatorConstants {
@@ -224,7 +224,7 @@ public final class Constants {
 
     // Current limit
     public static int kPivotMotorStallLimit = 40;
-    public static int kGamePieceMotorStallLimit = 40;
+    public static int kGamePieceMotorStallLimit = 60;
 
     // Idle mode
     public static IdleMode kPivotMotorIdleMode = IdleMode.kBrake;
@@ -244,16 +244,16 @@ public final class Constants {
 
     // Motor speeds
     public static double kCoralSpeed = 0.5;
-    public static double kAlgaeIntakeSpeed = -0.5;
-    public static double kAlgaeOuttakeSpeed = 0.5;
-    public static double kGamePieceManualSpeed = 0.2;
+    public static double kAlgaeIntakeSpeed = -0.8;
+    public static double kAlgaeOuttakeSpeed = 0.8;
+    public static double kGamePieceManualSpeed = 0.8;
 
     // Sensor channels
-    public static int kCoralSensorChannel = 0;
-    public static int kReefSensorChannel = 1;
+    public static int kReefSensorChannel  = 0;//1;
+    public static int kCoralSensorChannel = 1;//0;
 
     // Absolute encoder values
-    public static double kCoral = 0;
+    public static double kCoral = 4.3;
     public static double kCoralL4 = 0.1;
     public static double kAlgae = 0.2;
     public static double kAlgaeBarge = 0.3;
@@ -281,13 +281,13 @@ public final class Constants {
     public static double kExtensionMaxOutput = 1;
 
     // Determines inversions
-    public static boolean kExtensionInverted = false;
+    public static boolean kExtensionInverted = true;
     public static boolean kIntakeInverted = false;
 
     // Determines idle mode and current limit
     public static IdleMode kExtensionIdleMode = IdleMode.kBrake;
     public static IdleMode kIntakeIdleMode = IdleMode.kCoast;
-    public static int kExtensionStallLimit = 40;
+    public static int kExtensionStallLimit = 60;
     public static int kIntakeStallLimit = 40;
 
     // The positions for extending and retracting
@@ -295,8 +295,8 @@ public final class Constants {
     public static double kMaxRetraction = 0; // ^^^
 
     // Motor speed
-    public static double kIntakeSpeed = 0.1; // TODO change direction after we get the ground intake
-    public static double kExtensionSpeed = 0.1;
+    public static double kIntakeSpeed = .3; // TODO change direction after we get the ground intake
+    public static double kExtensionSpeed = 1;
 
   }
 
@@ -329,7 +329,7 @@ public final class Constants {
     public static double kChuteRetractedPosition = -100; // Update when we get more info about lead screw
 
     // Manual speed
-    public static double kChuteManualSpeed = 0.5;
+    public static double kChuteManualSpeed = 0.2;
   }
 
   public static final class ClimberConstants {
@@ -349,10 +349,10 @@ public final class Constants {
     public static double kRetractSpeed = -0.1;
 
     // Sensor DIO ports
-    public static int kBeamBreak1=21;
-    public static int kBeamBreak2=22;
-    public static int kCageLimitSwitch1=23;
-    public static int kCageLimitSwitch2=24;
+    public static int kBeamBreak1 = 7;
+    public static int kBeamBreak2 = 9;
+    public static int kCageLimitSwitch1 = 2;
+    public static int kCageLimitSwitch2 = 3;
   }
 
   public static final class OIConstants {

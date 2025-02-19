@@ -1,4 +1,4 @@
-package frc.robot.commands.commandGroup;
+package frc.robot.commands.group;
 
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 

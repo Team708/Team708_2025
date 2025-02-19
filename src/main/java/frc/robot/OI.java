@@ -2,14 +2,15 @@ package frc.robot;
 
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
-import frc.robot.commands.commandGroup.Climb;
-import frc.robot.commands.commandGroup.GroundIntakeAlgae;
-import frc.robot.commands.commandGroup.MoveToLevel;
-import frc.robot.commands.commandGroup.PivotSafely;
+import frc.robot.commands.drive.DriveWhileCentering;
 import frc.robot.commands.drive.LockWheels;
+import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.drive.SlowDrive;
+import frc.robot.commands.group.Climb;
+import frc.robot.commands.group.GroundIntakeAlgae;
+import frc.robot.commands.group.MoveToLevel;
+import frc.robot.commands.group.PivotSafely;
 import frc.robot.commands.leds.SetTargetLEDs;
-import frc.robot.commands.manipulator.BargeModeCommand;
 import frc.robot.commands.manipulator.IntakeAlgae;
 import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.commands.manual.ManualChuteExtend;
@@ -75,11 +76,11 @@ public class OI {
     }
 
     public double getTestLeftY() {
-        return deadBand(m_testController.getLeftY());
+        return -deadBand(m_testController.getLeftY());
     }
 
     public double getTestRightY() {
-        return deadBand(m_testController.getRightY());
+        return -deadBand(m_testController.getRightY());
     }
 
     // Configure non joystick inputs
@@ -91,13 +92,16 @@ public class OI {
             Chute chute,
             Climber climber,
             CANdleSystem CANdleSystem1,
-            CANdleSystem CANdleSystem2) {
+            CANdleSystem CANdleSystem2,
+            OI oi) {
+
         // Driver controller
         new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));
-        new JoystickButton(m_driverController, Button.kB.value).whileTrue(new LockWheels(drivetrain));
+        new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
         new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator).withTimeout(10));
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new OuttakeAlgae(manipulator).withTimeout(10));
-        new JoystickButton(m_driverController, Button.kY.value).onTrue(new BargeModeCommand(elevator, manipulator, drivetrain));
+        new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
+        new JoystickButton(m_driverController, Button.kLeftStick.value).whileTrue(new LockWheels(drivetrain));
 
         // Operator controller
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));
@@ -113,10 +117,10 @@ public class OI {
         new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(new MoveToLevel(elevator, manipulator, 4).withTimeout(moveToLevelTimeout));
 
         // Test controller
-        new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualChuteExtend(chute));
-        new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualChuteRetract(chute));
-        new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualClimberExtend(climber));
-        new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualClimberRetract(climber));
+        new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualChuteExtend(chute));
+        new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualChuteRetract(chute));
+        new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualClimberExtend(climber));
+        new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualClimberRetract(climber));
         new POVButton(m_testController, 270).whileTrue(new ManualGroundIntakeExtend(groundIntake));
         new POVButton(m_testController, 180).whileTrue(new ManualGroundIntakeRetract(groundIntake));
         new POVButton(m_testController, 0).whileTrue(new ManualGroundIntake(groundIntake));

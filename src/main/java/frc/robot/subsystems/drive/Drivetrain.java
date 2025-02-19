@@ -346,4 +346,9 @@ public class Drivetrain extends SubsystemBase {
   public double distanceToBargeCenter() {
     return Math.abs(Constants.fieldElementConstants.kBargeCenterX - getRobotPositionX());
   }
+
+  public void setGyro(double angle) {
+    m_gyro.setYaw(angle);
+  }
+  
 }

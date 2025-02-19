@@ -57,10 +57,10 @@ public class Climber extends SubsystemBase {
         // Shows current state of climber
         SmartDashboard.putBoolean("Climber extended: ", isExtended());
         SmartDashboard.putBoolean("Climber retracted: ", isRetracted());
-        SmartDashboard.putBoolean("Climber beam break 1: ", m_beamBreak1.get());
-        SmartDashboard.putBoolean("Climber beam break 2: ", m_beamBreak1.get());
-        SmartDashboard.putBoolean("Climber cage limit switch 1: ", m_cageLimitSwitch1.get());
-        SmartDashboard.putBoolean("Climber cage limit switch 2: ", m_cageLimitSwitch2.get());
+        SmartDashboard.putBoolean("Climber beam break 1: ", !m_beamBreak1.get());
+        SmartDashboard.putBoolean("Climber beam break 2: ", !m_beamBreak2.get());
+        SmartDashboard.putBoolean("Climber cage limit switch 1: ", !m_cageLimitSwitch1.get());
+        SmartDashboard.putBoolean("Climber cage limit switch 2: ", !m_cageLimitSwitch2.get());
     }
 
     public void extend() {
@@ -84,6 +84,6 @@ public class Climber extends SubsystemBase {
     }
 
     public boolean isEngaged() {
-        return (!m_beamBreak1.get() && !m_beamBreak2.get() && m_cageLimitSwitch1.get() && m_cageLimitSwitch2.get());
+        return (!m_beamBreak1.get() && !m_beamBreak2.get() && !m_cageLimitSwitch1.get() && !m_cageLimitSwitch2.get());
     }
 }

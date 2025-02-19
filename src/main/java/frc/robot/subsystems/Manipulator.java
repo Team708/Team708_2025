@@ -122,6 +122,9 @@ public class Manipulator extends SubsystemBase {
         SmartDashboard.putBoolean("Has Algae: ", hasAlgae());
         SmartDashboard.putBoolean("Detects Reef: ", isReefDetected());
         SmartDashboard.putBoolean("Is Coral Mode: ", m_isCoralMode);
+        SmartDashboard.putBoolean("Pivot Forward Limt: ", m_pivotSparkFlex.getForwardLimitSwitch().isPressed());
+        SmartDashboard.putBoolean("Pivot Reverse Limt: ", m_pivotSparkFlex.getReverseLimitSwitch().isPressed());
+
     }
 
     public void pivotToPosition(double desiredAngle) {
@@ -156,7 +159,7 @@ public class Manipulator extends SubsystemBase {
     }
 
     public void manualGamePieceFoward(){
-        m_gamePieceSparkFlex.set(ManipulatorConstants.kGamePieceManualSpeed);
+        m_gamePieceSparkFlex.set(ManipulatorConstants.kCoralSpeed);
     }
 
     public void manualGamePieceBackward(){
@@ -170,7 +173,7 @@ public class Manipulator extends SubsystemBase {
     }
 
     public boolean hasCoral() {
-        return m_coralSensor.get();
+        return !m_coralSensor.get();
     }
 
     public boolean hasAlgae() {
@@ -186,7 +189,7 @@ public class Manipulator extends SubsystemBase {
     }
 
     public boolean isReefDetected() {
-        return m_reefSensor.get();
+        return !m_reefSensor.get();
     }
 
     public double getOptimalArmAngle(double distance)

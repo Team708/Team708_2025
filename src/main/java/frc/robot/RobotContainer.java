@@ -12,11 +12,13 @@ import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.GroundIntake;
 import frc.robot.subsystems.CANdleSystem;
-import frc.robot.commands.commandGroup.MoveToLevel;
-import frc.robot.commands.commandGroup.ScoreCoral;
 import frc.robot.commands.drive.DriveWithController;
+import frc.robot.commands.drive.SetGyroAngle;
+import frc.robot.commands.group.MoveToLevel;
+import frc.robot.commands.group.ScoreCoral;
 import frc.robot.commands.ledSubsystem.ledFunctions;
 import frc.robot.commands.manual.ManualMoveElevator;
+// import frc.robot.commands.manual.ManualMoveElevator;
 import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.Chute;
 import frc.robot.subsystems.Climber;
@@ -61,10 +63,17 @@ public class RobotContainer {
         m_drivetrain
                 .setDefaultCommand(
                         new DriveWithController(m_drivetrain, m_oi::getXSpeed, m_oi::getYSpeed, m_oi::getRotation));
+        m_elevator
+                .setDefaultCommand(
+                        new ManualMoveElevator(m_elevator, m_oi::getTestLeftY));
+        m_manipulator
+                .setDefaultCommand(
+                        new ManualPivot(m_manipulator, m_oi::getTestRightY));
         
         m_candle1.setDefaultCommand(new ledFunctions(m_candle1, m_candle2, m_manipulator, m_climber));
 
         // Named commands
+        NamedCommands.registerCommand("SetGyroAngle", new SetGyroAngle(m_drivetrain, 180));
         NamedCommands.registerCommand("MoveToLevel0", new MoveToLevel(m_elevator, m_manipulator, 0));
         NamedCommands.registerCommand("MoveToLevel1", new MoveToLevel(m_elevator, m_manipulator, 1));
         NamedCommands.registerCommand("MoveToLevel2", new MoveToLevel(m_elevator, m_manipulator, 2));
@@ -102,17 +111,20 @@ public class RobotContainer {
      * {@link JoystickButton}.
      */
     private void configureButtonBindings() {
-        OI.configureButtonBindings(m_drivetrain, m_elevator, m_manipulator, m_groundIntake, m_chute, m_climber, m_candle1, m_candle2);
+        OI.configureButtonBindings(
+            m_drivetrain,
+            m_elevator,
+            m_manipulator,
+            m_groundIntake,
+            m_chute,
+            m_climber,
+            m_candle1,
+            m_candle2,
+            m_oi);
         
-        Trigger coralTrigger = new Trigger(() -> m_manipulator.hasCoral() && 
-                                                 m_manipulator.isCoralMode() && 
-                                                 m_manipulator.isReefDetected());
-        coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
-
-        Trigger leftJoystickTrigger = new Trigger(() -> (Math.abs(m_oi.getTestLeftY()) > 0.1));
-        leftJoystickTrigger.onTrue(new ManualMoveElevator(m_elevator, m_oi.getTestLeftY()));
-
-        Trigger rightJoystickTrigger = new Trigger(() -> (Math.abs(m_oi.getTestRightY()) > 0.1));
-        rightJoystickTrigger.onTrue(new ManualPivot(m_manipulator, m_oi.getTestRightY()));
+        // Trigger coralTrigger = new Trigger(() -> m_manipulator.hasCoral() && 
+        //                                          m_manipulator.isCoralMode() && 
+        //                                          m_manipulator.isReefDetected());
+        // coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
     }
 }

@@ -1,7 +1,7 @@
 package frc.robot.commands.manipulator;
 
 import edu.wpi.first.wpilibj2.command.InstantCommand;
-import frc.robot.commands.commandGroup.BargeShoot;
+import frc.robot.commands.group.BargeShoot;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.drive.Drivetrain;
