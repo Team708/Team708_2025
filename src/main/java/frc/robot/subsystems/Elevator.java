@@ -38,6 +38,7 @@ public class Elevator extends SubsystemBase {
     m_follower = new SparkFlex(ElevatorConstants.kFollowerCanID, MotorType.kBrushless);
     m_followerConfig = new SparkFlexConfig();
 
+
     // Setup encoders
     m_leaderEncoder = m_leader.getEncoder();
 
@@ -56,6 +57,7 @@ public class Elevator extends SubsystemBase {
     m_leaderConfig.idleMode(ElevatorConstants.kElevatorMotorIdleMode);
     m_leaderConfig.smartCurrentLimit(ElevatorConstants.kElevatorMotorStallLimit);
     m_leaderConfig.inverted(ElevatorConstants.kElevatorMotorInverted);
+
 
     m_followerConfig.follow(ElevatorConstants.kLeaderCanID, true);
 
@@ -78,6 +80,7 @@ public class Elevator extends SubsystemBase {
   // Move to position using close loop pid controller
   public void moveToPosition(double desiredPosition) {
     m_elevatorPID.setReference(desiredPosition, ControlType.kPosition);
+    System.out.println(desiredPosition);
   }
 
   // Get current position off encoder
@@ -92,7 +95,7 @@ public class Elevator extends SubsystemBase {
   // Check if we've moved to our desired position.
   public boolean endCheck(double desiredPosition) {
     double difference = desiredPosition - this.getCurrentPosition();
-    if (difference < ElevatorConstants.kDeadBand) {
+    if (Math.abs(difference) < ElevatorConstants.kDeadBand) {
       return true;
     }
     return false;

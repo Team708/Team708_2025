@@ -1,6 +1,7 @@
 package frc.robot.subsystems;
 
 import com.revrobotics.spark.SparkBase.ResetMode;
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLimitSwitch;
 import com.revrobotics.spark.SparkBase.PersistMode;
@@ -17,6 +18,7 @@ public class Climber extends SubsystemBase {
     private final SparkFlexConfig m_climberConfig;
     private final SparkLimitSwitch m_extendLimitSwitch;
     private final SparkLimitSwitch m_retractLimitSwitch;
+    private final RelativeEncoder m_climberEncoder;
     private final DigitalInput m_beamBreak1;
     private final DigitalInput m_beamBreak2;
     private final DigitalInput m_cageLimitSwitch1;
@@ -26,6 +28,9 @@ public class Climber extends SubsystemBase {
         // Creates motor and config
         m_climberSparkFlex = new SparkFlex(ClimberConstants.kClimberCANID, MotorType.kBrushless);
         m_climberConfig = new SparkFlexConfig();
+
+        // Encoder
+        m_climberEncoder = m_climberSparkFlex.getEncoder();
 
         // Creates limit switches
         // TODO Find correct directions after testing, for both
@@ -61,6 +66,7 @@ public class Climber extends SubsystemBase {
         SmartDashboard.putBoolean("Climber beam break 2: ", !m_beamBreak2.get());
         SmartDashboard.putBoolean("Climber cage limit switch 1: ", !m_cageLimitSwitch1.get());
         SmartDashboard.putBoolean("Climber cage limit switch 2: ", !m_cageLimitSwitch2.get());
+        SmartDashboard.putNumber("Climber encoder", m_climberEncoder.getPosition());
     }
 
     public void extend() {
@@ -76,7 +82,12 @@ public class Climber extends SubsystemBase {
     }
 
     public boolean isExtended() {
-        return m_extendLimitSwitch.isPressed();
+        if(m_climberEncoder.getPosition() >= ClimberConstants.kClimberExtended) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
 
     public boolean isRetracted() {

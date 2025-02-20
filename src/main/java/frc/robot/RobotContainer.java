@@ -12,6 +12,7 @@ import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.GroundIntake;
 import frc.robot.subsystems.CANdleSystem;
+import frc.robot.Constants.ElevatorConstants;
 import frc.robot.commands.drive.DriveWithController;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.group.MoveToLevel;
@@ -63,9 +64,9 @@ public class RobotContainer {
         m_drivetrain
                 .setDefaultCommand(
                         new DriveWithController(m_drivetrain, m_oi::getXSpeed, m_oi::getYSpeed, m_oi::getRotation));
-        m_elevator
-                .setDefaultCommand(
-                        new ManualMoveElevator(m_elevator, m_oi::getTestLeftY));
+   //     m_elevator
+     //           .setDefaultCommand(
+       //                 new ManualMoveElevator(m_elevator, m_oi::getTestLeftY));
         m_manipulator
                 .setDefaultCommand(
                         new ManualPivot(m_manipulator, m_oi::getTestRightY));
@@ -122,9 +123,10 @@ public class RobotContainer {
             m_candle2,
             m_oi);
         
-        // Trigger coralTrigger = new Trigger(() -> m_manipulator.hasCoral() && 
-        //                                          m_manipulator.isCoralMode() && 
-        //                                          m_manipulator.isReefDetected());
-        // coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
+        Trigger coralTrigger = new Trigger(() -> m_manipulator.hasCoral() && 
+                                                  m_manipulator.isCoralMode() && 
+                                                  m_manipulator.isReefDetected() &&
+                                                  m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));
+        coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
     }
 }

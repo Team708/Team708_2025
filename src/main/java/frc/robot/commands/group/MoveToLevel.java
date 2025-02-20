@@ -2,7 +2,6 @@ package frc.robot.commands.group;
 
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.Constants.ElevatorConstants;
-import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.commands.elevator.MoveElevator;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;

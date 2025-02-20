@@ -157,10 +157,10 @@ public final class Constants {
 
     static {
       kHeightMapCoral.put(0, 0.0);
-      kHeightMapCoral.put(1, 1.0);
-      kHeightMapCoral.put(2, 20.0);
-      kHeightMapCoral.put(3, 3.0);
-      kHeightMapCoral.put(4, 4.0);
+      kHeightMapCoral.put(1, 4.68);
+      kHeightMapCoral.put(2, 10.2);
+      kHeightMapCoral.put(3, 20.5);
+      kHeightMapCoral.put(4, 37.3);
       kHeightMapAlgae.put(0, 0.0);
       kHeightMapAlgae.put(1, 1.0);
       kHeightMapAlgae.put(2, 2.0);
@@ -173,15 +173,15 @@ public final class Constants {
     public static final int kFollowerCanID = 22;
 
     // PID Constants
-    public static final double kElevatorP = 0.1;
+    public static final double kElevatorP = 0.3;
     public static final double kElevatorI = 0;
     public static final double kElevatorD = 0;
     public static final double kElevatorFF = 0.2850;
-    public static final double kElevatorMinOutput = -1;
-    public static final double kElevatorMaxOutput = 1;
+    public static final double kElevatorMinOutput = -0.4;
+    public static final double kElevatorMaxOutput = 0.4;
 
     // Thesholds
-    public static final double kDeadBand = 0.1;
+    public static final double kDeadBand = 0.01;
 
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
@@ -243,7 +243,7 @@ public final class Constants {
     public static boolean kPivotPositionWrapping = true;
 
     // Motor speeds
-    public static double kCoralSpeed = 0.5;
+    public static double kCoralSpeed = 0.15;
     public static double kAlgaeIntakeSpeed = -0.8;
     public static double kAlgaeOuttakeSpeed = 0.8;
     public static double kGamePieceManualSpeed = 0.8;
@@ -342,17 +342,20 @@ public final class Constants {
 
     // Determines idle mode and current limit
     public static IdleMode kClimberIdleMode = IdleMode.kBrake;
-    public static int kClimberStallLimit = 40;
+    public static int kClimberStallLimit = 80;
 
     // The climber extending and retracting speeds
-    public static double kExtendSpeed = 0.1;
-    public static double kRetractSpeed = -0.1;
+    public static double kExtendSpeed = 1;
+    public static double kRetractSpeed = -1;
 
     // Sensor DIO ports
     public static int kBeamBreak1 = 7;
     public static int kBeamBreak2 = 9;
     public static int kCageLimitSwitch1 = 2;
     public static int kCageLimitSwitch2 = 3;
+
+    // Climber encoder fully extended
+    public static double kClimberExtended = -156.0;
   }
 
   public static final class OIConstants {

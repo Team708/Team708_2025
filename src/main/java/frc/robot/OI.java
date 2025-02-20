@@ -12,7 +12,9 @@ import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.group.PivotSafely;
 import frc.robot.commands.leds.SetTargetLEDs;
 import frc.robot.commands.manipulator.IntakeAlgae;
+import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.commands.manipulator.OuttakeAlgae;
+import frc.robot.commands.manipulator.OuttakeCoral;
 import frc.robot.commands.manual.ManualChuteExtend;
 import frc.robot.commands.manual.ManualChuteRetract;
 import frc.robot.commands.manual.ManualClimberExtend;
@@ -102,19 +104,20 @@ public class OI {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new OuttakeAlgae(manipulator).withTimeout(10));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
         new JoystickButton(m_driverController, Button.kLeftStick.value).whileTrue(new LockWheels(drivetrain));
+        new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator));
+        new JoystickButton(m_driverController, Button.kY.value).onTrue(new OuttakeCoral(manipulator));
 
         // Operator controller
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));
         new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral).withTimeout(10));
-        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute));
+        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute, elevator, manipulator));
         new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake).withTimeout(10));
 
-        int moveToLevelTimeout = 15;
-        new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0).withTimeout(moveToLevelTimeout));
-        new JoystickButton(m_operatorController, Button.kRightBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 1).withTimeout(moveToLevelTimeout));
-        new JoystickButton(m_operatorController, Button.kX.value).onTrue(new MoveToLevel(elevator, manipulator, 2).withTimeout(moveToLevelTimeout));
-        new JoystickButton(m_operatorController, Button.kLeftBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 3).withTimeout(moveToLevelTimeout));
-        new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(new MoveToLevel(elevator, manipulator, 4).withTimeout(moveToLevelTimeout));
+        new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0));
+        new JoystickButton(m_operatorController, Button.kRightBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 1));
+        new JoystickButton(m_operatorController, Button.kX.value).onTrue(new MoveToLevel(elevator, manipulator, 2));
+        new JoystickButton(m_operatorController, Button.kLeftBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 3));
+        new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(new MoveToLevel(elevator, manipulator, 4));
 
         // Test controller
         new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualChuteExtend(chute));

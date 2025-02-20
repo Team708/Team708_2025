@@ -140,7 +140,7 @@ public class Manipulator extends SubsystemBase {
      */
     public void runGamePieceMotor(double velocity) {
         // Tells closed loop the desired angle and control type
-        m_gamePieceClosedLoopController.setReference(velocity, ControlType.kVelocity);
+        m_gamePieceSparkFlex.set(ManipulatorConstants.kCoralSpeed);
     }
 
     // Gets current position of pivot encoder
