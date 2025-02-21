@@ -345,8 +345,9 @@ public final class Constants {
     public static int kClimberStallLimit = 80;
 
     // The climber extending and retracting speeds
-    public static double kExtendSpeed = 1;
+    public static double kExtendSpeed = 0.5;
     public static double kRetractSpeed = -1;
+    public static double kRetractSlowlySpeed = 0.2;
 
     // Sensor DIO ports
     public static int kBeamBreak1 = 7;

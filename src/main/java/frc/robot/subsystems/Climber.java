@@ -16,7 +16,6 @@ import edu.wpi.first.wpilibj2.command.SubsystemBase;
 public class Climber extends SubsystemBase {
     private final SparkFlex m_climberSparkFlex;
     private final SparkFlexConfig m_climberConfig;
-    private final SparkLimitSwitch m_extendLimitSwitch;
     private final SparkLimitSwitch m_retractLimitSwitch;
     private final RelativeEncoder m_climberEncoder;
     private final DigitalInput m_beamBreak1;
@@ -33,8 +32,6 @@ public class Climber extends SubsystemBase {
         m_climberEncoder = m_climberSparkFlex.getEncoder();
 
         // Creates limit switches
-        // TODO Find correct directions after testing, for both
-        m_extendLimitSwitch = m_climberSparkFlex.getForwardLimitSwitch();
         m_retractLimitSwitch = m_climberSparkFlex.getReverseLimitSwitch();
 
         // Digital IO for beam breaks
@@ -67,6 +64,10 @@ public class Climber extends SubsystemBase {
         SmartDashboard.putBoolean("Climber cage limit switch 1: ", !m_cageLimitSwitch1.get());
         SmartDashboard.putBoolean("Climber cage limit switch 2: ", !m_cageLimitSwitch2.get());
         SmartDashboard.putNumber("Climber encoder", m_climberEncoder.getPosition());
+
+        if (isRetracted()) {
+            m_climberEncoder.setPosition(0);
+        }
     }
 
     public void extend() {
@@ -75,6 +76,10 @@ public class Climber extends SubsystemBase {
 
     public void retract() {
         m_climberSparkFlex.set(ClimberConstants.kRetractSpeed);
+    }
+
+    public void retractSlowly() {
+        m_climberSparkFlex.set(ClimberConstants.kRetractSlowlySpeed);
     }
 
     public void stopMotor() {

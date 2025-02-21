@@ -9,7 +9,7 @@ import frc.robot.subsystems.Manipulator;
 
 public class Climb extends SequentialCommandGroup {
     public Climb(Climber climber, Chute chute, Elevator elevator, Manipulator manipulator) {
-        addCommands(new MoveToLevel(elevator, manipulator , 2),
+        addCommands(new PrepareClimb(climber, elevator, manipulator),
                     new DeployClimber(climber, chute),
                     new ClimberRetract(climber));
     }
