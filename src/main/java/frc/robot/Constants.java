@@ -214,7 +214,7 @@ public final class Constants {
     public static double kGamePieceEncoderVelocityFactor = kGamePieceEncoderPositionFactor / 60;
 
     // PID values
-    public static double kPivotP = 0.01;
+    public static double kPivotP = 0.06;
     public static double kPivotI = 0;
     public static double kPivotD = 0;
     public static double kPivotMinOutput = -1;
@@ -240,7 +240,7 @@ public final class Constants {
     public static boolean kGamePieceEncoderInverted = false;
 
     // Determines threshold of pivot motor encoder
-    public static double kPivotThreshold = .01;
+    public static double kPivotThreshold = .1;
 
     // Allows for sensor to read in a continuous range
     public static boolean kPivotPositionWrapping = true;
@@ -256,8 +256,8 @@ public final class Constants {
     public static int kCoralSensorChannel = 1;// 0;
 
     // Absolute encoder values
-    public static double kCoral = 4.3;
-    public static double kCoralL4 = 0.1;
+    public static double kCoral = 0;
+    public static double kCoralL4 = 3.9;
     public static double kAlgae = 0.2;
     public static double kAlgaeBarge = 0.3;
 
@@ -359,7 +359,7 @@ public final class Constants {
     public static int kCageLimitSwitch2 = 3;
 
     // Climber encoder fully extended
-    public static double kClimberExtended = -145.0;
+    public static double kClimberExtended = -162.0;
     public static double kClimberExtendedDeadband = 5;
 
     // PID constants
