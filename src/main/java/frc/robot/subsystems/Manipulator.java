@@ -196,4 +196,8 @@ public class Manipulator extends SubsystemBase {
     {
         return interpolatingTreeMap.get(distance);
     }
+
+    public void setMotor(double speed) {
+        m_pivotSparkFlex.set(speed);
+    }
 }

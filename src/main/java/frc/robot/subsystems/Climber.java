@@ -1,11 +1,14 @@
 package frc.robot.subsystems;
 
 import com.revrobotics.spark.SparkBase.ResetMode;
+import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLimitSwitch;
+import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import com.revrobotics.spark.config.ClosedLoopConfig.FeedbackSensor;
 import com.revrobotics.spark.config.SparkFlexConfig;
 
 import frc.robot.Constants.ClimberConstants;
@@ -22,6 +25,7 @@ public class Climber extends SubsystemBase {
     private final DigitalInput m_beamBreak2;
     private final DigitalInput m_cageLimitSwitch1;
     private final DigitalInput m_cageLimitSwitch2;
+    private final SparkClosedLoopController m_climberClosedLoopController;
 
     public Climber() {
         // Creates motor and config
@@ -31,8 +35,17 @@ public class Climber extends SubsystemBase {
         // Encoder
         m_climberEncoder = m_climberSparkFlex.getEncoder();
 
+        // Closed loop controller
+        m_climberClosedLoopController = m_climberSparkFlex.getClosedLoopController();
+
+        m_climberConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
+            .p(ClimberConstants.kClimberP)
+            .i(ClimberConstants.kClimberI)
+            .d(ClimberConstants.kClimberD)
+            .outputRange(ClimberConstants.kClimberMinOutput, ClimberConstants.kClimberMaxOutput);
+
         // Creates limit switches
-        m_retractLimitSwitch = m_climberSparkFlex.getReverseLimitSwitch();
+        m_retractLimitSwitch = m_climberSparkFlex.getForwardLimitSwitch();
 
         // Digital IO for beam breaks
         m_beamBreak1 = new DigitalInput(ClimberConstants.kBeamBreak1);
@@ -59,11 +72,12 @@ public class Climber extends SubsystemBase {
         // Shows current state of climber
         SmartDashboard.putBoolean("Climber extended: ", isExtended());
         SmartDashboard.putBoolean("Climber retracted: ", isRetracted());
-        SmartDashboard.putBoolean("Climber beam break 1: ", !m_beamBreak1.get());
-        SmartDashboard.putBoolean("Climber beam break 2: ", !m_beamBreak2.get());
-        SmartDashboard.putBoolean("Climber cage limit switch 1: ", !m_cageLimitSwitch1.get());
-        SmartDashboard.putBoolean("Climber cage limit switch 2: ", !m_cageLimitSwitch2.get());
+        SmartDashboard.putBoolean("Climber beam break 1: ", m_beamBreak1.get());
+        SmartDashboard.putBoolean("Climber beam break 2: ", m_beamBreak2.get());
+        SmartDashboard.putBoolean("Climber cage limit switch 1: ", m_cageLimitSwitch1.get());
+        SmartDashboard.putBoolean("Climber cage limit switch 2: ", m_cageLimitSwitch2.get());
         SmartDashboard.putNumber("Climber encoder", m_climberEncoder.getPosition());
+        SmartDashboard.putBoolean("Is Engaged: ", isEngaged());
 
         if (isRetracted()) {
             m_climberEncoder.setPosition(0);
@@ -71,11 +85,11 @@ public class Climber extends SubsystemBase {
     }
 
     public void extend() {
-        m_climberSparkFlex.set(ClimberConstants.kExtendSpeed);
+        m_climberClosedLoopController.setReference(ClimberConstants.kClimberExtended, ControlType.kPosition);
     }
 
     public void retract() {
-        m_climberSparkFlex.set(ClimberConstants.kRetractSpeed);
+        m_climberClosedLoopController.setReference(3, ControlType.kPosition);
     }
 
     public void retractSlowly() {
@@ -87,10 +101,9 @@ public class Climber extends SubsystemBase {
     }
 
     public boolean isExtended() {
-        if(m_climberEncoder.getPosition() >= ClimberConstants.kClimberExtended) {
+        if (m_climberEncoder.getPosition() <= ClimberConstants.kClimberExtended + 5) {
             return true;
-        }
-        else {
+        } else {
             return false;
         }
     }

@@ -9,6 +9,6 @@ import frc.robot.subsystems.Manipulator;
 public class PrepareClimb extends ParallelCommandGroup{
     public PrepareClimb(Climber climber, Elevator elevator, Manipulator manipulator) {
         addCommands(new ClimberZeroPosition(climber),
-                    new MoveToLevel(elevator, manipulator , 2));
+                    new MoveToLevel(elevator, manipulator , 3));
     }
 }

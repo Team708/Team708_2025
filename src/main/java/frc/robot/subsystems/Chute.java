@@ -32,8 +32,8 @@ public class Chute extends SubsystemBase {
         m_chuteEncoder = m_chuteSparkFlex.getEncoder();
 
         // Creates limit switches
-        m_extendLimitSwitch = m_chuteSparkFlex.getForwardLimitSwitch(); // Find correct directions after tesing
-        m_retractLimitSwitch = m_chuteSparkFlex.getReverseLimitSwitch(); // ^^^
+        m_extendLimitSwitch = m_chuteSparkFlex.getReverseLimitSwitch(); // Find correct directions after tesing
+        m_retractLimitSwitch = m_chuteSparkFlex.getForwardLimitSwitch(); // ^^^
 
         // Creates closed loop controller
         m_chuteClosedLoopController = m_chuteSparkFlex.getClosedLoopController();

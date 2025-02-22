@@ -12,7 +12,7 @@ public class ClimberZeroPosition extends Command{
     }
 
     public void initialize() {
-        m_climber.retract();
+        m_climber.retractSlowly();
     }
 
     public void execute() {

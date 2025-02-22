@@ -25,6 +25,6 @@ public class ClimberExtend extends Command {
 
     @Override
     public void end(boolean interrupted) {
-        m_climber.stopMotor();
+
     }
 }

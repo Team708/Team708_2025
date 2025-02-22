@@ -2,6 +2,9 @@ package frc.robot;
 
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
+import frc.robot.commands.chute.ChuteRetract;
+import frc.robot.commands.climber.ClimberExtend;
+import frc.robot.commands.climber.ClimberRetract;
 import frc.robot.commands.drive.DriveWhileCentering;
 import frc.robot.commands.drive.LockWheels;
 import frc.robot.commands.drive.SetGyroAngle;
@@ -104,8 +107,8 @@ public class OI {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new OuttakeAlgae(manipulator).withTimeout(10));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
         new JoystickButton(m_driverController, Button.kLeftStick.value).whileTrue(new LockWheels(drivetrain));
-        new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator));
-        new JoystickButton(m_driverController, Button.kY.value).onTrue(new OuttakeCoral(manipulator));
+        new JoystickButton(m_driverController, Button.kB.value).onTrue(new ClimberRetract(climber));
+        new JoystickButton(m_driverController, Button.kY.value).onTrue(new ClimberExtend(climber));
 
         // Operator controller
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));

@@ -93,7 +93,7 @@ public final class Constants {
 
     // Reef positions
     // Rotation2d() does not matter for calculations but is required for constructor
-    public static final Pose2d kRedReefPosition = new Pose2d(4.5, 0.0, new Rotation2d()); 
+    public static final Pose2d kRedReefPosition = new Pose2d(4.5, 0.0, new Rotation2d());
     public static final Pose2d kBlueReefPosition = new Pose2d(13.07, 4.0, new Rotation2d());
     public static double kCenteringP;
     public static double kCenteringI;
@@ -152,8 +152,8 @@ public final class Constants {
 
   public static final class ElevatorConstants {
 
-    public static HashMap<Integer,Double> kHeightMapCoral = new HashMap<Integer,Double>();
-    public static HashMap<Integer,Double> kHeightMapAlgae = new HashMap<Integer,Double>();
+    public static HashMap<Integer, Double> kHeightMapCoral = new HashMap<Integer, Double>();
+    public static HashMap<Integer, Double> kHeightMapAlgae = new HashMap<Integer, Double>();
 
     static {
       kHeightMapCoral.put(0, 0.0);
@@ -181,7 +181,7 @@ public final class Constants {
     public static final double kElevatorMaxOutput = 0.4;
 
     // Thesholds
-    public static final double kDeadBand = 0.01;
+    public static final double kDeadBand = 0.2;
 
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
@@ -223,7 +223,7 @@ public final class Constants {
     public static double kGamePieceMaxOutput = 1;
 
     // Current limit
-    public static int kPivotMotorStallLimit = 40;
+    public static int kPivotMotorStallLimit = 60;
     public static int kGamePieceMotorStallLimit = 60;
 
     // Idle mode
@@ -249,15 +249,15 @@ public final class Constants {
     public static double kGamePieceManualSpeed = 0.8;
 
     // Sensor channels
-    public static int kReefSensorChannel  = 0;//1;
-    public static int kCoralSensorChannel = 1;//0;
+    public static int kReefSensorChannel = 0;// 1;
+    public static int kCoralSensorChannel = 1;// 0;
 
     // Absolute encoder values
     public static double kCoral = 4.3;
     public static double kCoralL4 = 0.1;
     public static double kAlgae = 0.2;
     public static double kAlgaeBarge = 0.3;
-    
+
     // Pose constants for coral intake
     public static double kCoralStationZoneBlue = 2.8;
     public static double kCoralStationZoneRed = 14.7;
@@ -309,7 +309,7 @@ public final class Constants {
     public static double kChuteEncoderVelocityFactor = kChuteEncoderPositionFactor / 60;
 
     // PID constants
-    public static double kChuteP = 0.01;
+    public static double kChuteP = 0.05;
     public static double kChuteI = 0;
     public static double kChuteD = 0;
     public static double kChuteMinOutput = -1;
@@ -326,7 +326,7 @@ public final class Constants {
 
     // Chute positions
     public static double kChuteExtendedPosition = 0;
-    public static double kChuteRetractedPosition = -100; // Update when we get more info about lead screw
+    public static double kChuteRetractedPosition = 86;
 
     // Manual speed
     public static double kChuteManualSpeed = 0.2;
@@ -342,12 +342,12 @@ public final class Constants {
 
     // Determines idle mode and current limit
     public static IdleMode kClimberIdleMode = IdleMode.kBrake;
-    public static int kClimberStallLimit = 80;
+    public static int kClimberStallLimit = 200;
 
     // The climber extending and retracting speeds
     public static double kExtendSpeed = 0.5;
-    public static double kRetractSpeed = -1;
-    public static double kRetractSlowlySpeed = 0.2;
+    public static double kRetractSpeed = 1;
+    public static double kRetractSlowlySpeed = 0.1;
 
     // Sensor DIO ports
     public static int kBeamBreak1 = 7;
@@ -356,7 +356,14 @@ public final class Constants {
     public static int kCageLimitSwitch2 = 3;
 
     // Climber encoder fully extended
-    public static double kClimberExtended = -156.0;
+    public static double kClimberExtended = -145.0;
+
+    // PID constants
+    public static double kClimberP = 0.15;
+    public static double kClimberI = 0;
+    public static double kClimberD = 0;
+    public static double kClimberMinOutput = -1;
+    public static double kClimberMaxOutput = 1;
   }
 
   public static final class OIConstants {
@@ -364,7 +371,7 @@ public final class Constants {
     public static final int kDriverControllerPort = 0;
     public static final int kOperatorControllerPort = 1;
     public static int kTestControllerPort = 2;
-    
+
     // Deadband prevent very slight inputs from driving the motor
     // Reduces how twitchy it is
     public static final double kDriveDeadband = 0.15;
@@ -384,6 +391,6 @@ public final class Constants {
   }
 
   public static final class fieldElementConstants {
-    public static final double kBargeCenterX = 8.457;//measurements are in onenote, converted to meters 
+    public static final double kBargeCenterX = 8.457;// measurements are in onenote, converted to meters
   }
 }
