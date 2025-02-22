@@ -197,6 +197,9 @@ public final class Constants {
 
     // Inverted
     public static boolean kElevatorMotorInverted = true;
+
+    // Backdrive speed
+    public static double kElevatorZeroingSpeed = -0.1;
   }
 
   public static final class ManipulatorConstants {

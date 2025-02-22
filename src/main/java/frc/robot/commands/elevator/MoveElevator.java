@@ -1,6 +1,7 @@
 package frc.robot.commands.elevator;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.Constants.ElevatorConstants;
 import frc.robot.subsystems.Elevator;
 
 public class MoveElevator extends Command {
@@ -26,7 +27,9 @@ public class MoveElevator extends Command {
 
     @Override
     public void end(boolean interrupted) {
-
+        if(m_desiredPosition == 0) {
+            m_elevator.setMotor(ElevatorConstants.kElevatorZeroingSpeed);
+        }
     }
 
     @Override

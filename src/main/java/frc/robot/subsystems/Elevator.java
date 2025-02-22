@@ -83,6 +83,10 @@ public class Elevator extends SubsystemBase {
     System.out.println(desiredPosition);
   }
 
+  public void setMotor(double speed) {
+    m_leader.set(speed);
+  }
+
   // Get current position off encoder
   public double getCurrentPosition() {
     return m_leaderEncoder.getPosition();
