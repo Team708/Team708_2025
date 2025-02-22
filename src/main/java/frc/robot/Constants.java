@@ -357,6 +357,7 @@ public final class Constants {
 
     // Climber encoder fully extended
     public static double kClimberExtended = -145.0;
+    public static double kClimberExtendedDeadband = 5;
 
     // PID constants
     public static double kClimberP = 0.15;

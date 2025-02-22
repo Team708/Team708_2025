@@ -2,22 +2,17 @@ package frc.robot;
 
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
-import frc.robot.commands.chute.ChuteRetract;
-import frc.robot.commands.climber.ClimberExtend;
-import frc.robot.commands.climber.ClimberRetract;
 import frc.robot.commands.drive.DriveWhileCentering;
 import frc.robot.commands.drive.LockWheels;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.drive.SlowDrive;
 import frc.robot.commands.group.Climb;
+import frc.robot.commands.group.ClimbWithoutPrep;
 import frc.robot.commands.group.GroundIntakeAlgae;
 import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.group.PivotSafely;
-import frc.robot.commands.leds.SetTargetLEDs;
 import frc.robot.commands.manipulator.IntakeAlgae;
-import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.commands.manipulator.OuttakeAlgae;
-import frc.robot.commands.manipulator.OuttakeCoral;
 import frc.robot.commands.manual.ManualChuteExtend;
 import frc.robot.commands.manual.ManualChuteRetract;
 import frc.robot.commands.manual.ManualClimberExtend;
@@ -107,8 +102,6 @@ public class OI {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new OuttakeAlgae(manipulator).withTimeout(10));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
         new JoystickButton(m_driverController, Button.kLeftStick.value).whileTrue(new LockWheels(drivetrain));
-        new JoystickButton(m_driverController, Button.kB.value).onTrue(new ClimberRetract(climber));
-        new JoystickButton(m_driverController, Button.kY.value).onTrue(new ClimberExtend(climber));
 
         // Operator controller
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));
@@ -133,16 +126,6 @@ public class OI {
         new POVButton(m_testController, 90).whileTrue(new ManualGroundOuttake(groundIntake));
         new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(new ManualGamePieceFoward(manipulator));
         new JoystickButton(m_testController, Button.kRightBumper.value).whileTrue(new ManualGamePieceBackward(manipulator));
-
-        new JoystickButton(m_testController, Button.kLeftStick.value)
-                                        .onTrue(new SetTargetLEDs(CANdleSystem1, 255,0,0))
-                                        .onFalse(new SetTargetLEDs(CANdleSystem1, 0,255,0))
-                                        .onTrue(new SetTargetLEDs(CANdleSystem2, 0,255,0))
-                                        .onFalse(new SetTargetLEDs(CANdleSystem2, 255,0,0));
-        new JoystickButton(m_testController, Button.kRightStick.value)
-                                        .onTrue(new SetTargetLEDs(CANdleSystem1, 0,0,255))
-                                        .onFalse(new SetTargetLEDs(CANdleSystem1, 255,255,255))
-                                        .onTrue(new SetTargetLEDs(CANdleSystem2, 255,255,255))
-                                        .onFalse(new SetTargetLEDs(CANdleSystem2, 0,0,255));                                                
+        new JoystickButton(m_testController, Button.kLeftStick.value).onTrue(new ClimbWithoutPrep(climber));                                             
     }
 }

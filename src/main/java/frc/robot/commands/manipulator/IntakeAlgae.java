@@ -29,7 +29,7 @@ public class IntakeAlgae extends Command {
 
     @Override
     public void end(boolean interrupted) {
-        m_manipulator.stopGamePiece();
+        //m_manipulator.stopGamePiece();
     }
 
 }

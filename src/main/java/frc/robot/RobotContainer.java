@@ -18,8 +18,6 @@ import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.group.ScoreCoral;
 import frc.robot.commands.ledSubsystem.ledFunctions;
-import frc.robot.commands.manual.ManualMoveElevator;
-// import frc.robot.commands.manual.ManualMoveElevator;
 import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.Chute;
 import frc.robot.subsystems.Climber;

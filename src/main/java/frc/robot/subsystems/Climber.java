@@ -101,7 +101,7 @@ public class Climber extends SubsystemBase {
     }
 
     public boolean isExtended() {
-        if (m_climberEncoder.getPosition() <= ClimberConstants.kClimberExtended + 5) {
+        if (m_climberEncoder.getPosition() <= ClimberConstants.kClimberExtended + ClimberConstants.kClimberExtendedDeadband) {
             return true;
         } else {
             return false;
