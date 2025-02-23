@@ -334,7 +334,7 @@ public final class Constants {
     public static double kChuteRetractedPosition = 86;
 
     // Manual speed
-    public static double kChuteManualSpeed = 0.35;
+    public static double kChuteManualSpeed = 0.45;
   }
 
   public static final class ClimberConstants {

@@ -12,7 +12,6 @@ import frc.robot.commands.group.PivotSafely;
 import frc.robot.commands.group.ScoreCoral;
 import frc.robot.commands.manipulator.IntakeAlgae;
 import frc.robot.commands.manipulator.IntakeCoral;
-import frc.robot.commands.manipulator.OuttakeCoral;
 import frc.robot.commands.manual.ManualChuteExtend;
 import frc.robot.commands.manual.ManualChuteRetract;
 import frc.robot.commands.manual.ManualClimberExtend;
@@ -91,10 +90,9 @@ public class OI {
         // Driver controller
         new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));
         new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
-        // new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator).withTimeout(10));
+        new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator));
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new ScoreCoral(elevator,manipulator).withTimeout(10));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
-        // new JoystickButton(m_driverController, Button.kLeftStick.value).whileTrue(new LockWheels(drivetrain));
         new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
 
         // new JoystickButton(m_driverController, Button.kY.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));

@@ -30,12 +30,16 @@ public class MoveToLevel extends SequentialCommandGroup {
         }
         else {
             if (level < 4) {
-                addCommands(//new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae),
+                addCommands(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae),
                             new MoveElevator(elevator,  ElevatorConstants.kHeightMapAlgae.get(level)));
             }
             if (level == 4) {
-                addCommands(//new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgaeBarge),
+                addCommands(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae),
                             new MoveElevator(elevator,  ElevatorConstants.kHeightMapAlgae.get(level)));
+            }
+            if (level == 5) {
+                addCommands(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae),
+                            new MoveElevator(elevator, ElevatorConstants.kSafePosition));
             }
         }
     }

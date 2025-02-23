@@ -1,6 +1,5 @@
 package frc.robot.subsystems;
 
-import com.revrobotics.AbsoluteEncoder;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
@@ -38,7 +37,6 @@ public class Manipulator extends SubsystemBase {
 
     // Closed loop controller
     private final SparkClosedLoopController m_pivotClosedLoopController;
-    private final SparkClosedLoopController m_gamePieceClosedLoopController;
 
     // Mode
     public static boolean m_isCoralMode;
@@ -68,7 +66,7 @@ public class Manipulator extends SubsystemBase {
 
         // Creates ClosedLoop Controller
         m_pivotClosedLoopController = m_pivotSparkFlex.getClosedLoopController();
-        m_gamePieceClosedLoopController = m_gamePieceSparkFlex.getClosedLoopController();
+        //m_gamePieceClosedLoopController = m_gamePieceSparkFlex.getClosedLoopController();
 
         // Determines motor direction
         m_pivotConfig.inverted(ManipulatorConstants.kPivotSparkFlexInverted);

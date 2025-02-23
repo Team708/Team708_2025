@@ -2,10 +2,8 @@ package frc.robot.subsystems;
 
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkBase.ResetMode;
-import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLimitSwitch;
-import com.revrobotics.spark.SparkBase.ControlType;
 import com.revrobotics.spark.SparkBase.PersistMode;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 import com.revrobotics.spark.config.SparkFlexConfig;
@@ -21,7 +19,6 @@ public class Chute extends SubsystemBase {
     private final RelativeEncoder m_chuteEncoder;
     private final SparkLimitSwitch m_extendLimitSwitch;
     private final SparkLimitSwitch m_retractLimitSwitch;
-    private final SparkClosedLoopController m_chuteClosedLoopController;
 
     public Chute() {
         // Creates motor and config
@@ -36,7 +33,7 @@ public class Chute extends SubsystemBase {
         m_retractLimitSwitch = m_chuteSparkFlex.getForwardLimitSwitch(); // ^^^
 
         // Creates closed loop controller
-        m_chuteClosedLoopController = m_chuteSparkFlex.getClosedLoopController();
+        //m_chuteClosedLoopController = m_chuteSparkFlex.getClosedLoopController();
 
         // Applies position and conversion factors
         m_chuteConfig.encoder

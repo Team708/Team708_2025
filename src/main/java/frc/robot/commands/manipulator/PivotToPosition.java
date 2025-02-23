@@ -2,7 +2,6 @@ package frc.robot.commands.manipulator;
 
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants.ManipulatorConstants;
-import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 
 public class PivotToPosition extends Command {
@@ -38,11 +37,23 @@ public class PivotToPosition extends Command {
 
     @Override
     public void end(boolean interrupted) {
-        if (m_desiredPosition == ManipulatorConstants.kAlgae || m_desiredPosition == ManipulatorConstants.kAlgaeBarge) {
+        if (compareDouble(m_desiredPosition, ManipulatorConstants.kAlgae) || compareDouble(m_desiredPosition, ManipulatorConstants.kAlgaeBarge)) {
             m_manipulator.setIsCoralMode(false);
+            System.out.println("Going to algae mode");
         }
-        else if (m_desiredPosition == ManipulatorConstants.kCoral || m_desiredPosition == ManipulatorConstants.kCoralL4) {
+        else if (compareDouble(m_desiredPosition, ManipulatorConstants.kCoral) || compareDouble(m_desiredPosition, ManipulatorConstants.kCoralL4)) {
             m_manipulator.setIsCoralMode(true);
+            System.out.println("Going to coral mode");
+        }
+    }
+
+    public boolean compareDouble(double a, double b) {
+        double epsilon = 1e-10;
+        
+        if (Math.abs(a - b) < epsilon) {
+            return true;
+        } else {
+            return false;
         }
     }
 }

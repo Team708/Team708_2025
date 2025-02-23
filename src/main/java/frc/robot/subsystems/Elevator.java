@@ -80,7 +80,6 @@ public class Elevator extends SubsystemBase {
   // Move to position using close loop pid controller
   public void moveToPosition(double desiredPosition) {
     m_elevatorPID.setReference(desiredPosition, ControlType.kPosition);
-    System.out.println(desiredPosition);
   }
 
   public void setMotor(double speed) {
