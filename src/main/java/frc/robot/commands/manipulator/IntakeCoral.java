@@ -32,7 +32,9 @@ public class IntakeCoral extends Command {
             m_leds.setColor(0,0,255);
             return true;
         }else{
+            m_leds.setColor(0,0,0);
             return false;
+
         }
     }
 
