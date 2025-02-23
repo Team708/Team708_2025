@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.658196721311475,
-        "y": 4.858145491803278
+        "x": 4.96275,
+        "y": 5.18525
       },
       "prevControl": null,
       "nextControl": {
-        "x": 4.263946721311475,
-        "y": 5.599145491803277
+        "x": 3.5685000000000002,
+        "y": 5.92625
       },
       "isLocked": false,
       "linkedName": "BargeSideReefRightBranch"

@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import edu.wpi.first.wpilibj.RobotState;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -14,6 +15,7 @@ import frc.robot.subsystems.CANdleSystem;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.commands.drive.DriveWithController;
 import frc.robot.commands.drive.SetGyroAngle;
+import frc.robot.commands.group.AutoScoreCoral;
 import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.group.ScoreCoral;
 import frc.robot.commands.ledSubsystem.ledFunctions;
@@ -76,7 +78,7 @@ public class RobotContainer {
         NamedCommands.registerCommand("MoveToLevel2", new MoveToLevel(m_elevator, m_manipulator, 2));
         NamedCommands.registerCommand("MoveToLevel3", new MoveToLevel(m_elevator, m_manipulator, 3));
         NamedCommands.registerCommand("MoveToLevel4", new MoveToLevel(m_elevator, m_manipulator, 4));
-        NamedCommands.registerCommand("OuttakeCoral", new ScoreCoral(m_elevator, m_manipulator));
+        NamedCommands.registerCommand("AutoScoreCoral", new AutoScoreCoral(m_elevator, m_manipulator));
 
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
@@ -117,7 +119,8 @@ public class RobotContainer {
             m_candle2,
             m_oi);
         
-        Trigger coralTrigger = new Trigger(() -> m_manipulator.hasCoral() && 
+        Trigger coralTrigger = new Trigger(() -> RobotState.isTeleop() &&
+                                                  m_manipulator.hasCoral() && 
                                                   m_manipulator.isCoralMode() && 
                                                   m_manipulator.isReefDetected() &&
                                                   m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));

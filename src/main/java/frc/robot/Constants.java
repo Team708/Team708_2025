@@ -139,7 +139,7 @@ public final class Constants {
     public static final double kTurningMaxOutput = 1;
 
     // Brake mode
-    public static final IdleMode kDrivingMotorIdleMode = IdleMode.kCoast;
+    public static final IdleMode kDrivingMotorIdleMode = IdleMode.kBrake;
     public static final IdleMode kTurningMotorIdleMode = IdleMode.kBrake;
 
     // Current limits
