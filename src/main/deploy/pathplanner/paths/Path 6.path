@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.6442622950819668,
+        "y": 4.990010245901639
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 2.7811475409836066,
+        "y": 5.1698258196721305
+      },
+      "isLocked": false,
+      "linkedName": "EndPath5"
+    },
+    {
+      "anchor": {
+        "x": 1.2946721311475409,
+        "y": 7.171772540983605
+      },
+      "prevControl": {
+        "x": 1.8341188524590164,
+        "y": 6.5963627049180324
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "EndPath3"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 8.0,
+    "maxAcceleration": 4.0,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -54.360190801913284
+  },
+  "reversed": false,
+  "folder": "3CoralBargeSidePaths",
+  "idealStartingState": {
+    "velocity": 0.5,
+    "rotation": -60.46121774044185
+  },
+  "useDefaultConstraints": true
+}
