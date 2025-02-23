@@ -18,7 +18,7 @@ import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.group.AutoScoreCoral;
 import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.group.ScoreCoral;
-import frc.robot.commands.ledSubsystem.ledFunctions;
+// import frc.robot.commands.ledSubsystem.ledFunctions;
 import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.Chute;
@@ -46,8 +46,7 @@ public class RobotContainer {
     private final Manipulator m_manipulator = new Manipulator();
     private final Chute m_chute = new Chute();
     private final Climber m_climber = new Climber();
-    private final CANdleSystem m_candle1 = new CANdleSystem(1);
-    private final CANdleSystem m_candle2 = new CANdleSystem(2);
+    private final CANdleSystem m_candle1 = new CANdleSystem(7);
 
     // Selector for different automonous modes
     private final SendableChooser<Command> autoChooser;
@@ -70,7 +69,7 @@ public class RobotContainer {
                 .setDefaultCommand(
                         new ManualPivot(m_manipulator, m_oi::getTestRightY));
         
-        m_candle1.setDefaultCommand(new ledFunctions(m_candle1, m_candle2, m_manipulator, m_climber));
+        // m_candle1.setDefaultCommand(new ledFunctions(m_candle1, m_candle2, m_manipulator, m_climber));
 
         // Named commands
         NamedCommands.registerCommand("SetGyroAngle", new SetGyroAngle(m_drivetrain, 180));
@@ -79,8 +78,8 @@ public class RobotContainer {
         NamedCommands.registerCommand("MoveToLevel2", new MoveToLevel(m_elevator, m_manipulator, 2));
         NamedCommands.registerCommand("MoveToLevel3", new MoveToLevel(m_elevator, m_manipulator, 3));
         NamedCommands.registerCommand("MoveToLevel4", new MoveToLevel(m_elevator, m_manipulator, 4));
-        NamedCommands.registerCommand("Intake Coral", new IntakeCoral(m_manipulator));
-        NamedCommands.registerCommand("AutoScoreCoral", new AutoScoreCoral(m_elevator, m_manipulator));
+        NamedCommands.registerCommand("Intake Coral", new IntakeCoral(m_manipulator, m_candle1));
+        NamedCommands.registerCommand("AutoScoreCoral", new AutoScoreCoral(m_elevator, m_manipulator, m_candle1));
 
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
@@ -118,7 +117,6 @@ public class RobotContainer {
             m_chute,
             m_climber,
             m_candle1,
-            m_candle2,
             m_oi);
         
         Trigger coralTrigger = new Trigger(() -> 

@@ -81,7 +81,6 @@ public class OI {
             Chute chute,
             Climber climber,
             CANdleSystem CANdleSystem1,
-            CANdleSystem CANdleSystem2,
             OI oi) {
 
         // Driver controller
@@ -91,7 +90,7 @@ public class OI {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new OuttakeCoral(manipulator).withTimeout(10));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
         // new JoystickButton(m_driverController, Button.kLeftStick.value).whileTrue(new LockWheels(drivetrain));
-        new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator));
+        new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
 
         // new JoystickButton(m_driverController, Button.kY.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));
         // new JoystickButton(m_driverController, Button.kRightStick.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoral));
