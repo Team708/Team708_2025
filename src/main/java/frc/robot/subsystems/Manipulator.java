@@ -136,17 +136,12 @@ public class Manipulator extends SubsystemBase {
      */
     public void runGamePieceMotor(double velocity) {
         // Tells closed loop the desired angle and control type
-        m_gamePieceSparkFlex.set(ManipulatorConstants.kCoralSpeed);
+        m_gamePieceSparkFlex.set(velocity);
     }
 
     // Gets current position of pivot encoder
     public double getPivotPosition() {
         return m_pivotEncoder.getPosition();
-    }
-
-    public void stopPivot() {
-        // Stops the setReference method for closedLoopControllers as well
-        m_pivotSparkFlex.stopMotor();
     }
 
     public void stopGamePiece() {

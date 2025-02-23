@@ -64,9 +64,10 @@ public class RobotContainer {
    //     m_elevator
      //           .setDefaultCommand(
        //                 new ManualMoveElevator(m_elevator, m_oi::getTestLeftY));
-        m_manipulator
-                .setDefaultCommand(
-                        new ManualPivot(m_manipulator, m_oi::getTestRightY));
+  //      m_manipulator
+    //            .setDefaultCommand(
+      //                  new ManualPivot(m_manipulator, m_oi::getTestRightY));
+
         
         // m_candle1.setDefaultCommand(new ledFunctions(m_candle1, m_candle2, m_manipulator, m_climber));
 

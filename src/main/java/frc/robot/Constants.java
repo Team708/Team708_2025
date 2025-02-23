@@ -162,11 +162,11 @@ public final class Constants {
       kHeightMapCoral.put(3, 20.5);
       kHeightMapCoral.put(4, 37.3);
       kHeightMapCoral.put(5, 4.68);
-      kHeightMapAlgae.put(0, 13.4);
-      kHeightMapAlgae.put(1, 13.4);
-      kHeightMapAlgae.put(2, 13.4);
-      kHeightMapAlgae.put(3, 13.4);
-      kHeightMapAlgae.put(4, 13.4);
+      kHeightMapAlgae.put(0, 6.5);
+      kHeightMapAlgae.put(1, 6.5);
+      kHeightMapAlgae.put(2, 17.0);
+      kHeightMapAlgae.put(3, 28.5);
+      kHeightMapAlgae.put(4, 37.9);
     }
 
     // Motor IDs
@@ -248,8 +248,8 @@ public final class Constants {
 
     // Motor speeds
     public static double kCoralSpeed = 0.15;
-    public static double kAlgaeIntakeSpeed = -0.8;
-    public static double kAlgaeOuttakeSpeed = 0.8;
+    public static double kAlgaeIntakeSpeed = -0.2;
+    public static double kAlgaeOuttakeSpeed = 0.9;
     public static double kGamePieceManualSpeed = 0.8;
 
     // Sensor channels
@@ -259,8 +259,9 @@ public final class Constants {
     // Absolute encoder values
     public static double kCoral = 0;
     public static double kCoralL4 = 1;
-    public static double kAlgae = 23;
-    public static double kAlgaeBarge = 0.3;
+    public static double kCoralClimb = 3;
+    public static double kAlgae = 35;
+    public static double kAlgaeBarge = 9.3;
 
     // Pose constants for coral intake
     public static double kCoralStationZoneBlue = 2.8;

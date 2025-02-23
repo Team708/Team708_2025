@@ -89,7 +89,7 @@ public class Climber extends SubsystemBase {
     }
 
     public void retract() {
-        m_climberClosedLoopController.setReference(3, ControlType.kPosition);
+        m_climberClosedLoopController.setReference(1, ControlType.kPosition);
     }
 
     public void retractSlowly() {

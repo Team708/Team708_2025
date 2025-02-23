@@ -13,6 +13,7 @@ import frc.robot.commands.group.ScoreCoral;
 import frc.robot.commands.manipulator.IntakeAlgae;
 import frc.robot.commands.leds.SetTargetLEDs;
 import frc.robot.commands.manipulator.IntakeCoral;
+import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.commands.manual.ManualChuteExtend;
 import frc.robot.commands.manual.ManualChuteRetract;
 import frc.robot.commands.manual.ManualClimberExtend;
@@ -95,6 +96,7 @@ public class OI {
         new JoystickButton(m_driverController, Button.kX.value).whileTrue(new ScoreCoral(elevator,manipulator).withTimeout(10));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
         new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
+        new JoystickButton(m_driverController, Button.kY.value).onTrue(new OuttakeAlgae(manipulator));
 
         // new JoystickButton(m_driverController, Button.kY.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));
         // new JoystickButton(m_driverController, Button.kRightStick.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoral));
