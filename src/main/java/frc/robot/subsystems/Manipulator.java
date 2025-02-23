@@ -41,7 +41,7 @@ public class Manipulator extends SubsystemBase {
     private final SparkClosedLoopController m_gamePieceClosedLoopController;
 
     // Mode
-    private boolean m_isCoralMode;
+    public static boolean m_isCoralMode;
 
     //
     private double m_desiredAngle;
@@ -122,7 +122,7 @@ public class Manipulator extends SubsystemBase {
         SmartDashboard.putBoolean("Is Coral Mode: ", m_isCoralMode);
         SmartDashboard.putBoolean("Pivot Forward Limt: ", m_pivotSparkFlex.getForwardLimitSwitch().isPressed());
         SmartDashboard.putBoolean("Pivot Reverse Limt: ", m_pivotSparkFlex.getReverseLimitSwitch().isPressed());
-
+        SmartDashboard.putBoolean("iscoralmode call", isCoralMode());
     }
 
     public void pivotToPosition(double desiredAngle) {

@@ -1,5 +1,6 @@
 package frc.robot.commands.group;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.Constants.ManipulatorConstants;
@@ -11,21 +12,31 @@ import frc.robot.subsystems.Manipulator;
 public class MoveToLevel extends SequentialCommandGroup {
     public MoveToLevel(Elevator elevator, Manipulator manipulator, int level) { 
         boolean isCoralMode = manipulator.isCoralMode();
-        if (level < 4 && isCoralMode) {
-            addCommands(new PivotCoral(manipulator, ManipulatorConstants.kCoral),
-                        new MoveElevator(elevator,  ElevatorConstants.kHeightMapCoral.get(level)));
+        SmartDashboard.putBoolean("iscoralmode cmd", isCoralMode);
+
+        if (isCoralMode) {
+            if (level < 4) {
+                addCommands(new PivotCoral(manipulator, ManipulatorConstants.kCoral),
+                new MoveElevator(elevator,  ElevatorConstants.kHeightMapCoral.get(level)));
+            }
+            if (level ==4) {
+                addCommands(new MoveElevator(elevator,  ElevatorConstants.kHeightMapCoral.get(level)),
+                new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));
+            }
+            if (level == 5) {
+                addCommands(new PivotCoral(manipulator, ManipulatorConstants.kCoral),
+                            new MoveElevator(elevator, ElevatorConstants.kSafePosition));
+            }
         }
-        if (level == 4 && isCoralMode) {
-            addCommands(new MoveElevator(elevator,  ElevatorConstants.kHeightMapCoral.get(level)),
-                        new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));
-        }
-        if (level < 4 && !isCoralMode) {
-            addCommands(//new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae),
-                        new MoveElevator(elevator,  ElevatorConstants.kHeightMapAlgae.get(level)));
-        }
-        if (level == 4 && !isCoralMode) {
-            addCommands(//new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgaeBarge),
-                        new MoveElevator(elevator,  ElevatorConstants.kHeightMapAlgae.get(level)));
+        else {
+            if (level < 4) {
+                addCommands(//new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae),
+                            new MoveElevator(elevator,  ElevatorConstants.kHeightMapAlgae.get(level)));
+            }
+            if (level == 4) {
+                addCommands(//new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgaeBarge),
+                            new MoveElevator(elevator,  ElevatorConstants.kHeightMapAlgae.get(level)));
+            }
         }
     }
 }

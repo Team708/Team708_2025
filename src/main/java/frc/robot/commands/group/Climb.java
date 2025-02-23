@@ -12,6 +12,7 @@ public class Climb extends SequentialCommandGroup {
     public Climb(Climber climber, Chute chute, Elevator elevator, Manipulator manipulator) {
         addCommands(new PrepareClimb(climber, elevator, manipulator),
                     new ChuteRetract(chute),
+                    new MoveToLevel(elevator, manipulator, 0),
                     new DeployClimber(climber, chute),
                     new ClimberRetract(climber));
     }

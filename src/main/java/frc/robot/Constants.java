@@ -161,11 +161,12 @@ public final class Constants {
       kHeightMapCoral.put(2, 10.2);
       kHeightMapCoral.put(3, 20.5);
       kHeightMapCoral.put(4, 37.3);
-      kHeightMapAlgae.put(0, 0.0);
-      kHeightMapAlgae.put(1, 1.0);
-      kHeightMapAlgae.put(2, 2.0);
-      kHeightMapAlgae.put(3, 3.0);
-      kHeightMapAlgae.put(4, 4.0);
+      kHeightMapCoral.put(5, 4.68);
+      kHeightMapAlgae.put(0, 13.4);
+      kHeightMapAlgae.put(1, 13.4);
+      kHeightMapAlgae.put(2, 13.4);
+      kHeightMapAlgae.put(3, 13.4);
+      kHeightMapAlgae.put(4, 13.4);
     }
 
     // Motor IDs
@@ -187,7 +188,7 @@ public final class Constants {
     public static double kDangerZone = 5; // TODO Update when we get the elevator
 
     // Position where the manipulator can pivot safely
-    public static double kSafePosition = kDangerZone + 5; // TODO Change when we get the elevator
+    public static double kSafePosition = 4.68; // TODO Change when we get the elevator
 
     // Current limits
     public static int kElevatorMotorStallLimit = 60;
@@ -257,8 +258,8 @@ public final class Constants {
 
     // Absolute encoder values
     public static double kCoral = 0;
-    public static double kCoralL4 = 3;
-    public static double kAlgae = 0.2;
+    public static double kCoralL4 = 1;
+    public static double kAlgae = 23;
     public static double kAlgaeBarge = 0.3;
 
     // Pose constants for coral intake
@@ -333,7 +334,7 @@ public final class Constants {
     public static double kChuteRetractedPosition = 86;
 
     // Manual speed
-    public static double kChuteManualSpeed = 0.2;
+    public static double kChuteManualSpeed = 0.35;
   }
 
   public static final class ClimberConstants {

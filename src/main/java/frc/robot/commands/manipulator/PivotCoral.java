@@ -23,12 +23,7 @@ public class PivotCoral extends Command {
 
     @Override
     public void initialize() {
-        if (m_desiredPosition == ManipulatorConstants.kAlgae || m_desiredPosition == ManipulatorConstants.kAlgaeBarge) {
-            m_manipulator.setIsCoralMode(false);
-        }
-        else {
-            m_manipulator.setIsCoralMode(true);
-        }
+
     }
 
     @Override

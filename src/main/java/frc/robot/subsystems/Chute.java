@@ -74,11 +74,11 @@ public class Chute extends SubsystemBase {
     }
 
     public void extend() {
-        m_chuteClosedLoopController.setReference(ChuteConstants.kChuteExtendedPosition, ControlType.kPosition);
+        m_chuteSparkFlex.set(ChuteConstants.kChuteManualSpeed*-1);
     }
 
     public void retract() {
-        m_chuteClosedLoopController.setReference(ChuteConstants.kChuteRetractedPosition, ControlType.kPosition);
+        m_chuteSparkFlex.set(ChuteConstants.kChuteManualSpeed*1);
     }
 
     public void manualExtend(){

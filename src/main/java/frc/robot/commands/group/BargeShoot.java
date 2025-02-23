@@ -17,7 +17,7 @@ public class BargeShoot extends SequentialCommandGroup {
         position = manipulator.getOptimalArmAngle(distance);
         if(distance <= 2.0 && distance > 0.2)
         {
-            addCommands(new PivotToPosition(manipulator, elevator, position),
+            addCommands(new PivotToPosition(manipulator, position),
                         new OuttakeAlgae(manipulator),
                         new InstantCommand(() -> {
                         // After shooting completes, reset the shooting mode

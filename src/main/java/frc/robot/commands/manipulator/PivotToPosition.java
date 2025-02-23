@@ -7,7 +7,6 @@ import frc.robot.subsystems.Manipulator;
 
 public class PivotToPosition extends Command {
     private final Manipulator m_manipulator;
-    private final Elevator m_elevator;
     private final double m_desiredPosition;
 
     /**
@@ -16,35 +15,34 @@ public class PivotToPosition extends Command {
      * @param elevator Required to check danger zones on elevator. Used for logic.
      * @param desiredPosition Sets position for the manipulator
      */
-    public PivotToPosition(Manipulator manipulator, Elevator elevator, double desiredPosition) {
+    public PivotToPosition(Manipulator manipulator, double desiredPosition) {
         m_manipulator = manipulator;
-        m_elevator = elevator;
         m_desiredPosition = desiredPosition;
         addRequirements(m_manipulator);
     }
 
     @Override
     public void initialize() {
-        if (m_desiredPosition == ManipulatorConstants.kAlgae || m_desiredPosition == ManipulatorConstants.kAlgaeBarge) {
-            m_manipulator.setIsCoralMode(false);
-        }
-        else {
-            m_manipulator.setIsCoralMode(true);
-        }
+
     }
 
     @Override
     public void execute() {
-        if (m_elevator.isSafe()){
-            m_manipulator.pivotToPosition(m_desiredPosition);
-        }
-        else{
-            m_manipulator.stopPivot();
-        }
+        m_manipulator.pivotToPosition(m_desiredPosition);
     }
 
     @Override
     public boolean isFinished() {
         return m_manipulator.isAtDesiredAngle();
+    }
+
+    @Override
+    public void end(boolean interrupted) {
+        if (m_desiredPosition == ManipulatorConstants.kAlgae || m_desiredPosition == ManipulatorConstants.kAlgaeBarge) {
+            m_manipulator.setIsCoralMode(false);
+        }
+        else if (m_desiredPosition == ManipulatorConstants.kCoral || m_desiredPosition == ManipulatorConstants.kCoralL4) {
+            m_manipulator.setIsCoralMode(true);
+        }
     }
 }
