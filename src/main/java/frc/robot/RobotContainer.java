@@ -10,7 +10,6 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
-import frc.robot.subsystems.GroundIntake;
 import frc.robot.subsystems.CANdleSystem;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.commands.drive.DriveWithController;
@@ -42,7 +41,6 @@ public class RobotContainer {
     private final Drivetrain m_drivetrain = new Drivetrain(); // Ask if this should be in the constructor or not.
     private final Elevator m_elevator = new Elevator();
     private final Manipulator m_manipulator = new Manipulator();
-    private final GroundIntake m_groundIntake = new GroundIntake();
     private final Chute m_chute = new Chute();
     private final Climber m_climber = new Climber();
     private final CANdleSystem m_candle1 = new CANdleSystem(1);
@@ -87,7 +85,6 @@ public class RobotContainer {
         // Smartdashboard
         SmartDashboard.putData(m_elevator);
         SmartDashboard.putData(m_manipulator);
-        SmartDashboard.putData(m_groundIntake);
         SmartDashboard.putData(m_chute);
         SmartDashboard.putData(m_climber);
     }
@@ -114,7 +111,6 @@ public class RobotContainer {
             m_drivetrain,
             m_elevator,
             m_manipulator,
-            m_groundIntake,
             m_chute,
             m_climber,
             m_candle1,

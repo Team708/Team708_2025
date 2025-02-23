@@ -1,6 +1,7 @@
 package frc.robot.subsystems;
 
 import com.revrobotics.AbsoluteEncoder;
+import com.revrobotics.RelativeEncoder;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkFlex;
 import com.revrobotics.spark.SparkLimitSwitch;
@@ -25,12 +26,14 @@ public class Manipulator extends SubsystemBase {
     private final SparkFlexConfig m_gamePieceConfig;
 
     // Encoder
-    private final AbsoluteEncoder m_pivotEncoder;
+    // private final AbsoluteEncoder m_pivotEncoder;
+    private final RelativeEncoder m_pivotEncoder;
 
     // Sensors
     private final DigitalInput m_coralSensor;
     private final DigitalInput m_reefSensor;
     private final SparkLimitSwitch m_algaeLimitSwitch;
+    private final SparkLimitSwitch m_pivotInsideLimit;
     // Make sensor for reef branch alignment
 
     // Closed loop controller
@@ -56,7 +59,7 @@ public class Manipulator extends SubsystemBase {
         m_gamePieceConfig = new SparkFlexConfig();
 
         // Creates encoder
-        m_pivotEncoder = m_pivotSparkFlex.getAbsoluteEncoder();
+        m_pivotEncoder = m_pivotSparkFlex.getEncoder();
 
         // Creates sensors to detect game pieces
         m_coralSensor = new DigitalInput(ManipulatorConstants.kCoralSensorChannel);
@@ -72,16 +75,9 @@ public class Manipulator extends SubsystemBase {
         m_gamePieceConfig.inverted(ManipulatorConstants.kGamePieceSparkFlexInverted);
 
         // Encoder config
-        m_pivotConfig.absoluteEncoder
-                .positionConversionFactor(ManipulatorConstants.kPivotEncoderPositionFactor)
-                .velocityConversionFactor(ManipulatorConstants.kPivotEncoderVelocityFactor)
-                .inverted(ManipulatorConstants.kPivotEncoderInverted);
-        m_gamePieceConfig.encoder
-                .positionConversionFactor(ManipulatorConstants.kGamePieceEncoderPositionFactor)
-                .velocityConversionFactor(ManipulatorConstants.kGamePieceEncoderVelocityFactor);
 
         // PID controller config
-        m_pivotConfig.closedLoop.feedbackSensor(FeedbackSensor.kAbsoluteEncoder)
+        m_pivotConfig.closedLoop.feedbackSensor(FeedbackSensor.kPrimaryEncoder)
                 .p(ManipulatorConstants.kPivotP)
                 .i(ManipulatorConstants.kPivotI)
                 .d(ManipulatorConstants.kPivotD)
@@ -93,10 +89,6 @@ public class Manipulator extends SubsystemBase {
                 .d(ManipulatorConstants.kGamePieceD)
                 .outputRange(ManipulatorConstants.kGamePieceMinOutput,
                         ManipulatorConstants.kGamePieceMaxOutput);
-
-        // Allows sensor to wrap around in a continuous range (can get to 0 and 1)
-        m_pivotConfig.closedLoop.positionWrappingEnabled(ManipulatorConstants.kPivotPositionWrapping)
-                .positionWrappingInputRange(0, 2 * Math.PI);
 
         // Determines idle mode (coast or brake) and current limit
         m_pivotConfig.idleMode(ManipulatorConstants.kPivotMotorIdleMode);
@@ -111,10 +103,17 @@ public class Manipulator extends SubsystemBase {
 
         // Set initial mode
         m_isCoralMode = true;
+
+        //Define limit switches
+        m_pivotInsideLimit = m_pivotSparkFlex.getReverseLimitSwitch();
     }
 
     @Override
     public void periodic() {
+        if(m_pivotInsideLimit.isPressed()) {
+            m_pivotEncoder.setPosition(0);
+        }
+
         SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
         SmartDashboard.putBoolean("Manipulator is at desired Angle: ", isAtDesiredAngle());
         SmartDashboard.putBoolean("Has Coral: ", hasCoral());

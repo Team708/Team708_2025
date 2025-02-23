@@ -5,6 +5,7 @@ import java.util.function.Supplier;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.utils.FMSData;
@@ -26,7 +27,8 @@ public class DriveWhileCentering extends Command {
         m_pidController = new PIDController(
                 DriveConstants.kCenteringP,
                 DriveConstants.kCenteringI,
-                DriveConstants.kCenteringD);
+                DriveConstants.kCenteringD)
+                ;
         m_xSpeed = xSpeed;
         m_ySpeed = ySpeed;
         addRequirements(drivetrain);
@@ -44,11 +46,16 @@ public class DriveWhileCentering extends Command {
 
     @Override
     public void execute() {
+        SmartDashboard.putNumber("dx", m_dx);
+        SmartDashboard.putNumber("dy", m_dy);
         m_dx = m_targetPose.getX() - m_drivetrain.getPose().getX();
         m_dy = m_targetPose.getY() - m_drivetrain.getPose().getY();
         m_robotToTarget = new Rotation2d(m_dx, m_dy);
-        m_targetRotation =  m_pidController.calculate(m_drivetrain.getPose().getRotation().getRadians(), m_robotToTarget.getRadians());
-        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), m_targetRotation, true);
+        SmartDashboard.putNumber("Calculate Measurement", m_drivetrain.getPose().getRotation().getRadians());
+        SmartDashboard.putNumber("Calculate Setpoint",  m_robotToTarget.getRadians());
+        m_targetRotation =  m_pidController.calculate(m_drivetrain.getPose().getRotation().getDegrees(), m_robotToTarget.getDegrees());
+        SmartDashboard.putNumber("Auto Rotate Target", m_targetRotation);
+        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), 0, true);
     }
 
     @Override

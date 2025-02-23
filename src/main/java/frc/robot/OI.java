@@ -1,35 +1,24 @@
 package frc.robot;
 
-import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.drive.DriveWhileCentering;
-import frc.robot.commands.drive.LockWheels;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.drive.SlowDrive;
-import frc.robot.commands.group.Climb;
 import frc.robot.commands.group.ClimbWithoutPrep;
-import frc.robot.commands.group.GroundIntakeAlgae;
 import frc.robot.commands.group.MoveToLevel;
-import frc.robot.commands.group.PivotSafely;
-import frc.robot.commands.manipulator.IntakeAlgae;
 import frc.robot.commands.manipulator.IntakeCoral;
-import frc.robot.commands.manipulator.OuttakeAlgae;
+import frc.robot.commands.manipulator.OuttakeCoral;
 import frc.robot.commands.manual.ManualChuteExtend;
 import frc.robot.commands.manual.ManualChuteRetract;
 import frc.robot.commands.manual.ManualClimberExtend;
 import frc.robot.commands.manual.ManualClimberRetract;
 import frc.robot.commands.manual.ManualGamePieceBackward;
 import frc.robot.commands.manual.ManualGamePieceFoward;
-import frc.robot.commands.manual.ManualGroundIntake;
-import frc.robot.commands.manual.ManualGroundIntakeExtend;
-import frc.robot.commands.manual.ManualGroundIntakeRetract;
-import frc.robot.commands.manual.ManualGroundOuttake;
 import frc.robot.subsystems.*;
 import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
-import edu.wpi.first.wpilibj2.command.button.POVButton;
 
 /*
  * Operator Interface, basical IO
@@ -89,7 +78,6 @@ public class OI {
             Drivetrain drivetrain,
             Elevator elevator,
             Manipulator manipulator,
-            GroundIntake groundIntake,
             Chute chute,
             Climber climber,
             CANdleSystem CANdleSystem1,
@@ -99,17 +87,20 @@ public class OI {
         // Driver controller
         new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));
         new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
-        new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator).withTimeout(10));
-        new JoystickButton(m_driverController, Button.kX.value).whileTrue(new OuttakeAlgae(manipulator).withTimeout(10));
+        // new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator).withTimeout(10));
+        new JoystickButton(m_driverController, Button.kX.value).whileTrue(new OuttakeCoral(manipulator).withTimeout(10));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
-        new JoystickButton(m_driverController, Button.kLeftStick.value).whileTrue(new LockWheels(drivetrain));
+        // new JoystickButton(m_driverController, Button.kLeftStick.value).whileTrue(new LockWheels(drivetrain));
         new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator));
 
+        // new JoystickButton(m_driverController, Button.kY.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));
+        // new JoystickButton(m_driverController, Button.kRightStick.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoral));
+
         // Operator controller
-        new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));
-        new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral).withTimeout(10));
-        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute, elevator, manipulator));
-        new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake).withTimeout(10));
+        // new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));
+        // new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral).withTimeout(10));
+        // new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute, elevator, manipulator));
+        // new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake).withTimeout(10));
 
         new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0));
         new JoystickButton(m_operatorController, Button.kRightBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 1));
@@ -122,10 +113,6 @@ public class OI {
         new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualChuteRetract(chute));
         new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualClimberExtend(climber));
         new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualClimberRetract(climber));
-        new POVButton(m_testController, 270).whileTrue(new ManualGroundIntakeExtend(groundIntake));
-        new POVButton(m_testController, 180).whileTrue(new ManualGroundIntakeRetract(groundIntake));
-        new POVButton(m_testController, 0).whileTrue(new ManualGroundIntake(groundIntake));
-        new POVButton(m_testController, 90).whileTrue(new ManualGroundOuttake(groundIntake));
         new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(new ManualGamePieceFoward(manipulator));
         new JoystickButton(m_testController, Button.kRightBumper.value).whileTrue(new ManualGamePieceBackward(manipulator));
         new JoystickButton(m_testController, Button.kLeftStick.value).onTrue(new ClimbWithoutPrep(climber));                                             

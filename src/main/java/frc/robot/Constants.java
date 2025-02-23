@@ -30,9 +30,9 @@ public final class Constants {
   public static final class DriveConstants {
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
-    public static final double kMaxSpeedMetersPerSecond = 8;
+    public static final double kMaxSpeedMetersPerSecond = 14;
     public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
-    public static final double kMinSpeedMetersPerSecond = 2;
+    public static final double kMinSpeedMetersPerSecond = 3;
     public static final double kMinAngularSpeed = 1 * Math.PI;
 
     // Chassis dimensions configuration
@@ -95,9 +95,9 @@ public final class Constants {
     // Rotation2d() does not matter for calculations but is required for constructor
     public static final Pose2d kRedReefPosition = new Pose2d(4.5, 0.0, new Rotation2d());
     public static final Pose2d kBlueReefPosition = new Pose2d(13.07, 4.0, new Rotation2d());
-    public static double kCenteringP;
-    public static double kCenteringI;
-    public static double kCenteringD;
+    public static double kCenteringP = 0.05;
+    public static double kCenteringI = 0.0;
+    public static double kCenteringD = 0.0;
   }
 
   public static final class ModuleConstants {
@@ -143,8 +143,8 @@ public final class Constants {
     public static final IdleMode kTurningMotorIdleMode = IdleMode.kBrake;
 
     // Current limits
-    public static final int kDrivingMotorStallLimit = 60; // amps
-    public static final int kTurningMotorStallLimit = 30; // amps
+    public static final int kDrivingMotorStallLimit = 80; // amps
+    public static final int kTurningMotorStallLimit = 80; // amps
 
     // CAN BUS
     public static final String kCanBusId = "rio";
@@ -214,11 +214,11 @@ public final class Constants {
     public static double kGamePieceEncoderVelocityFactor = kGamePieceEncoderPositionFactor / 60;
 
     // PID values
-    public static double kPivotP = 0.06;
+    public static double kPivotP = 0.2;
     public static double kPivotI = 0;
     public static double kPivotD = 0;
-    public static double kPivotMinOutput = -1;
-    public static double kPivotMaxOutput = 1;
+    public static double kPivotMinOutput = -.3;
+    public static double kPivotMaxOutput = .3;
     public static double kGamePieceP = 0.01;
     public static double kGamePieceI = 0;
     public static double kGamePieceD = 0;
@@ -240,7 +240,7 @@ public final class Constants {
     public static boolean kGamePieceEncoderInverted = false;
 
     // Determines threshold of pivot motor encoder
-    public static double kPivotThreshold = .1;
+    public static double kPivotThreshold = .4;
 
     // Allows for sensor to read in a continuous range
     public static boolean kPivotPositionWrapping = true;
@@ -257,13 +257,14 @@ public final class Constants {
 
     // Absolute encoder values
     public static double kCoral = 0;
-    public static double kCoralL4 = 3.9;
+    public static double kCoralL4 = 3;
     public static double kAlgae = 0.2;
     public static double kAlgaeBarge = 0.3;
 
     // Pose constants for coral intake
     public static double kCoralStationZoneBlue = 2.8;
     public static double kCoralStationZoneRed = 14.7;
+    public static double kPivotZeroingSpeed = -0.2;
 
   }
 

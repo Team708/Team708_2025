@@ -16,16 +16,32 @@
     },
     {
       "anchor": {
-        "x": 4.96275,
-        "y": 5.18525
+        "x": 5.658196721311475,
+        "y": 4.858145491803278
       },
       "prevControl": {
-        "x": 5.733,
-        "y": 5.195
+        "x": 6.378043563004238,
+        "y": 4.583918123539368
+      },
+      "nextControl": {
+        "x": 5.406454918032786,
+        "y": 4.95404713114754
+      },
+      "isLocked": false,
+      "linkedName": "BargeSideReefRightBranch"
+    },
+    {
+      "anchor": {
+        "x": 4.68719262295082,
+        "y": 5.373616803278688
+      },
+      "prevControl": {
+        "x": 5.082786885245903,
+        "y": 5.205788934426229
       },
       "nextControl": null,
-      "isLocked": true,
-      "linkedName": "BargeSideReefRightBranch"
+      "isLocked": false,
+      "linkedName": null
     }
   ],
   "rotationTargets": [],

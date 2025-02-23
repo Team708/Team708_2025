@@ -1,5 +1,6 @@
 package frc.robot.commands.manipulator;
 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.subsystems.Manipulator;
@@ -32,11 +33,20 @@ public class PivotCoral extends Command {
 
     @Override
     public void execute() {
+        SmartDashboard.putNumber("Desired Position", m_desiredPosition);
         m_manipulator.pivotToPosition(m_desiredPosition);
     }
 
     @Override
     public boolean isFinished() {
+        SmartDashboard.putBoolean("Pivot At Position", m_manipulator.isAtDesiredAngle());
         return m_manipulator.isAtDesiredAngle();
+    }
+
+    @Override
+    public void end(boolean interrupted) {
+        if(m_desiredPosition == 0) {
+            m_manipulator.setMotor(ManipulatorConstants.kPivotZeroingSpeed);
+        }
     }
 }
