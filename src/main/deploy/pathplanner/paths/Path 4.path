@@ -3,38 +3,45 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.3942500000000002,
-        "y": 7.262
+        "x": 1.2946721311475409,
+        "y": 7.171772540983605
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.0865,
-        "y": 6.72575
+        "x": 2.121823770491803,
+        "y": 6.776178278688524
       },
       "isLocked": false,
-      "linkedName": "BargeSideLoadingStation"
+      "linkedName": "EndPath3"
     },
     {
       "anchor": {
-        "x": 3.65625,
-        "y": 4.980499999999999
+        "x": 4.17172131147541,
+        "y": 5.301690573770491
       },
       "prevControl": {
-        "x": 2.8665000000000003,
-        "y": 5.604499999999999
+        "x": 3.524385245901639,
+        "y": 6.06890368852459
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "RightFeederReefRightBranch"
+      "linkedName": "EndPath4"
     }
   ],
   "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [],
+  "eventMarkers": [
+    {
+      "name": "MoveToLevel4",
+      "waypointRelativePos": 0.4924026590693256,
+      "endWaypointRelativePos": null,
+      "command": null
+    }
+  ],
   "globalConstraints": {
-    "maxVelocity": 3.0,
-    "maxAcceleration": 3.0,
+    "maxVelocity": 8.0,
+    "maxAcceleration": 4.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -42,13 +49,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -53.13010235415601
+    "rotation": -60.64224645720873
   },
   "reversed": false,
   "folder": "3CoralBargeSidePaths",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -54.16234704572166
+    "rotation": -54.360190801913284
   },
   "useDefaultConstraints": true
 }

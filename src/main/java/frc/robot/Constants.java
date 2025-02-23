@@ -299,7 +299,7 @@ public final class Constants {
     public static double kMaxRetraction = 0; // ^^^
 
     // Motor speed
-    public static double kIntakeSpeed = .3; // TODO change direction after we get the ground intake
+    public static double kIntakeSpeed = .2; // TODO change direction after we get the ground intake
     public static double kExtensionSpeed = 1;
 
   }
