@@ -11,6 +11,7 @@ import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.group.PivotSafely;
 import frc.robot.commands.group.ScoreCoral;
 import frc.robot.commands.manipulator.IntakeAlgae;
+import frc.robot.commands.leds.SetTargetLEDs;
 import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.commands.manual.ManualChuteExtend;
 import frc.robot.commands.manual.ManualChuteRetract;
@@ -117,7 +118,8 @@ public class OI {
         new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualClimberRetract(climber));
         new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(new ManualGamePieceFoward(manipulator));
         new JoystickButton(m_testController, Button.kRightBumper.value).whileTrue(new ManualGamePieceBackward(manipulator));
-        new JoystickButton(m_testController, Button.kLeftStick.value).onTrue(new ClimbWithoutPrep(climber));    
-        new JoystickButton(m_testController, Button.kRightStick.value).onTrue(new IntakeAlgae(manipulator));                                         
+        new JoystickButton(m_testController, Button.kLeftStick.value).onTrue(new ClimbWithoutPrep(climber));
+        new JoystickButton(m_testController, Button.kRightStick.value).onTrue(new SetTargetLEDs(CANdleSystem1, 255, 0, 0));                                             
+                                          
     }
 }
