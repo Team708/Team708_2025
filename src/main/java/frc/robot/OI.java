@@ -26,6 +26,8 @@ import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.ConditionalCommand;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 
 /*
@@ -108,7 +110,10 @@ public class OI {
         // Operator controller
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));
         new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral).withTimeout(10));
-        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute, elevator, manipulator));
+        //new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute, elevator, manipulator));
+        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new ConditionalCommand(new Climb(climber, chute, elevator, manipulator), 
+                                                                                 new InstantCommand(), 
+                                                                                 ()->manipulator.isCoralMode()));
         // new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake).withTimeout(10));
 
         new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0));
