@@ -161,7 +161,7 @@ public final class Constants {
       kHeightMapCoral.put(2, 10.2);
       kHeightMapCoral.put(3, 20.5);
       kHeightMapCoral.put(4, 37.3);
-      kHeightMapCoral.put(5, 4.68);
+      kHeightMapCoral.put(5, 12.2);
       kHeightMapAlgae.put(0, 6.5);
       kHeightMapAlgae.put(1, 6.5);
       kHeightMapAlgae.put(2, 17.0);
@@ -188,7 +188,7 @@ public final class Constants {
     public static double kDangerZone = 5; // TODO Update when we get the elevator
 
     // Position where the manipulator can pivot safely
-    public static double kSafePosition = 4.68; // TODO Change when we get the elevator
+    public static double kSafePosition = 12.2; // TODO Change when we get the elevator
 
     // Current limits
     public static int kElevatorMotorStallLimit = 50;
