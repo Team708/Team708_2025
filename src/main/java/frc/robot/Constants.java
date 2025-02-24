@@ -32,7 +32,7 @@ public final class Constants {
     // the robot, rather the allowed maximum speeds
     public static final double kMaxSpeedMetersPerSecond = 14;
     public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
-    public static final double kMinSpeedMetersPerSecond = 3;
+    public static final double kMinSpeedMetersPerSecond = 1.5;
     public static final double kMinAngularSpeed = 1 * Math.PI;
 
     // Chassis dimensions configuration
@@ -123,18 +123,18 @@ public final class Constants {
 
     // These are P-only PIDcontrollers
     // We use close loop for drive
-    public static final double kDrivingP = 0.08;
-    public static final double kDrivingI = 0;
-    public static final double kDrivingD = 0;
-    public static final double kDrivingFF = 1 / kDriveWheelFreeSpeedRps;
+    public static final double kDrivingP = 0.1; //0.08;
+    public static final double kDrivingI = 0.0;
+    public static final double kDrivingD = 0.01; //0;
+    public static final double kDrivingFF = 0.00015; //.1 / kDriveWheelFreeSpeedRps;
     public static final double kDrivingMinOutput = -1;
     public static final double kDrivingMaxOutput = 1;
 
     // We have to use RIO PIDcontroller for turning because of CANCoders
-    public static final double kTurningP = 0.1;
+    public static final double kTurningP = 0.5;//0.1;
     public static final double kTurningI = 0;
-    public static final double kTurningD = 0;
-    public static final double kTurningFF = 0.2850;
+    public static final double kTurningD = 0.01;//0;
+    public static final double kTurningFF = 0.0;//0.2850;
     public static final double kTurningMinOutput = -1;
     public static final double kTurningMaxOutput = 1;
 
@@ -143,8 +143,8 @@ public final class Constants {
     public static final IdleMode kTurningMotorIdleMode = IdleMode.kBrake;
 
     // Current limits
-    public static final int kDrivingMotorStallLimit = 80; // amps
-    public static final int kTurningMotorStallLimit = 80; // amps
+    public static final int kDrivingMotorStallLimit = 50; //80; // amps
+    public static final int kTurningMotorStallLimit = 30; //80; // amps
 
     // CAN BUS
     public static final String kCanBusId = "rio";

@@ -2,6 +2,7 @@ package frc.robot;
 
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
+import frc.robot.commands.drive.DriveToDistance;
 import frc.robot.commands.drive.DriveWhileCentering;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.drive.SlowDrive;
@@ -121,7 +122,7 @@ public class OI {
         new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(new ManualGamePieceFoward(manipulator));
         new JoystickButton(m_testController, Button.kRightBumper.value).whileTrue(new ManualGamePieceBackward(manipulator));
         new JoystickButton(m_testController, Button.kLeftStick.value).onTrue(new ClimbWithoutPrep(climber));
-        new JoystickButton(m_testController, Button.kRightStick.value).onTrue(new SetTargetLEDs(CANdleSystem1, 255, 0, 0));                                             
+        new JoystickButton(m_testController, Button.kRightStick.value).onTrue(new DriveToDistance(drivetrain, .2, 45.0, 2));                                      
                                           
     }
 }

@@ -12,6 +12,8 @@ import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.CANdleSystem;
 import frc.robot.Constants.ElevatorConstants;
+import frc.robot.commands.autos.ScoreBarge1;
+import frc.robot.commands.autos.ScoreCenter1;
 import frc.robot.commands.drive.DriveWithController;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.group.AutoScoreCoral;
@@ -19,7 +21,6 @@ import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.group.ScoreCoral;
 // import frc.robot.commands.ledSubsystem.ledFunctions;
 import frc.robot.commands.manipulator.IntakeCoral;
-import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.Chute;
 import frc.robot.subsystems.Climber;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -83,6 +84,8 @@ public class RobotContainer {
 
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
+        autoChooser.addOption("Score Center 1 (Src)", new ScoreCenter1(m_drivetrain, m_elevator, m_manipulator));
+        autoChooser.addOption("Score Barge 1 (Src)", new ScoreBarge1(m_drivetrain, m_elevator, m_manipulator));
         SmartDashboard.putData("Auto Chooser", autoChooser);
 
         // Smartdashboard

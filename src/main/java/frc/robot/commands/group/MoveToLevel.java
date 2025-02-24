@@ -1,7 +1,5 @@
 package frc.robot.commands.group;
 
-import java.util.concurrent.locks.Condition;
-
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.ConditionalCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
