@@ -13,7 +13,6 @@ import frc.robot.subsystems.Manipulator;
 
 public class MoveToLevel extends SequentialCommandGroup {
     public MoveToLevel(Elevator elevator, Manipulator manipulator, int level) {
-        boolean isCoralMode = manipulator.isCoralMode();
         // SmartDashboard.putBoolean("iscoralmode cmd", isCoralMode);
 
         if (level < 4) {
