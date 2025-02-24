@@ -46,7 +46,7 @@ public class RobotContainer {
     private final Manipulator m_manipulator = new Manipulator();
     private final Chute m_chute = new Chute();
     private final Climber m_climber = new Climber();
-    private final CANdleSystem m_candle1 = new CANdleSystem(7);
+    final CANdleSystem m_candle1 = new CANdleSystem(7);
 
     // Selector for different automonous modes
     private final SendableChooser<Command> autoChooser;

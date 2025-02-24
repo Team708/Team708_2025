@@ -25,6 +25,7 @@ import frc.robot.subsystems.*;
 import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 
 /*
@@ -57,12 +58,14 @@ public class OI {
     // Get the deadbanded x speed of the OI
     // This is the left joystick Y axis, think field
     public double getXSpeed() {
+        SmartDashboard.putNumber("drive x position", -deadBand(m_driverController.getLeftY()));
         return -deadBand(m_driverController.getLeftY());
     }
 
     // Get the deadbanded y speed of the OI
     // This is the left joystick X axis, think field
     public double getYSpeed() {
+        SmartDashboard.putNumber("drive y position", -deadBand(m_driverController.getLeftX()));
         return -deadBand(m_driverController.getLeftX());
     }
 

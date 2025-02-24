@@ -131,10 +131,10 @@ public final class Constants {
     public static final double kDrivingMaxOutput = 1;
 
     // We have to use RIO PIDcontroller for turning because of CANCoders
-    public static final double kTurningP = 0.5;//0.1;
-    public static final double kTurningI = 0;
-    public static final double kTurningD = 0.01;//0;
-    public static final double kTurningFF = 0.0;//0.2850;
+    public static final double kTurningP = 0.5; //0.1;
+    public static final double kTurningI = 0.0;
+    public static final double kTurningD = 0.01;
+    public static final double kTurningFF = 0.0; //0.2850;
     public static final double kTurningMinOutput = -1;
     public static final double kTurningMaxOutput = 1;
 
@@ -191,7 +191,7 @@ public final class Constants {
     public static double kSafePosition = 4.68; // TODO Change when we get the elevator
 
     // Current limits
-    public static int kElevatorMotorStallLimit = 60;
+    public static int kElevatorMotorStallLimit = 50;
 
     // Idle mode
     public static IdleMode kElevatorMotorIdleMode = IdleMode.kBrake;
@@ -381,8 +381,8 @@ public final class Constants {
 
     // Deadband prevent very slight inputs from driving the motor
     // Reduces how twitchy it is
-    public static final double kDriveDeadband = 0.15;
-    public static final double kTestDeadBandLeftY = 0.05;
+    public static final double kDriveDeadband = 0.25; //0.15;
+    public static final double kTestDeadBandLeftY = 0.2; //0.05;
   }
 
   public static final class AutoConstants {
