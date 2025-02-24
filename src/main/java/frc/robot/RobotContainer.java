@@ -121,6 +121,11 @@ public class RobotContainer {
             m_climber,
             m_candle1,
             m_oi);
+            
+        Trigger coralIntakeTrigger = new Trigger(() ->
+                                                        !m_manipulator.hasCoral() &&
+                                                        m_manipulator.isCoralMode());
+        coralIntakeTrigger.whileTrue(new IntakeCoral(m_manipulator, m_candle1));
         
         Trigger coralTrigger = new Trigger(() -> 
                                                   m_manipulator.hasCoral() && 
