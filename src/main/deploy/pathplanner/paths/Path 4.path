@@ -40,8 +40,8 @@
     }
   ],
   "globalConstraints": {
-    "maxVelocity": 8.0,
-    "maxAcceleration": 4.0,
+    "maxVelocity": 14.0,
+    "maxAcceleration": 2.0,
     "maxAngularVelocity": 540.0,
     "maxAngularAcceleration": 720.0,
     "nominalVoltage": 12.0,
@@ -52,7 +52,7 @@
     "rotation": -60.64224645720873
   },
   "reversed": false,
-  "folder": "3CoralBargeSidePaths",
+  "folder": "BargeSideScoring",
   "idealStartingState": {
     "velocity": 0,
     "rotation": -54.360190801913284

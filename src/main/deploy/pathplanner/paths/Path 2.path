@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.4304303278688515,
-        "y": 4.930071721311475
+        "x": 5.993852459016393,
+        "y": 6.176793032786884
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.082786885245901,
-        "y": 5.1098872950819665
+        "x": 5.646209016393443,
+        "y": 6.3566086065573755
       },
       "isLocked": false,
       "linkedName": "EndPath1"
@@ -45,10 +45,10 @@
     "rotation": -119.99999999999999
   },
   "reversed": false,
-  "folder": "3CoralBargeSidePaths",
+  "folder": "BargeSideScoring",
   "idealStartingState": {
     "velocity": 0.5,
-    "rotation": -119.99999999999999
+    "rotation": -119.14807184571308
   },
   "useDefaultConstraints": false
 }

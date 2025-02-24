@@ -24,6 +24,7 @@ import edu.wpi.first.networktables.NetworkTableEntry;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 import frc.robot.Constants.DriveConstants;
@@ -75,6 +76,9 @@ public class Drivetrain extends SubsystemBase {
 
   // The gyro sensor
   private Pigeon2 m_gyro = new Pigeon2(DriveConstants.kGyroCanId);
+
+  // 
+  private Field2d m_field = new Field2d();
 
   // Odometry class for tracking robot pose
   public static final Pose2d START_POSITION_1 = new Pose2d(1.0, 2.0, Rotation2d.fromDegrees(0));
@@ -167,6 +171,11 @@ public class Drivetrain extends SubsystemBase {
     publishPose();
 
     m_ntPosePublisher.set(new Pose2d[] { getPose() });
+
+    m_field.setRobotPose(m_poseEstimator.getEstimatedPosition());
+    SmartDashboard.putData("Field", m_field);
+    SmartDashboard.putNumber("PoseX", getPose().getX());
+    SmartDashboard.putNumber("PoseY", getPose().getY());
   }
 
   /**
@@ -350,5 +359,7 @@ public class Drivetrain extends SubsystemBase {
   public void setGyro(double angle) {
     m_gyro.setYaw(angle);
   }
+
+
   
 }
