@@ -15,7 +15,7 @@ public class DriveWhileCentering extends Command {
     private final Drivetrain m_drivetrain;
     private final PIDController m_pidController;
     private Pose2d m_targetPose;
-    private double m_targetRotation;
+    private double m_rotateSpeed;
     private double m_dx;
     private double m_dy;
     private final Supplier<Double> m_xSpeed;
@@ -46,15 +46,12 @@ public class DriveWhileCentering extends Command {
 
     @Override
     public void execute() {
-        SmartDashboard.putNumber("dx", m_dx);
-        SmartDashboard.putNumber("dy", m_dy);
         m_dx = m_targetPose.getX() - m_drivetrain.getPose().getX();
         m_dy = m_targetPose.getY() - m_drivetrain.getPose().getY();
         m_robotToTarget = new Rotation2d(m_dx, m_dy);
-        SmartDashboard.putNumber("Calculate Measurement", m_drivetrain.getPose().getRotation().getRadians());
-        SmartDashboard.putNumber("Calculate Setpoint",  m_robotToTarget.getRadians());
-        m_targetRotation =  m_pidController.calculate(m_drivetrain.getPose().getRotation().getDegrees(), m_robotToTarget.getDegrees());
-        SmartDashboard.putNumber("Auto Rotate Target", m_targetRotation);
+        SmartDashboard.putNumber("Angle to Face Target", m_robotToTarget.getDegrees());
+        SmartDashboard.putNumber("Angle of Robot Pose", m_drivetrain.getPose().getRotation().getDegrees());
+        SmartDashboard.putNumber("Auto Rotate Speed", autoRotateSpeed());
         m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), 0, true);
     }
 
@@ -62,5 +59,11 @@ public class DriveWhileCentering extends Command {
     public boolean isFinished() {
         return false;
     }
+
+    private double autoRotateSpeed() {
+        return Math.atan2(m_dx, m_dy)/ Math.PI;
+    }
+
+    
 
 }
