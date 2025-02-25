@@ -2,7 +2,6 @@ package frc.robot.commands.drive;
 
 import java.util.function.Supplier;
 
-import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -13,9 +12,7 @@ import frc.robot.Constants.DriveConstants;
 
 public class DriveWhileCentering extends Command {
     private final Drivetrain m_drivetrain;
-    private final PIDController m_pidController;
     private Pose2d m_targetPose;
-    private double m_rotateSpeed;
     private double m_dx;
     private double m_dy;
     private final Supplier<Double> m_xSpeed;
@@ -24,11 +21,6 @@ public class DriveWhileCentering extends Command {
 
     public DriveWhileCentering(Drivetrain drivetrain, Supplier<Double> xSpeed, Supplier<Double> ySpeed) {
         m_drivetrain = drivetrain;
-        m_pidController = new PIDController(
-                DriveConstants.kCenteringP,
-                DriveConstants.kCenteringI,
-                DriveConstants.kCenteringD)
-                ;
         m_xSpeed = xSpeed;
         m_ySpeed = ySpeed;
         addRequirements(drivetrain);
