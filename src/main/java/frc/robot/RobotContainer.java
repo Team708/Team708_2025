@@ -85,7 +85,7 @@ public class RobotContainer {
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
         autoChooser.addOption("Score Center 1 (Src)", new ScoreCenter1(m_drivetrain, m_elevator, m_manipulator));
-        autoChooser.addOption("Score Barge 1 (Src)", new ScoreBarge1(m_drivetrain, m_elevator, m_manipulator));
+        autoChooser.addOption("Score Barge 1 (Src)", new ScoreBarge1(m_drivetrain, m_elevator, m_manipulator, m_candle1));
         SmartDashboard.putData("Auto Chooser", autoChooser);
 
         // Smartdashboard
@@ -133,6 +133,6 @@ public class RobotContainer {
                                                   m_manipulator.isCoralMode() && 
                                                   m_manipulator.isReefDetected() &&
                                                   m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));
-        coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
+        coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator, m_candle1));
     }
 }
