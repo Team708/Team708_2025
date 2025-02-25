@@ -55,7 +55,7 @@ public class DriveWhileCentering extends Command {
         SmartDashboard.putNumber("Calculate Setpoint",  m_robotToTarget.getRadians());
         m_targetRotation =  m_pidController.calculate(m_drivetrain.getPose().getRotation().getDegrees(), m_robotToTarget.getDegrees());
         SmartDashboard.putNumber("Auto Rotate Target", m_targetRotation);
-        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), 0, true);
+        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), m_targetRotation, true);
     }
 
     @Override
