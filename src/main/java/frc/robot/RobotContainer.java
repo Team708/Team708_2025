@@ -86,7 +86,7 @@ public class RobotContainer {
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
         autoChooser.addOption("Score Center 1 (Src)", new ScoreCenter1(m_drivetrain, m_elevator, m_manipulator));
-        autoChooser.addOption("Score Barge 1 (Src)", new ScoreBarge1(m_drivetrain, m_elevator, m_manipulator));
+        autoChooser.addOption("Score Barge 1 (Src)", new ScoreBarge1(m_drivetrain, m_elevator, m_manipulator, m_candle1));
         autoChooser.addOption("Test Src Auto", new TestSrcAuto(m_drivetrain));
         SmartDashboard.putData("Auto Chooser", autoChooser);
 

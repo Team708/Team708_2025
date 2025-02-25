@@ -49,9 +49,12 @@ public class DriveWhileCentering extends Command {
         m_dx = m_targetPose.getX() - m_drivetrain.getPose().getX();
         m_dy = m_targetPose.getY() - m_drivetrain.getPose().getY();
         m_robotToTarget = new Rotation2d(m_dx, m_dy);
+
         SmartDashboard.putNumber("Angle to Face Target", m_robotToTarget.getDegrees());
         SmartDashboard.putNumber("Angle of Robot Pose", m_drivetrain.getPose().getRotation().getDegrees());
+        SmartDashboard.putBoolean("Is Centered", isCentered());
         SmartDashboard.putNumber("Auto Rotate Speed", autoRotateSpeed());
+
         m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), 0, true);
     }
 
@@ -61,7 +64,23 @@ public class DriveWhileCentering extends Command {
     }
 
     private double autoRotateSpeed() {
-        return Math.atan2(m_dx, m_dy)/ Math.PI;
+        // if-else required to create a threshold to prevent the rotation from oscilating too much
+        if(!isCentered()) {
+            //Using a linear percent error for the speeds of the rotate. Might need to refine later.
+            return (currentAngle() - m_robotToTarget.getDegrees()) / 100;
+        }
+        else {
+            return 0;
+        }
+    }
+
+    private boolean isCentered() {
+        return Math.abs(currentAngle() - m_robotToTarget.getDegrees()) < 0.2; // TODO make a constant for this threshold in DriveConstants
+    }
+
+    private double currentAngle() {
+        //return m_drivetrain.getAngle()
+        return m_drivetrain.getPose().getRotation().getDegrees();
     }
 
     
