@@ -47,7 +47,7 @@ public class RobotContainer {
     private final Manipulator m_manipulator = new Manipulator();
     private final Chute m_chute = new Chute();
     private final Climber m_climber = new Climber();
-    private final CANdleSystem m_candle1 = new CANdleSystem(7);
+    final CANdleSystem m_candle1 = new CANdleSystem(7);
 
     // Selector for different automonous modes
     private final SendableChooser<Command> autoChooser;
@@ -123,12 +123,18 @@ public class RobotContainer {
             m_climber,
             m_candle1,
             m_oi);
+
+        //Trigger coralIntakeTrigger = new Trigger(() ->
+             //                                           !m_manipulator.hasCoral() &&
+           //                                             m_manipulator.isCoralMode() &&
+         //                                               m_elevator.getCurrentPosition() < 1);
+       // coralIntakeTrigger.whileTrue(new IntakeCoral(m_manipulator, m_candle1));
         
         Trigger coralTrigger = new Trigger(() -> 
                                                   m_manipulator.hasCoral() && 
                                                   m_manipulator.isCoralMode() && 
                                                   m_manipulator.isReefDetected() &&
                                                   m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));
-        coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
+        coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator, m_candle1));
     }
 }

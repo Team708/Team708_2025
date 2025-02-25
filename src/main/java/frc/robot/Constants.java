@@ -95,7 +95,7 @@ public final class Constants {
     // Rotation2d() does not matter for calculations but is required for constructor
     public static final Pose2d kRedReefPosition = new Pose2d(4.5, 0.0, new Rotation2d());
     public static final Pose2d kBlueReefPosition = new Pose2d(13.07, 4.0, new Rotation2d());
-    public static double kCenteringP = 0.05;
+    public static double kCenteringP = 0.01;
     public static double kCenteringI = 0.0;
     public static double kCenteringD = 0.0;
   }
@@ -131,10 +131,10 @@ public final class Constants {
     public static final double kDrivingMaxOutput = 1;
 
     // We have to use RIO PIDcontroller for turning because of CANCoders
-    public static final double kTurningP = 0.5;//0.1;
-    public static final double kTurningI = 0;
-    public static final double kTurningD = 0.01;//0;
-    public static final double kTurningFF = 0.0;//0.2850;
+    public static final double kTurningP = 0.5; //0.1;
+    public static final double kTurningI = 0.0;
+    public static final double kTurningD = 0.01;
+    public static final double kTurningFF = 0.0; //0.2850;
     public static final double kTurningMinOutput = -1;
     public static final double kTurningMaxOutput = 1;
 
@@ -161,10 +161,10 @@ public final class Constants {
       kHeightMapCoral.put(2, 10.2);
       kHeightMapCoral.put(3, 20.5);
       kHeightMapCoral.put(4, 37.3);
-      kHeightMapCoral.put(5, 4.68);
+      kHeightMapCoral.put(5, 12.2);
       kHeightMapAlgae.put(0, 6.5);
       kHeightMapAlgae.put(1, 6.5);
-      kHeightMapAlgae.put(2, 17.0);
+      kHeightMapAlgae.put(2, 14.8);
       kHeightMapAlgae.put(3, 28.5);
       kHeightMapAlgae.put(4, 37.9);
     }
@@ -188,10 +188,10 @@ public final class Constants {
     public static double kDangerZone = 5; // TODO Update when we get the elevator
 
     // Position where the manipulator can pivot safely
-    public static double kSafePosition = 4.68; // TODO Change when we get the elevator
+    public static double kSafePosition = 12.2; // TODO Change when we get the elevator
 
     // Current limits
-    public static int kElevatorMotorStallLimit = 60;
+    public static int kElevatorMotorStallLimit = 50;
 
     // Idle mode
     public static IdleMode kElevatorMotorIdleMode = IdleMode.kBrake;
@@ -248,7 +248,7 @@ public final class Constants {
 
     // Motor speeds
     public static double kCoralSpeed = 0.15;
-    public static double kAlgaeIntakeSpeed = -0.2;
+    public static double kAlgaeIntakeSpeed = -0.8;
     public static double kAlgaeOuttakeSpeed = 0.9;
     public static double kGamePieceManualSpeed = 0.8;
 
@@ -260,7 +260,7 @@ public final class Constants {
     public static double kCoral = 0;
     public static double kCoralL4 = 1;
     public static double kCoralClimb = 3;
-    public static double kAlgae = 35;
+    public static double kAlgae = 27;
     public static double kAlgaeBarge = 9.3;
 
     // Pose constants for coral intake
@@ -381,8 +381,8 @@ public final class Constants {
 
     // Deadband prevent very slight inputs from driving the motor
     // Reduces how twitchy it is
-    public static final double kDriveDeadband = 0.15;
-    public static final double kTestDeadBandLeftY = 0.05;
+    public static final double kDriveDeadband = 0.25; //0.15;
+    public static final double kTestDeadBandLeftY = 0.2; //0.05;
   }
 
   public static final class AutoConstants {

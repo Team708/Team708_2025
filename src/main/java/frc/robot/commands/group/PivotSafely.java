@@ -9,6 +9,7 @@ public class PivotSafely extends SequentialCommandGroup{
     public PivotSafely(Elevator elevator, Manipulator manipulator, double position) {
         addCommands(
             new MoveToLevel(elevator, manipulator, 5),
-            new PivotToPosition(manipulator, position));
+            new PivotToPosition(manipulator, position),
+            new MoveToLevel(elevator, manipulator, 0));
     }
 }

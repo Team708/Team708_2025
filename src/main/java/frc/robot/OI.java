@@ -12,7 +12,6 @@ import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.group.PivotSafely;
 import frc.robot.commands.group.ScoreCoral;
 import frc.robot.commands.manipulator.IntakeAlgae;
-import frc.robot.commands.leds.SetTargetLEDs;
 import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.commands.manual.ManualChuteExtend;
@@ -25,6 +24,9 @@ import frc.robot.subsystems.*;
 import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.ConditionalCommand;
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 
 /*
@@ -57,12 +59,14 @@ public class OI {
     // Get the deadbanded x speed of the OI
     // This is the left joystick Y axis, think field
     public double getXSpeed() {
+        SmartDashboard.putNumber("drive x position", -deadBand(m_driverController.getLeftY()));
         return -deadBand(m_driverController.getLeftY());
     }
 
     // Get the deadbanded y speed of the OI
     // This is the left joystick X axis, think field
     public double getYSpeed() {
+        SmartDashboard.putNumber("drive y position", -deadBand(m_driverController.getLeftX()));
         return -deadBand(m_driverController.getLeftX());
     }
 
@@ -94,7 +98,7 @@ public class OI {
         new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));
         new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
         new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator));
-        new JoystickButton(m_driverController, Button.kX.value).whileTrue(new ScoreCoral(elevator,manipulator).withTimeout(10));
+        new JoystickButton(m_driverController, Button.kX.value).whileTrue(new ScoreCoral(elevator,manipulator, CANdleSystem1).withTimeout(10));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
         new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
         new JoystickButton(m_driverController, Button.kY.value).onTrue(new OuttakeAlgae(manipulator));
@@ -105,7 +109,10 @@ public class OI {
         // Operator controller
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));
         new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral).withTimeout(10));
-        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute, elevator, manipulator));
+        //new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute, elevator, manipulator));
+        new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new ConditionalCommand(new Climb(climber, chute, elevator, manipulator), 
+                                                                                 new InstantCommand(), 
+                                                                                 ()->manipulator.isCoralMode()));
         // new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake).withTimeout(10));
 
         new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0));

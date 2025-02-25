@@ -1,6 +1,5 @@
 package frc.robot.commands.group;
 
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.ConditionalCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.Constants.ElevatorConstants;
@@ -13,8 +12,7 @@ import frc.robot.subsystems.Manipulator;
 
 public class MoveToLevel extends SequentialCommandGroup {
     public MoveToLevel(Elevator elevator, Manipulator manipulator, int level) {
-        boolean isCoralMode = manipulator.isCoralMode();
-        SmartDashboard.putBoolean("iscoralmode cmd", isCoralMode);
+        // SmartDashboard.putBoolean("iscoralmode cmd", isCoralMode);
 
         if (level < 4) {
             addCommands(new ConditionalCommand(

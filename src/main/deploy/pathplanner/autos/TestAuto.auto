@@ -5,15 +5,28 @@
     "data": {
       "commands": [
         {
-          "type": "path",
+          "type": "deadline",
           "data": {
-            "pathName": "Center Path 1"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Center Path 1"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToLevel4"
+                }
+              }
+            ]
           }
         },
         {
-          "type": "wait",
+          "type": "path",
           "data": {
-            "waitTime": 1.0
+            "pathName": "Center Path 2"
           }
         }
       ]
