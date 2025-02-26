@@ -22,7 +22,7 @@ public class ScoreBarge1 extends SequentialCommandGroup{
             new ParallelCommandGroup(
                 new DriveWithoutTurning(m_drivetrain, .07, -50.0, 1.0),
                 new AutoScoreCoral(m_elevator, m_manipulator, m_leds)),
-            new DriveWithoutTurning(m_drivetrain, .2, -50.0, 3.5)
+            new DriveWithoutTurning(m_drivetrain, .2, -30.0, 3.5)
             // new TurnToDegrees(m_drivetrain, .12, 50.0),
             // new DriveWithoutTurning(m_drivetrain, .2, -40.0, 1.0),
             // new DriveToDDriveWithoutTurningistance(m_drivetrain, .2, 30.0, 4.0),

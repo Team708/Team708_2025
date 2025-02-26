@@ -97,12 +97,14 @@ public class OI {
         // Driver controller
         new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));
         new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
-        new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator));
-        new JoystickButton(m_driverController, Button.kX.value).whileTrue(new ScoreCoral(elevator,manipulator, CANdleSystem1).withTimeout(10));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
-        new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
-        new JoystickButton(m_driverController, Button.kY.value).onTrue(new OuttakeAlgae(manipulator));
 
+        new JoystickButton(m_driverController, Button.kB.value).onTrue(new OuttakeAlgae(manipulator));
+        new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator));
+        new JoystickButton(m_driverController, Button.kY.value).whileTrue(new ScoreCoral(elevator,manipulator, CANdleSystem1).withTimeout(10));
+        new JoystickButton(m_driverController, Button.kX.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
+        
+        
         // new JoystickButton(m_driverController, Button.kY.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));
         // new JoystickButton(m_driverController, Button.kRightStick.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoral));
 
