@@ -109,8 +109,8 @@ public class OI {
         // new JoystickButton(m_driverController, Button.kRightStick.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoral));
 
         // Operator controller
-        new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae).withTimeout(10));
-        new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral).withTimeout(10));
+        new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae, 2).withTimeout(10));
+        new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral, 0).withTimeout(10));
         //new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute, elevator, manipulator));
         new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new ConditionalCommand(new Climb(climber, chute, elevator, manipulator), 
                                                                                  new InstantCommand(), 
