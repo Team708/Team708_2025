@@ -1,10 +1,12 @@
 package frc.robot.commands.manipulator;
 
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.Constants.ManipulatorConstants;
 
 public class OuttakeAlgae extends Command {
+
     private final Manipulator m_manipulator;
 
     public OuttakeAlgae(Manipulator manipulator) {
@@ -19,14 +21,12 @@ public class OuttakeAlgae extends Command {
 
     @Override
     public void execute() {
-       
+
     }
 
     @Override
     public boolean isFinished() {
-        // Change if motor isn't strong enough to output algae before sensor doesn't
-        // detect it
-        return (!m_manipulator.hasAlgae());
+        return false;
     }
 
     @Override
