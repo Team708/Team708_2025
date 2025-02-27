@@ -99,12 +99,21 @@ public class OI {
         new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
 
-        new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
-        new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator));
-        new JoystickButton(m_driverController, Button.kY.value).onTrue(new OuttakeAlgae(manipulator).withTimeout(2.0));
-        new JoystickButton(m_driverController, Button.kX.value).onTrue(new ScoreCoral(elevator,manipulator, CANdleSystem1));
+        // new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
+        // new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator));
+        // new JoystickButton(m_driverController, Button.kY.value).onTrue(new OuttakeAlgae(manipulator).withTimeout(2.0));
+        // new JoystickButton(m_driverController, Button.kX.value).onTrue(new ScoreCoral(elevator,manipulator, CANdleSystem1));
         
-        
+        new JoystickButton(m_driverController, Button.kX.value).onTrue(new ConditionalCommand(
+                                                                                        new ScoreCoral(elevator,manipulator, CANdleSystem1).withTimeout(10), 
+                                                                                        new OuttakeAlgae(manipulator).withTimeout(2.0), 
+                                                                                        ()->manipulator.isCoralMode() ));
+        new JoystickButton(m_driverController, Button.kB.value).onTrue(new ConditionalCommand(
+                                                                                        new IntakeCoral(manipulator, CANdleSystem1),
+                                                                                        new IntakeAlgae(manipulator),
+                                                                                        ()->manipulator.isCoralMode() ));
+
+
         // new JoystickButton(m_driverController, Button.kY.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));
         // new JoystickButton(m_driverController, Button.kRightStick.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoral));
 
@@ -112,10 +121,12 @@ public class OI {
         new JoystickButton(m_operatorController, Button.kA.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kAlgae, 2).withTimeout(10));
         new JoystickButton(m_operatorController, Button.kB.value).onTrue(new PivotSafely(elevator, manipulator, ManipulatorConstants.kCoral, 0).withTimeout(10));
         //new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new Climb(climber, chute, elevator, manipulator));
+        
         new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new ConditionalCommand(new Climb(climber, chute, elevator, manipulator), 
                                                                                  new InstantCommand(), 
                                                                                  ()->manipulator.isCoralMode()));
-        // new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake).withTimeout(10));
+        
+                                                                                 // new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake).withTimeout(10));
 
         new JoystickButton(m_operatorController, Button.kY.value).onTrue(new MoveToLevel(elevator, manipulator, 0));
         new JoystickButton(m_operatorController, Button.kRightBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 1));

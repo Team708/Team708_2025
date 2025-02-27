@@ -4,6 +4,7 @@
 
 package frc.robot;
 
+import edu.wpi.first.wpilibj.RobotState;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -130,7 +131,7 @@ public class RobotContainer {
          //                                               m_elevator.getCurrentPosition() < 1);
        // coralIntakeTrigger.whileTrue(new IntakeCoral(m_manipulator, m_candle1));
         
-        Trigger coralTrigger = new Trigger(() -> 
+        Trigger coralTrigger = new Trigger(() ->  RobotState.isTeleop() &&
                                                   m_manipulator.hasCoral() && 
                                                   m_manipulator.isCoralMode() && 
                                                   m_manipulator.isReefDetected() &&

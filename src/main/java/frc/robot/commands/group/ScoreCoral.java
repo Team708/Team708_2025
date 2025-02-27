@@ -13,8 +13,8 @@ public class ScoreCoral extends SequentialCommandGroup {
     public ScoreCoral(Elevator elevator, Manipulator manipulator, CANdleSystem leds) {
         addCommands(new OuttakeCoral(manipulator).withTimeout(2),
                     new PivotCoral(manipulator, ManipulatorConstants.kCoral),
-                    new MoveToLevel(elevator, manipulator, 0),
-                    new SetTargetLEDs(leds,255,0,0)
+                    new MoveToLevel(elevator, manipulator, 0)
+                    // new SetTargetLEDs(leds,255,0,0)
 
                     );
     }

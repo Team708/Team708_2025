@@ -43,7 +43,7 @@ public class DriveWithoutTurning extends Command{
 
     @Override
     public void execute() {
-        m_drivetrain.drive(m_x, m_y, 0, true);
+        m_drivetrain.drive(m_x, m_y, 0.0, true);
     }
 
     @Override
@@ -53,12 +53,12 @@ public class DriveWithoutTurning extends Command{
         m_dr = m_distance - Math.sqrt(
                                 Math.pow(m_dx, 2) + 
                                 Math.pow(m_dy, 2));
-        return Math.abs(m_dr) < 0.5;
+        return Math.abs(m_dr) < 0.2;
         
     }
 
     @Override
     public void end(boolean interrupted) {
-        m_drivetrain.drive(0, 0, 0, true);
+        m_drivetrain.drive(0.0, 0.0, 0.0, true);
     }
 }
