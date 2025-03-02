@@ -48,8 +48,12 @@ public class OI {
      * Using the OI Drive deadband constant which is 0.05 as of time of writing.
      */
     private static double deadBand(double input) {
+
+            	// Sets multiplier for max drive speed
+    	
+    
         if (Math.abs(input) > Math.abs(OIConstants.kDriveDeadband)) {
-            return input;
+            return input = input * Math.abs(input) * 1.0;
         } 
         else {
             return 0.0;
