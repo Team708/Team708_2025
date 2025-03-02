@@ -30,7 +30,7 @@ public final class Constants {
   public static final class DriveConstants {
     // Driving Parameters - Note that these are not the maximum capable speeds of
     // the robot, rather the allowed maximum speeds
-    public static final double kMaxSpeedMetersPerSecond = 14;
+    public static final double kMaxSpeedMetersPerSecond = 16; //14;  jnp
     public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
     public static final double kMinSpeedMetersPerSecond = 1.5;
     public static final double kMinAngularSpeed = 1 * Math.PI;
@@ -126,7 +126,7 @@ public final class Constants {
     public static final double kDrivingP = 0.1; //0.08;
     public static final double kDrivingI = 0.0;
     public static final double kDrivingD = 0.01; //0;
-    public static final double kDrivingFF = 0.00015; //.1 / kDriveWheelFreeSpeedRps;
+    public static final double kDrivingFF =  .002;  //0.00015; JNP  //.1 / kDriveWheelFreeSpeedRps;
     public static final double kDrivingMinOutput = -1;
     public static final double kDrivingMaxOutput = 1;
 
@@ -335,7 +335,7 @@ public final class Constants {
     public static double kChuteRetractedPosition = 86;
 
     // Manual speed
-    public static double kChuteManualSpeed = 0.45;
+    public static double kChuteManualSpeed = 0.8;
   }
 
   public static final class ClimberConstants {
@@ -351,9 +351,9 @@ public final class Constants {
     public static int kClimberStallLimit = 200;
 
     // The climber extending and retracting speeds
-    public static double kExtendSpeed = 0.5;
+    public static double kExtendSpeed = 0.7;  //.5
     public static double kRetractSpeed = 1;
-    public static double kRetractSlowlySpeed = 0.1;
+    public static double kRetractSlowlySpeed = 0.5; //.1
 
     // Sensor DIO ports
     public static int kBeamBreak1 = 7;

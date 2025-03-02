@@ -12,7 +12,7 @@ public class ScoreCenter1 extends SequentialCommandGroup{
     public ScoreCenter1(Drivetrain m_drivetrain, Elevator m_elevator, Manipulator m_manipulator) {
         addCommands(
             new ParallelCommandGroup(
-                new DriveWithoutTurning(m_drivetrain, .2, 0, 2.8),
+                new DriveWithoutTurning(m_drivetrain, .2, 0, 2.7),
                 new MoveToLevel(m_elevator, m_manipulator, 4)),
                 new DriveWithoutTurning(m_drivetrain, .07, -90, 1)
         );
