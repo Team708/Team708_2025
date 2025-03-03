@@ -31,6 +31,8 @@ public class Elevator extends SubsystemBase {
   // Limit switch
   private final SparkLimitSwitch m_bottomLimit;
 
+  private Integer level = 0;
+
   public Elevator() {
     // Setup Motors
     m_leader = new SparkFlex(ElevatorConstants.kLeaderCanID, MotorType.kBrushless);
@@ -84,6 +86,14 @@ public class Elevator extends SubsystemBase {
 
   public void setMotor(double speed) {
     m_leader.set(speed);
+  }
+
+  public void setLevel(Integer lev) {
+    level = lev;
+  }
+
+  public Integer getLevel() {
+    return level;
   }
 
   // Get current position off encoder

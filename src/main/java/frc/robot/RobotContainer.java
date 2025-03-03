@@ -137,7 +137,8 @@ public class RobotContainer {
                                                   m_manipulator.hasCoral() && 
                                                   m_manipulator.isCoralMode() && 
                                                   m_manipulator.isReefDetected() &&
-                                                  m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));
+                                                  m_elevator.endCheck(ElevatorConstants.kHeightMapCoral.get(m_elevator.getLevel())));
+                                                  // m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));
         coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator, m_candle1));
     }
 }

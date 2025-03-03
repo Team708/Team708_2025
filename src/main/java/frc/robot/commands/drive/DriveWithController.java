@@ -22,6 +22,6 @@ public class DriveWithController extends Command {
 
     @Override
     public void execute() {
-        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), m_rotation.get(), true);
+        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), m_rotation.get(), m_drivetrain.getFieldRelative());
     }
 }

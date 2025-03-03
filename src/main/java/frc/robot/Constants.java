@@ -32,7 +32,7 @@ public final class Constants {
     // the robot, rather the allowed maximum speeds
     public static final double kMaxSpeedMetersPerSecond = 14;
     public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
-    public static final double kMinSpeedMetersPerSecond = 1.0;  //1.5;
+    public static final double kMinSpeedMetersPerSecond = .7;  //1.5;  was 1.0 at HH .7 is used in Autos
     public static final double kMinAngularSpeed = 1 * Math.PI;
 
     // Chassis dimensions configuration
@@ -182,13 +182,13 @@ public final class Constants {
     public static final double kElevatorMaxOutput = 0.4;
 
     // Thesholds
-    public static final double kDeadBand = 0.2;
+    public static final double kDeadBand = 0.1;  //.2
 
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
 
     // Position where the manipulator can pivot safely
-    public static double kSafePosition = 12.2; // TODO Change when we get the elevator
+    public static double kSafePosition = 12.2; 
 
     // Current limits
     public static int kElevatorMotorStallLimit = 50;
@@ -227,8 +227,8 @@ public final class Constants {
     public static double kGamePieceMaxOutput = 1;
 
     // Current limit
-    public static int kPivotMotorStallLimit = 60;
-    public static int kGamePieceMotorStallLimit = 60;
+    public static int kPivotMotorStallLimit = 40; //60;
+    public static int kGamePieceMotorStallLimit = 20; //60;
 
     // Idle mode
     public static IdleMode kPivotMotorIdleMode = IdleMode.kBrake;
@@ -241,15 +241,18 @@ public final class Constants {
     public static boolean kGamePieceEncoderInverted = false;
 
     // Determines threshold of pivot motor encoder
-    public static double kPivotThreshold = .4;
+    public static double kPivotThreshold = .1;  //.4
 
     // Allows for sensor to read in a continuous range
     public static boolean kPivotPositionWrapping = true;
 
     // Motor speeds
-    public static double kCoralSpeed = 0.15;
+    public static double kCoralSpeed = 0.1; //.5
+    public static double kCoralSpeedOut = 0.4;
+
     public static double kAlgaeIntakeSpeed = -0.8;
     public static double kAlgaeOuttakeSpeed = 0.9;
+
     public static double kGamePieceManualSpeed = 0.8;
 
     // Sensor channels

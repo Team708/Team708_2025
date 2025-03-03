@@ -14,6 +14,8 @@ public class MoveToLevel extends SequentialCommandGroup {
     public MoveToLevel(Elevator elevator, Manipulator manipulator, int level) {
         // SmartDashboard.putBoolean("iscoralmode cmd", isCoralMode);
 
+        elevator.setLevel(level);
+        
         if (level < 4) {
             addCommands(new ConditionalCommand(
                     new PivotCoral(manipulator, ManipulatorConstants.kCoral),

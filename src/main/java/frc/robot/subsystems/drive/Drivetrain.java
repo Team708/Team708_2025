@@ -80,6 +80,8 @@ public class Drivetrain extends SubsystemBase {
   // 
   private Field2d m_field = new Field2d();
 
+  private boolean m_fieldRelative = true;
+
   // Odometry class for tracking robot pose
   public static final Pose2d START_POSITION_1 = new Pose2d(1.0, 2.0, Rotation2d.fromDegrees(0));
   SwerveDrivePoseEstimator m_poseEstimator = new SwerveDrivePoseEstimator(DriveConstants.kDriveKinematics,
@@ -336,11 +338,13 @@ public class Drivetrain extends SubsystemBase {
   public void setSpeedFast() {
     m_driveSpeed = DriveConstants.kMaxSpeedMetersPerSecond;
     m_rotSpeed = DriveConstants.kMaxAngularSpeed;
+    m_fieldRelative = true;
   }
 
   public void setSpeedSlow() {
     m_driveSpeed = DriveConstants.kMinSpeedMetersPerSecond;
     m_rotSpeed = DriveConstants.kMinAngularSpeed;
+    m_fieldRelative = false;
   }
 
   public double getRobotPositionX() {
@@ -360,6 +364,11 @@ public class Drivetrain extends SubsystemBase {
     m_gyro.setYaw(angle);
   }
 
+  public void setFieldRelative(boolean relative){
+    m_fieldRelative = relative;
+  }
 
-  
+  public boolean getFieldRelative(){
+    return m_fieldRelative;
+  }  
 }
