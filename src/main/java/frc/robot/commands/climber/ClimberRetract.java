@@ -12,14 +12,14 @@ public class ClimberRetract extends Command {
     }
 
     public void initialize() {
-        m_climber.climbMode();
+
     }
 
     public void execute() {
-        // if (m_climber.isEngaged()) {
-        //     m_climber.stopMotor();
-        //     m_climber.retract();
-        // }
+        if (m_climber.isEngaged()) {
+             m_climber.stopMotor();
+             m_climber.retract();
+        }
     }
 
     public boolean isFinished() {
