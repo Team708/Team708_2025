@@ -19,6 +19,7 @@ public class DriveWithoutTurning extends Command{
     private double m_y;
     private double m_dr;
 
+    private boolean m_close;
 
     public DriveWithoutTurning(Drivetrain drivetrain, double speed, double direction, double distance) {
         m_drivetrain = drivetrain;
@@ -27,7 +28,7 @@ public class DriveWithoutTurning extends Command{
         m_speed = speed;
         m_direction = direction;
         m_distance = distance;
-
+        m_close = false;
         m_rotation2d = Rotation2d.fromDegrees(m_direction);
     }
 
@@ -43,7 +44,8 @@ public class DriveWithoutTurning extends Command{
 
     @Override
     public void execute() {
-        m_drivetrain.drive(m_x, m_y, 0.0, true);
+        // m_drivetrain.drive(m_x, m_y, 0.0, true);
+        m_drivetrain.drive(m_x, m_y, 0.0, false);
     }
 
     @Override
@@ -53,8 +55,11 @@ public class DriveWithoutTurning extends Command{
         m_dr = m_distance - Math.sqrt(
                                 Math.pow(m_dx, 2) + 
                                 Math.pow(m_dy, 2));
-        return Math.abs(m_dr) < 0.2;
-        
+        if ((Math.floor(Math.abs(m_dr)) <= 1) && !m_close ){
+            m_close = true;
+        }
+
+        return (m_close && (Math.abs(m_dr) < 0.1));
     }
 
     @Override

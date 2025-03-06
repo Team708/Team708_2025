@@ -32,7 +32,7 @@ public final class Constants {
     // the robot, rather the allowed maximum speeds
     public static final double kMaxSpeedMetersPerSecond = 14;
     public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
-    public static final double kMinSpeedMetersPerSecond = .7;  //1.5;  was 1.0 at HH .7 is used in Autos
+    public static final double kMinSpeedMetersPerSecond = .8;  //1.5;  was 1.0 at HH .7 is used in Autos
     public static final double kMinAngularSpeed = 1 * Math.PI;
 
     // Chassis dimensions configuration
@@ -182,7 +182,7 @@ public final class Constants {
     public static final double kElevatorMaxOutput = 0.4;
 
     // Thesholds
-    public static final double kDeadBand = 0.1;  //.2
+    public static final double kDeadBand = 0.2;  //.2
 
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
@@ -228,7 +228,7 @@ public final class Constants {
 
     // Current limit
     public static int kPivotMotorStallLimit = 40; //60;
-    public static int kGamePieceMotorStallLimit = 20; //60;
+    public static int kGamePieceMotorStallLimit = 60; //60;
 
     // Idle mode
     public static IdleMode kPivotMotorIdleMode = IdleMode.kBrake;
@@ -251,7 +251,7 @@ public final class Constants {
     public static double kCoralSpeedOut = 0.4;
 
     public static double kAlgaeIntakeSpeed = -0.8;
-    public static double kAlgaeOuttakeSpeed = 0.9;
+    public static double kAlgaeOuttakeSpeed = 1.0;
 
     public static double kGamePieceManualSpeed = 0.8;
 
