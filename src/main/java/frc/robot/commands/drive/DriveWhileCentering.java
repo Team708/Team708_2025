@@ -40,8 +40,8 @@ public class DriveWhileCentering extends Command {
         m_dy = m_targetPose.getY() - m_drivetrain.getPose().getY();
         double currentAngle = m_drivetrain.getPose().getRotation().getDegrees();
         double targetAngle = Math.atan2(m_dy, m_dx);
-        double angleDiff = (currentAngle - targetAngle) / 360; 
-        if (Math.abs(angleDiff) <= .2) {
+        double angleDiff =  (((targetAngle - currentAngle + 180) % 360 + 360) % 360 - 180) / 180.0;
+        if (Math.abs(angleDiff) <= .15) {
             angleDiff = 0;
         }
         SmartDashboard.putNumber("anglediff jd", angleDiff);

@@ -120,6 +120,6 @@ public class Elevator extends SubsystemBase {
   }
 
   public boolean isInMotion() {
-    return Math.abs(m_leader.getAppliedOutput()) > 0.05;
+    return Math.abs(m_leader.getAppliedOutput()) >= 0.1;
   }
 }
