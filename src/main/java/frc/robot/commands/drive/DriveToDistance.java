@@ -1,5 +1,7 @@
 package frc.robot.commands.drive;
 
+import javax.lang.model.util.ElementScanner14;
+
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
@@ -23,6 +25,9 @@ public class DriveToDistance extends Command{
     private double m_ySpeed = 0;
     private double m_dx = 0;
     private double m_dy = 0;
+
+    private boolean m_atDistance = false;
+    private boolean m_atAngle = false;
 
     public DriveToDistance(Drivetrain drivetrain, double driveSpeed, double direction, double distance) {
         m_drivetrain = drivetrain;
@@ -70,15 +75,16 @@ public class DriveToDistance extends Command{
     @Override
     public void execute() {
         SmartDashboard.putBoolean("Auto At Distance", atDistance());
-        if(atDistance()) {
+        if(atDistance() || (m_xSpeed == 0.0 && m_ySpeed == 0.0)) {
             m_xSpeed = 0;
             m_ySpeed = 0;
         }
         SmartDashboard.putBoolean("Auto At Rotation", atRotation());
-        if(atRotation()) {
+        if(atRotation() || m_rotateSpeed == 0) {
             m_rotateSpeed = 0;
         }
-        m_drivetrain.drive(m_xSpeed, m_ySpeed, m_rotateSpeed, true);
+
+        m_drivetrain.drive(m_xSpeed, m_ySpeed, m_rotateSpeed, false);
     }
 
     @Override
@@ -107,10 +113,20 @@ public class DriveToDistance extends Command{
     }
 
     private boolean atDistance() {
-        return distanceTraveled() > m_distance;
+        if (distanceTraveled() > m_distance){
+            m_atDistance = true;
+        } else {
+            m_atDistance = false;
+        }
+        return m_atDistance;
     }
 
     private boolean atRotation() {
-        return Math.abs(angleRotated()) > Math.abs(m_angle);
+        if (Math.abs(angleRotated()) > Math.abs(m_angle)){
+            m_atAngle =  true;
+        } else {
+            m_atAngle = false;
+        }
+        return m_atAngle;
     }
 }

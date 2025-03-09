@@ -32,7 +32,7 @@ public class TurnToDegrees extends Command{
 
     @Override
     public void execute() {
-        m_drivetrain.drive(0, 0, m_speed, true);
+        m_drivetrain.drive(0, 0, m_speed, false);
     }
 
     @Override
@@ -45,7 +45,11 @@ public class TurnToDegrees extends Command{
         else {
             return m_dAngle < -m_angle;
         }
+
     }
 
-
+   @Override
+    public void end(boolean interrupted) {
+        m_drivetrain.drive(0.0, 0.0, 0.0, true);
+    }
 }

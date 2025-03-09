@@ -182,7 +182,7 @@ public final class Constants {
     public static final double kElevatorMaxOutput = 0.4;
 
     // Thesholds
-    public static final double kDeadBand = 0.1;  //.2
+    public static final double kDeadBand = 0.2;  //.2
 
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
@@ -251,7 +251,7 @@ public final class Constants {
     public static double kCoralSpeedOut = 0.8;
 
     public static double kAlgaeIntakeSpeed = -0.8;
-    public static double kAlgaeOuttakeSpeed = 0.9;
+    public static double kAlgaeOuttakeSpeed = 1.0;
 
     public static double kGamePieceManualSpeed = 0.8;
 
