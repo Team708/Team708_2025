@@ -247,8 +247,8 @@ public final class Constants {
     public static boolean kPivotPositionWrapping = true;
 
     // Motor speeds
-    public static double kCoralSpeed = 0.1; //.5
-    public static double kCoralSpeedOut = 0.8;
+    public static double kCoralSpeedIn = 0.1; //.5
+    public static double kCoralSpeedOut = 0.2;
 
     public static double kAlgaeIntakeSpeed = -0.8;
     public static double kAlgaeOuttakeSpeed = 1.0;

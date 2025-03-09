@@ -150,7 +150,7 @@ public class Manipulator extends SubsystemBase {
     }
 
     public void manualGamePieceFoward(){
-        m_gamePieceSparkFlex.set(ManipulatorConstants.kCoralSpeed);
+        m_gamePieceSparkFlex.set(ManipulatorConstants.kCoralSpeedIn);
     }
 
     public void manualGamePieceBackward(){

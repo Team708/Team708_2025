@@ -23,7 +23,7 @@ public class AutoOuttakeCoral extends Command {
     public void execute() {
         if(m_manipulator.isReefDetected()) { 
             // m_leds.setColor(0,255,0);  // score game piece, show green to driveteam to GO!!!
-            m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeed);
+            m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeedOut);
         }
     }
 

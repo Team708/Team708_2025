@@ -13,6 +13,8 @@ public class DriveToDistance extends Command{
     private double m_driveSpeed = 0;
     private double m_direction = 0;
     private double m_distance = 0;
+
+    private boolean m_fieldRelative = false;
     
     private double m_rotateSpeed = 0;
     private double m_angle = 0;
@@ -74,17 +76,20 @@ public class DriveToDistance extends Command{
 
     @Override
     public void execute() {
+        
+        SmartDashboard.putNumber("Distance Traveled", distanceTraveled());
         SmartDashboard.putBoolean("Auto At Distance", atDistance());
-        if(atDistance() || (m_xSpeed == 0.0 && m_ySpeed == 0.0)) {
+        SmartDashboard.putNumber("Angle Rotated", angleRotated());
+        if(atDistance()) {
             m_xSpeed = 0;
             m_ySpeed = 0;
         }
         SmartDashboard.putBoolean("Auto At Rotation", atRotation());
-        if(atRotation() || m_rotateSpeed == 0) {
+        if(atRotation()) {
             m_rotateSpeed = 0;
         }
 
-        m_drivetrain.drive(m_xSpeed, m_ySpeed, m_rotateSpeed, false);
+        m_drivetrain.drive(m_xSpeed, m_ySpeed, m_rotateSpeed, true);
     }
 
     @Override
@@ -98,7 +103,8 @@ public class DriveToDistance extends Command{
     }
 
     private double distanceTraveled() {
-        SmartDashboard.putNumber("Distance Traveled", distanceTraveled());
+        // SmartDashboard.putNumber("X Traveled", m_dx);
+        // SmartDashboard.putNumber("Y Traveled", m_dy);
         m_dx = m_drivetrain.getPose().getX() - m_initialPose.getX();
         m_dy = m_drivetrain.getPose().getY() - m_initialPose.getY();
 
@@ -108,12 +114,12 @@ public class DriveToDistance extends Command{
     }
 
     private double angleRotated() {
-        SmartDashboard.putNumber("Angle Rotated", angleRotated());
+        // We need to invert the angle fed from the drivetrain since library calculations are performed differently.
         return -m_drivetrain.getAngle() - m_initialAngle;
     }
 
     private boolean atDistance() {
-        if (distanceTraveled() > m_distance){
+        if (distanceTraveled() >= m_distance){
             m_atDistance = true;
         } else {
             m_atDistance = false;
@@ -122,10 +128,11 @@ public class DriveToDistance extends Command{
     }
 
     private boolean atRotation() {
-        if (Math.abs(angleRotated()) > Math.abs(m_angle)){
-            m_atAngle =  true;
-        } else {
-            m_atAngle = false;
+        if(m_angle < 0) {
+            m_atAngle = angleRotated() <= m_angle;
+        }
+        else {
+            m_atAngle = angleRotated() >= m_angle;
         }
         return m_atAngle;
     }

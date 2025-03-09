@@ -31,7 +31,7 @@ public class IntakeCoralByZone extends Command {
             m_manipulator.stopGamePiece();
         }
         else if (xPose <= ManipulatorConstants.kCoralStationZoneBlue || xPose >= ManipulatorConstants.kCoralStationZoneRed) {
-            m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeed);
+            m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeedIn);
         }
     }
 

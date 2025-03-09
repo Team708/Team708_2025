@@ -14,6 +14,7 @@ import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.CANdleSystem;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.commands.autos.ScoreBarge1;
+import frc.robot.commands.autos.ScoreBarge1_NEW;
 import frc.robot.commands.autos.ScoreCenter1;
 import frc.robot.commands.autos.ScoreCenterLeft;
 import frc.robot.commands.drive.DriveWithController;
@@ -88,6 +89,7 @@ public class RobotContainer {
         autoChooser = AutoBuilder.buildAutoChooser();
         autoChooser.addOption("Score Center", new ScoreCenter1(m_drivetrain, m_elevator, m_manipulator, m_candle1));
         autoChooser.addOption("Score Left ", new ScoreBarge1(m_drivetrain, m_elevator, m_manipulator, m_candle1));
+        autoChooser.addOption("Angle Score Left ", new ScoreBarge1_NEW(m_drivetrain, m_elevator, m_manipulator, m_candle1));
         autoChooser.addOption("Score Center Right ", new ScoreCenterLeft(m_drivetrain, m_elevator, m_manipulator, m_candle1));
         // autoChooser.addOption("Test Src Auto", new TestSrcAuto(m_drivetrain));
         SmartDashboard.putData("Auto Chooser", autoChooser);

@@ -23,7 +23,7 @@ public class ScoreBarge1 extends SequentialCommandGroup{
             new TurnToDegrees(m_drivetrain, .25, 50),
 
             new ParallelCommandGroup(
-                new DriveWithoutTurning(m_drivetrain, .3, 0.0, 2.5),
+                new DriveWithoutTurning(m_drivetrain, .3, .0, 2.5),
                 new MoveToLevel(m_elevator, m_manipulator, 4)),
 
             new DriveWithoutTurning(m_drivetrain, .15, 60.0, .5).withTimeout(1.0),

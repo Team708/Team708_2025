@@ -1,0 +1,54 @@
+package frc.robot.commands.autos;
+
+import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
+import edu.wpi.first.wpilibj2.command.ParallelDeadlineGroup;
+import edu.wpi.first.wpilibj2.command.ParallelRaceGroup;
+import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import frc.robot.Constants.ManipulatorConstants;
+import frc.robot.commands.drive.DriveToDistance;
+import frc.robot.commands.drive.DriveWithoutTurning;
+import frc.robot.commands.drive.TurnToDegrees;
+import frc.robot.commands.group.AutoScoreCoral;
+import frc.robot.commands.group.MoveToLevel;
+import frc.robot.commands.manipulator.AutoOuttakeCoral;
+import frc.robot.commands.manipulator.IntakeCoral;
+import frc.robot.commands.manipulator.PivotCoral;
+import frc.robot.subsystems.CANdleSystem;
+import frc.robot.subsystems.Elevator;
+import frc.robot.subsystems.Manipulator;
+import frc.robot.subsystems.drive.Drivetrain;
+
+public class ScoreBarge1_NEW extends SequentialCommandGroup{
+    public ScoreBarge1_NEW(Drivetrain m_drivetrain, Elevator m_elevator, Manipulator m_manipulator, CANdleSystem m_leds) {
+        addCommands(
+
+            new ParallelCommandGroup(
+                new DriveToDistance(m_drivetrain, .35, -40, 1.3).withTimeout(2),
+                new MoveToLevel(m_elevator, m_manipulator, 4)),
+            new DriveToDistance(m_drivetrain, 0.2, 0, 0.06, .2, 5).withTimeout(.3),
+            new ParallelCommandGroup(
+                new AutoScoreCoral(m_elevator, m_manipulator, m_leds),
+                new DriveToDistance(m_drivetrain, .07, -80.0, .6)),
+
+            new DriveToDistance(m_drivetrain, .5, -90.0, 1, .25,90)
+
+            // new DriveWithoutTurning(m_drivetrain, .2, -20.0, .50).withTimeout(.4),
+
+            // new IntakeCoral(m_manipulator, m_leds),
+
+            // new ParallelCommandGroup(
+            //     new DriveWithoutTurning(m_drivetrain, .4, 140.0, 3.0),
+            //     new MoveToLevel(m_elevator, m_manipulator, 4)),
+
+            // // new DriveWithoutTurning(m_drivetrain, .2, 50.0, .5).withTimeout(1.0),
+
+            // new ParallelCommandGroup(
+            //     new AutoScoreCoral(m_elevator, m_manipulator, m_leds),
+            //     new DriveWithoutTurning(m_drivetrain, .07, -145.0, 1.0)),
+
+            // new DriveWithoutTurning(m_drivetrain, .6, -20.0, 2.8)
+
+        );
+    }
+    
+}

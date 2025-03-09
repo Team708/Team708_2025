@@ -45,21 +45,17 @@ public class DriveWithoutTurning extends Command{
     @Override
     public void execute() {
         // m_drivetrain.drive(m_x, m_y, 0.0, true);
-        m_drivetrain.drive(m_x, m_y, 0.0, false);
+        m_drivetrain.drive(m_x, m_y, 0.0, true);
     }
 
     @Override
     public boolean isFinished() {
         double m_dx = m_drivetrain.getPose().getX() - m_initialPose.getX();
         double m_dy = m_drivetrain.getPose().getY() - m_initialPose.getY();
-        m_dr = m_distance - Math.sqrt(
-                                Math.pow(m_dx, 2) + 
-                                Math.pow(m_dy, 2));
-        if ((Math.floor(Math.abs(m_dr)) <= 1) && !m_close ){
-            m_close = true;
-        }
-
-        return (m_close && (Math.abs(m_dr) < 0.1));
+        m_dr = Math.sqrt(
+                    Math.pow(m_dx, 2) + 
+                    Math.pow(m_dy, 2));
+        return Math.abs(m_dr) > m_distance;
     }
 
     @Override
