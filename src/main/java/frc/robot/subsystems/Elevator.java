@@ -118,4 +118,8 @@ public class Elevator extends SubsystemBase {
   public boolean isSafe() {
     return (getCurrentPosition() > ElevatorConstants.kDangerZone);
   }
+
+  public boolean isInMotion() {
+    return Math.abs(m_leader.getAppliedOutput()) > 0.05;
+  }
 }

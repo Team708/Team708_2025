@@ -12,11 +12,9 @@ import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.CANdleSystem;
-import frc.robot.Constants.ElevatorConstants;
 import frc.robot.commands.autos.ScoreBarge1;
 import frc.robot.commands.autos.ScoreCenter1;
 import frc.robot.commands.autos.ScoreCenterLeft;
-import frc.robot.commands.autos.TestSrcAuto;
 import frc.robot.commands.drive.DriveWithController;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.group.AutoScoreCoral;
@@ -137,7 +135,8 @@ public class RobotContainer {
                                                   m_manipulator.hasCoral() && 
                                                   m_manipulator.isCoralMode() && 
                                                   m_manipulator.isReefDetected() &&
-                                                  m_elevator.endCheck(ElevatorConstants.kHeightMapCoral.get(m_elevator.getLevel())));
+                                                  !m_elevator.isInMotion());
+                                                  //m_elevator.endCheck(ElevatorConstants.kHeightMapCoral.get(m_elevator.getLevel())));
                                                   // m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));
         coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator, m_candle1));
     }
