@@ -3,7 +3,6 @@ package frc.robot.commands.drive;
 import java.util.function.Supplier;
 
 import edu.wpi.first.math.geometry.Pose2d;
-import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.drive.Drivetrain;
@@ -17,7 +16,6 @@ public class DriveWhileCentering extends Command {
     private double m_dy;
     private final Supplier<Double> m_xSpeed;
     private final Supplier<Double> m_ySpeed;
-    private Rotation2d m_robotToTarget;
 
     public DriveWhileCentering(Drivetrain drivetrain, Supplier<Double> xSpeed, Supplier<Double> ySpeed) {
         m_drivetrain = drivetrain;
@@ -40,41 +38,20 @@ public class DriveWhileCentering extends Command {
     public void execute() {
         m_dx = m_targetPose.getX() - m_drivetrain.getPose().getX();
         m_dy = m_targetPose.getY() - m_drivetrain.getPose().getY();
-        m_robotToTarget = new Rotation2d(m_dx, m_dy);
+        double currentAngle = m_drivetrain.getPose().getRotation().getDegrees();
+        double targetAngle = Math.atan2(m_dy, m_dx);
+        double angleDiff =  (((targetAngle - currentAngle + 180) % 360 + 360) % 360 - 180) / 180.0;
+        if (Math.abs(angleDiff) <= .15) {
+            angleDiff = 0;
+        }
+        SmartDashboard.putNumber("anglediff jd", angleDiff);
 
-        SmartDashboard.putNumber("Angle to Face Target", m_robotToTarget.getDegrees());
-        SmartDashboard.putNumber("Angle of Robot Pose", m_drivetrain.getPose().getRotation().getDegrees());
-        SmartDashboard.putBoolean("Is Centered", isCentered());
-        SmartDashboard.putNumber("Auto Rotate Speed", autoRotateSpeed());
-
-        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), 0, true);
+        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), angleDiff, m_drivetrain.getFieldRelative());
     }
 
     @Override
     public boolean isFinished() {
         return false;
     }
-
-    private double autoRotateSpeed() {
-        // if-else required to create a threshold to prevent the rotation from oscilating too much
-        if(!isCentered()) {
-            //Using a linear percent error for the speeds of the rotate. Might need to refine later.
-            return (currentAngle() - m_robotToTarget.getDegrees()) / 100;
-        }
-        else {
-            return 0;
-        }
-    }
-
-    private boolean isCentered() {
-        return Math.abs(currentAngle() - m_robotToTarget.getDegrees()) < 0.2; // TODO make a constant for this threshold in DriveConstants
-    }
-
-    private double currentAngle() {
-        //return m_drivetrain.getAngle()
-        return m_drivetrain.getPose().getRotation().getDegrees();
-    }
-
-    
 
 }
