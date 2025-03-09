@@ -45,6 +45,10 @@ public class PivotToPosition extends Command {
             m_manipulator.setIsCoralMode(true);
             System.out.println("Going to coral mode");
         }
+
+        if(m_desiredPosition == 0) {
+            m_manipulator.setMotor(ManipulatorConstants.kPivotZeroingSpeed);
+        }
     }
 
     public boolean compareDouble(double a, double b) {

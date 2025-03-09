@@ -12,6 +12,7 @@ import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.CANdleSystem;
+import frc.robot.Constants.ElevatorConstants;
 import frc.robot.commands.autos.ScoreBarge1;
 import frc.robot.commands.autos.ScoreCenter1;
 import frc.robot.commands.autos.ScoreCenterLeft;
@@ -130,11 +131,11 @@ public class RobotContainer {
            //                                             m_manipulator.isCoralMode() &&
          //                                               m_elevator.getCurrentPosition() < 1);
        // coralIntakeTrigger.whileTrue(new IntakeCoral(m_manipulator, m_candle1));
-        
         Trigger coralTrigger = new Trigger(() ->  RobotState.isTeleop() &&
                                                   m_manipulator.hasCoral() && 
                                                   m_manipulator.isCoralMode() && 
                                                   m_manipulator.isReefDetected() &&
+                                                  m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1) &&
                                                   !m_elevator.isInMotion());
                                                   //m_elevator.endCheck(ElevatorConstants.kHeightMapCoral.get(m_elevator.getLevel())));
                                                   // m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));

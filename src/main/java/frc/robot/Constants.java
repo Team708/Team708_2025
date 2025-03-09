@@ -32,7 +32,7 @@ public final class Constants {
     // the robot, rather the allowed maximum speeds
     public static final double kMaxSpeedMetersPerSecond = 14;
     public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
-    public static final double kMinSpeedMetersPerSecond = .7;  //1.5;  was 1.0 at HH .7 is used in Autos
+    public static final double kMinSpeedMetersPerSecond = 1.5;  //1.5;  was 1.0 at HH .7 is used in Autos
     public static final double kMinAngularSpeed = 1 * Math.PI;
 
     // Chassis dimensions configuration
@@ -227,8 +227,8 @@ public final class Constants {
     public static double kGamePieceMaxOutput = 1;
 
     // Current limit
-    public static int kPivotMotorStallLimit = 40; //60;
-    public static int kGamePieceMotorStallLimit = 20; //60;
+    public static int kPivotMotorStallLimit = 60; //60;
+    public static int kGamePieceMotorStallLimit = 60; //60;
 
     // Idle mode
     public static IdleMode kPivotMotorIdleMode = IdleMode.kBrake;
@@ -248,7 +248,7 @@ public final class Constants {
 
     // Motor speeds
     public static double kCoralSpeed = 0.1; //.5
-    public static double kCoralSpeedOut = 0.4;
+    public static double kCoralSpeedOut = 0.8;
 
     public static double kAlgaeIntakeSpeed = -0.8;
     public static double kAlgaeOuttakeSpeed = 0.9;
