@@ -3,29 +3,29 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.6442622950819668,
-        "y": 4.990010245901639
+        "x": 7.0967213114754095,
+        "y": 5.805174180327868
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.7811475409836066,
-        "y": 5.1698258196721305
+        "x": 5.9219262295081965,
+        "y": 5.625358606557377
       },
       "isLocked": false,
-      "linkedName": "EndPath5"
+      "linkedName": null
     },
     {
       "anchor": {
-        "x": 1.2946721311475409,
-        "y": 7.171772540983605
+        "x": 5.442418032786885,
+        "y": 5.217776639344262
       },
       "prevControl": {
-        "x": 1.8341188524590164,
-        "y": 6.5963627049180324
+        "x": 6.405823210406844,
+        "y": 5.667019851574625
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "EndPath3"
+      "linkedName": "L2C1_END"
     }
   ],
   "rotationTargets": [],
@@ -42,13 +42,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -54.360190801913284
+    "rotation": -120.0685828218625
   },
   "reversed": false,
-  "folder": "BargeSideScoring",
+  "folder": "Left 2 Coral",
   "idealStartingState": {
-    "velocity": 0.5,
-    "rotation": -60.46121774044185
+    "velocity": 0,
+    "rotation": 180.0
   },
   "useDefaultConstraints": true
 }
