@@ -7,13 +7,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "L2C1"
+            "pathName": "LC1"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "L2C2"
+            "pathName": "LC2"
           }
         },
         {
@@ -23,7 +23,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "L2C3"
+                  "pathName": "LC3"
                 }
               },
               {
@@ -38,13 +38,13 @@
         {
           "type": "path",
           "data": {
-            "pathName": "L2C4"
+            "pathName": "LC4"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "L2C5"
+            "pathName": "LC5"
           }
         },
         {
@@ -54,7 +54,7 @@
               {
                 "type": "path",
                 "data": {
-                  "pathName": "L2C6"
+                  "pathName": "LC6"
                 }
               },
               {
@@ -69,19 +69,19 @@
         {
           "type": "path",
           "data": {
-            "pathName": "L2C7"
+            "pathName": "LC7"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "L2C8"
+            "pathName": "LC8"
           }
         },
         {
           "type": "path",
           "data": {
-            "pathName": "L2C9"
+            "pathName": "LC9"
           }
         }
       ]
