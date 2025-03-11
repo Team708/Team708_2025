@@ -5,28 +5,28 @@
     "data": {
       "commands": [
         {
+          "type": "path",
+          "data": {
+            "pathName": "Center Path 1"
+          }
+        },
+        {
           "type": "parallel",
           "data": {
             "commands": [
               {
                 "type": "path",
                 "data": {
-                  "pathName": "L2C1"
+                  "pathName": "Center Path 2 Right"
                 }
               },
               {
                 "type": "named",
                 "data": {
-                  "name": "MoveToLevel4"
+                  "name": "AutoScoreCoral"
                 }
               }
             ]
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "L2C2"
           }
         }
       ]

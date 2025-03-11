@@ -3,8 +3,8 @@
   "robotLength": 0.9398,
   "holonomicMode": true,
   "pathFolders": [
-    "Left 2 Coral",
-    "CenterScoring"
+    "CenterScoring",
+    "Left 3 Coral"
   ],
   "autoFolders": [],
   "defaultMaxVel": 14.0,

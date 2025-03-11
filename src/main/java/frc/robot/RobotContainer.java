@@ -82,7 +82,7 @@ public class RobotContainer {
         NamedCommands.registerCommand("MoveToLevel2", new MoveToLevel(m_elevator, m_manipulator, 2));
         NamedCommands.registerCommand("MoveToLevel3", new MoveToLevel(m_elevator, m_manipulator, 3));
         NamedCommands.registerCommand("MoveToLevel4", new MoveToLevel(m_elevator, m_manipulator, 4));
-        NamedCommands.registerCommand("Intake Coral", new IntakeCoral(m_manipulator, m_candle1));
+        NamedCommands.registerCommand("IntakeCoral", new IntakeCoral(m_manipulator, m_candle1));
         NamedCommands.registerCommand("AutoScoreCoral", new AutoScoreCoral(m_elevator, m_manipulator, m_candle1));
 
         // Build an auto chooser. This will use Commands.none() as the default option.

@@ -3,49 +3,56 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.442418032786885,
-        "y": 5.217776639344262
+        "x": 5.3208059210526315,
+        "y": 5.410526315789473
       },
       "prevControl": null,
       "nextControl": {
-        "x": 4.723155737704918,
-        "y": 5.625358606557377
+        "x": 5.0610197368421055,
+        "y": 5.62220394736842
       },
       "isLocked": false,
-      "linkedName": "L2C1_END"
+      "linkedName": "END-L2C1"
     },
     {
       "anchor": {
-        "x": 4.219672131147541,
-        "y": 5.961014344262295
+        "x": 4.916694078947368,
+        "y": 5.6606907894736835
       },
       "prevControl": {
-        "x": 5.094774590163935,
-        "y": 5.577407786885245
+        "x": 5.320805921052632,
+        "y": 5.410526315789472
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": null
+      "linkedName": "End-L2C2"
     }
   ],
   "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
-  "eventMarkers": [],
+  "eventMarkers": [
+    {
+      "name": "AutoScoreCoral",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": null
+    }
+  ],
   "globalConstraints": {
-    "maxVelocity": 2.0,
-    "maxAcceleration": 2.0,
+    "maxVelocity": 1.0,
+    "maxAcceleration": 1.0,
     "maxAngularVelocity": 180.0,
     "maxAngularAcceleration": 360.0,
     "nominalVoltage": 12.0,
     "unlimited": false
   },
   "goalEndState": {
-    "velocity": 0,
+    "velocity": 1.0,
     "rotation": -120.69972255081441
   },
   "reversed": false,
-  "folder": "Left 2 Coral",
+  "folder": "Left 3 Coral",
   "idealStartingState": {
     "velocity": 0,
     "rotation": -120.0685828218625

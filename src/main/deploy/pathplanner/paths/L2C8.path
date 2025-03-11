@@ -1,0 +1,61 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.6562499999999996,
+        "y": 5.477878289473683
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 4.094352112260063,
+        "y": 5.680751439388019
+      },
+      "isLocked": false,
+      "linkedName": "End-L2C7"
+    },
+    {
+      "anchor": {
+        "x": 4.021875,
+        "y": 5.641447368421052
+      },
+      "prevControl": {
+        "x": 3.460818312690991,
+        "y": 5.442718139738245
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "End-L2C8"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "AutoScoreCoral",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": null
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 1.0,
+    "maxAcceleration": 1.0,
+    "maxAngularVelocity": 180.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -61.476881393687954
+  },
+  "reversed": false,
+  "folder": "Left 3 Coral",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -60.52411099675415
+  },
+  "useDefaultConstraints": false
+}
