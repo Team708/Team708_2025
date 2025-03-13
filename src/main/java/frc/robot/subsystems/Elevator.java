@@ -77,6 +77,8 @@ public class Elevator extends SubsystemBase {
     }
     SmartDashboard.putNumber("Elevator Encoder: ", m_leaderEncoder.getPosition());
     SmartDashboard.putBoolean("Elevator bottom limit reached: ", m_bottomLimit.isPressed());
+    SmartDashboard.putNumber("Elevator Applied Output", m_leader.getAppliedOutput());
+    SmartDashboard.putBoolean("Elevator in motion", isInMotion());
   }
 
   // Move to position using close loop pid controller

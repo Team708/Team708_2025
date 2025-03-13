@@ -22,6 +22,8 @@ import frc.robot.commands.manual.ManualClimberExtend;
 import frc.robot.commands.manual.ManualClimberRetract;
 import frc.robot.commands.manual.ManualGamePieceBackward;
 import frc.robot.commands.manual.ManualGamePieceFoward;
+import frc.robot.commands.manual.ManualMoveElevator;
+import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.*;
 import frc.robot.subsystems.drive.Drivetrain;
 import edu.wpi.first.wpilibj.XboxController;
@@ -111,11 +113,11 @@ public class OI {
         // new JoystickButton(m_driverController, Button.kX.value).onTrue(new ScoreCoral(elevator,manipulator, CANdleSystem1));
         
         new JoystickButton(m_driverController, Button.kX.value).onTrue(new ConditionalCommand(
-                                                                                        new ScoreCoral(elevator,manipulator, CANdleSystem1).withTimeout(10), 
+                                                                                        new ScoreCoral(elevator,manipulator).withTimeout(10), 
                                                                                         new OuttakeAlgae(manipulator).withTimeout(2.0), 
                                                                                         ()->manipulator.isCoralMode() ));
         new JoystickButton(m_driverController, Button.kB.value).onTrue(new ConditionalCommand(
-                                                                                        new IntakeCoral(manipulator, CANdleSystem1),
+                                                                                        new IntakeCoral(manipulator),
                                                                                         new IntakeAlgae(manipulator),
                                                                                         ()->manipulator.isCoralMode() ));
 
@@ -142,15 +144,19 @@ public class OI {
         new JoystickButton(m_operatorController, Button.kBack.value).onTrue(new PivotToPosition(manipulator, 0));
 
         // Test controller
-        new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualChuteExtend(chute));
-        new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualChuteRetract(chute));
-        new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualClimberExtend(climber));
-        new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualClimberRetract(climber));
+        // new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualChuteExtend(chute));
+        // new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualChuteRetract(chute));
+        // new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualClimberExtend(climber));
+        // new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualClimberRetract(climber));
+        new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualMoveElevator(elevator, 0.5));
+        new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualMoveElevator(elevator, -0.5));
+        new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualPivot(manipulator, 0.25));
+        new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualPivot(manipulator, -0.25));
+
         new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(new ManualGamePieceFoward(manipulator));
         new JoystickButton(m_testController, Button.kRightBumper.value).whileTrue(new ManualGamePieceBackward(manipulator));
         new JoystickButton(m_testController, Button.kLeftStick.value).onTrue(new ClimbWithoutPrep(climber));
         new JoystickButton(m_testController, Button.kRightStick.value).onTrue(new DriveWithoutTurning(drivetrain, .2, 45.0, 2));  
-                                            
         new JoystickButton(m_testController, Button.kBack.value).onTrue(new SetInitConfig(climber, chute, elevator, manipulator));                                      
                                           
     }

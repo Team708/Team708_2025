@@ -37,7 +37,7 @@ public class ScoreBarge1 extends SequentialCommandGroup{
 
             new DriveWithoutTurning(m_drivetrain, .2, -20.0, .50).withTimeout(.4),
 
-            new IntakeCoral(m_manipulator, m_leds),
+            new IntakeCoral(m_manipulator),
 
             new ParallelCommandGroup(
                 new DriveWithoutTurning(m_drivetrain, .4, 140.0, 3.0),

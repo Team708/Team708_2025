@@ -13,10 +13,6 @@ import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.CANdleSystem;
 import frc.robot.Constants.ElevatorConstants;
-import frc.robot.commands.autos.ScoreBarge1;
-import frc.robot.commands.autos.ScoreBarge1_NEW;
-import frc.robot.commands.autos.ScoreCenter1;
-import frc.robot.commands.autos.ScoreCenterLeft;
 import frc.robot.commands.drive.DriveWithController;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.group.AutoScoreCoral;
@@ -82,7 +78,7 @@ public class RobotContainer {
         NamedCommands.registerCommand("MoveToLevel2", new MoveToLevel(m_elevator, m_manipulator, 2));
         NamedCommands.registerCommand("MoveToLevel3", new MoveToLevel(m_elevator, m_manipulator, 3));
         NamedCommands.registerCommand("MoveToLevel4", new MoveToLevel(m_elevator, m_manipulator, 4));
-        NamedCommands.registerCommand("IntakeCoral", new IntakeCoral(m_manipulator, m_candle1));
+        NamedCommands.registerCommand("IntakeCoral", new IntakeCoral(m_manipulator));
         NamedCommands.registerCommand("AutoScoreCoral", new AutoScoreCoral(m_elevator, m_manipulator, m_candle1));
 
         // Build an auto chooser. This will use Commands.none() as the default option.
@@ -141,6 +137,6 @@ public class RobotContainer {
                                                   !m_elevator.isInMotion());
                                                   //m_elevator.endCheck(ElevatorConstants.kHeightMapCoral.get(m_elevator.getLevel())));
                                                   // m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));
-        coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator, m_candle1));
+        coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
     }
 }
