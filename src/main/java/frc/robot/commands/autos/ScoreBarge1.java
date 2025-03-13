@@ -12,13 +12,12 @@ import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.manipulator.AutoOuttakeCoral;
 import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.commands.manipulator.PivotCoral;
-import frc.robot.subsystems.CANdleSystem;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.drive.Drivetrain;
 
 public class ScoreBarge1 extends SequentialCommandGroup{
-    public ScoreBarge1(Drivetrain m_drivetrain, Elevator m_elevator, Manipulator m_manipulator, CANdleSystem m_leds) {
+    public ScoreBarge1(Drivetrain m_drivetrain, Elevator m_elevator, Manipulator m_manipulator) {
         addCommands(
             new TurnToDegrees(m_drivetrain, .25, 50),
 
@@ -29,7 +28,7 @@ public class ScoreBarge1 extends SequentialCommandGroup{
             new DriveWithoutTurning(m_drivetrain, .15, 60.0, .5).withTimeout(1.0),
 
             new ParallelCommandGroup(
-                new AutoScoreCoral(m_elevator, m_manipulator, m_leds),
+                new AutoScoreCoral(m_elevator, m_manipulator),
                 new DriveWithoutTurning(m_drivetrain, .07, -40.0, .6)),
 
             new DriveWithoutTurning(m_drivetrain, .5, -25.0, 3.0),
@@ -46,7 +45,7 @@ public class ScoreBarge1 extends SequentialCommandGroup{
             // new DriveWithoutTurning(m_drivetrain, .2, 50.0, .5).withTimeout(1.0),
 
             new ParallelCommandGroup(
-                new AutoScoreCoral(m_elevator, m_manipulator, m_leds),
+                new AutoScoreCoral(m_elevator, m_manipulator),
                 new DriveWithoutTurning(m_drivetrain, .07, -145.0, 1.0)),
 
             new DriveWithoutTurning(m_drivetrain, .6, -20.0, 2.8)

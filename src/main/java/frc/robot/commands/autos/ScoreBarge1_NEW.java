@@ -13,13 +13,12 @@ import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.manipulator.AutoOuttakeCoral;
 import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.commands.manipulator.PivotCoral;
-import frc.robot.subsystems.CANdleSystem;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.drive.Drivetrain;
 
 public class ScoreBarge1_NEW extends SequentialCommandGroup{
-    public ScoreBarge1_NEW(Drivetrain m_drivetrain, Elevator m_elevator, Manipulator m_manipulator, CANdleSystem m_leds) {
+    public ScoreBarge1_NEW(Drivetrain m_drivetrain, Elevator m_elevator, Manipulator m_manipulator) {
         addCommands(
 
             new ParallelCommandGroup(
@@ -27,7 +26,7 @@ public class ScoreBarge1_NEW extends SequentialCommandGroup{
                 new MoveToLevel(m_elevator, m_manipulator, 4)),
             new DriveToDistance(m_drivetrain, 0.2, 0, 0.06, .2, 5).withTimeout(.3),
             new ParallelCommandGroup(
-                new AutoScoreCoral(m_elevator, m_manipulator, m_leds),
+                new AutoScoreCoral(m_elevator, m_manipulator),
                 new DriveToDistance(m_drivetrain, .07, -80.0, .6)),
 
             new DriveToDistance(m_drivetrain, .5, -90.0, 1, .25,90)

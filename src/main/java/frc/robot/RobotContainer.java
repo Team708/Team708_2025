@@ -23,6 +23,7 @@ import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.subsystems.Chute;
 import frc.robot.subsystems.Climber;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.ProxyCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
 
@@ -72,14 +73,14 @@ public class RobotContainer {
         // m_candle1.setDefaultCommand(new ledFunctions(m_candle1, m_candle2, m_manipulator, m_climber));
 
         // Named commands
-        NamedCommands.registerCommand("SetGyroAngle", new SetGyroAngle(m_drivetrain, 180));
+        //NamedCommands.registerCommand("SetGyroAngle", new SetGyroAngle(m_drivetrain, 180));
         NamedCommands.registerCommand("MoveToLevel0", new MoveToLevel(m_elevator, m_manipulator, 0));
         NamedCommands.registerCommand("MoveToLevel1", new MoveToLevel(m_elevator, m_manipulator, 1));
         NamedCommands.registerCommand("MoveToLevel2", new MoveToLevel(m_elevator, m_manipulator, 2));
         NamedCommands.registerCommand("MoveToLevel3", new MoveToLevel(m_elevator, m_manipulator, 3));
         NamedCommands.registerCommand("MoveToLevel4", new MoveToLevel(m_elevator, m_manipulator, 4));
         NamedCommands.registerCommand("IntakeCoral", new IntakeCoral(m_manipulator));
-        NamedCommands.registerCommand("AutoScoreCoral", new AutoScoreCoral(m_elevator, m_manipulator, m_candle1));
+        NamedCommands.registerCommand("AutoScoreCoral", new AutoScoreCoral(m_elevator, m_manipulator));
 
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
@@ -137,6 +138,6 @@ public class RobotContainer {
                                                   !m_elevator.isInMotion());
                                                   //m_elevator.endCheck(ElevatorConstants.kHeightMapCoral.get(m_elevator.getLevel())));
                                                   // m_elevator.getCurrentPosition() > ElevatorConstants.kHeightMapCoral.get(1));
-        coralTrigger.onTrue(new ScoreCoral(m_elevator, m_manipulator));
+        coralTrigger.onTrue(new ProxyCommand(new ScoreCoral(m_elevator, m_manipulator)));
     }
 }

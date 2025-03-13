@@ -10,11 +10,10 @@ import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 
 public class AutoScoreCoral extends SequentialCommandGroup {
-    public AutoScoreCoral(Elevator elevator, Manipulator manipulator, CANdleSystem leds) {
-        addCommands(new AutoOuttakeCoral(manipulator, leds),
+    public AutoScoreCoral(Elevator elevator, Manipulator manipulator) {
+        addCommands(new AutoOuttakeCoral(manipulator),
                     new PivotCoral(manipulator, ManipulatorConstants.kCoral),
                     new MoveToLevel(elevator, manipulator, 0)
-                    // new SetTargetLEDs(leds,255,0,0)
                     );
     }
 }
