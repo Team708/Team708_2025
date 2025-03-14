@@ -17,7 +17,8 @@ public class SetInitConfig extends SequentialCommandGroup {
             new MoveToLevel(elevator, manipulator, 0),
             new PivotToPosition(manipulator, ManipulatorConstants.kCoralClimb),
             new ChuteExtend(chute),
-            new ClimberZeroPosition(climber));
-            new PivotToPosition(manipulator, 0);
+            new ClimberZeroPosition(climber),
+            new PivotToPosition(manipulator, 0)
+        );
     }
 }

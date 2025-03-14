@@ -2,10 +2,8 @@ package frc.robot.commands.group;
 
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
 import frc.robot.Constants.ManipulatorConstants;
-import frc.robot.commands.leds.SetTargetLEDs;
 import frc.robot.commands.manipulator.AutoOuttakeCoral;
 import frc.robot.commands.manipulator.PivotCoral;
-import frc.robot.subsystems.CANdleSystem;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 
