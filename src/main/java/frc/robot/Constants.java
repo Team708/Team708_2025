@@ -374,6 +374,13 @@ public final class Constants {
     public static double kClimberD = 0;
     public static double kClimberMinOutput = -1;
     public static double kClimberMaxOutput = 1;
+
+    // Servo channel
+    public static int kServoChannel;
+
+    // Servo Positions
+    public static double kServoReleasePosition = 0;
+    public static double kServoBrakePosition = 1;
   }
 
   public static final class OIConstants {

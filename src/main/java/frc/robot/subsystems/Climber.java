@@ -13,6 +13,7 @@ import com.revrobotics.spark.config.SparkFlexConfig;
 
 import frc.robot.Constants.ClimberConstants;
 import edu.wpi.first.wpilibj.DigitalInput;
+import edu.wpi.first.wpilibj.Servo;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
@@ -26,6 +27,7 @@ public class Climber extends SubsystemBase {
     private final DigitalInput m_cageLimitSwitch1;
     private final DigitalInput m_cageLimitSwitch2;
     private final SparkClosedLoopController m_climberClosedLoopController;
+    private final Servo m_brakeServo;
 
     public Climber() {
         // Creates motor and config
@@ -66,6 +68,9 @@ public class Climber extends SubsystemBase {
 
         // Writes config
         m_climberSparkFlex.configure(m_climberConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+
+        // Initialize servo
+        m_brakeServo = new Servo(ClimberConstants.kServoChannel);
     }
 
     public void periodic() {
@@ -80,11 +85,13 @@ public class Climber extends SubsystemBase {
         SmartDashboard.putBoolean("Is Engaged: ", isEngaged());
 
         if (isRetracted()) {
+            servoBrake();
             m_climberEncoder.setPosition(0);
         }
     }
 
     public void extend() {
+        servoRelease();
         m_climberClosedLoopController.setReference(ClimberConstants.kClimberExtended, ControlType.kPosition);
     }
 
@@ -93,11 +100,20 @@ public class Climber extends SubsystemBase {
     }
 
     public void retractSlowly() {
+        servoRelease();
         m_climberSparkFlex.set(ClimberConstants.kRetractSlowlySpeed);
     }
 
     public void stopMotor() {
         m_climberSparkFlex.stopMotor();
+    }
+
+    public void servoBrake(){
+        m_brakeServo.set(ClimberConstants.kServoBrakePosition);
+    }
+
+    public void servoRelease(){
+        m_brakeServo.set(ClimberConstants.kServoReleasePosition);
     }
 
     public boolean isExtended() {
