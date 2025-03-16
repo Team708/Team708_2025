@@ -71,6 +71,7 @@ public class Climber extends SubsystemBase {
 
         // Initialize servo
         m_brakeServo = new Servo(ClimberConstants.kServoChannel);
+        servoRelease();
     }
 
     public void periodic() {
@@ -109,10 +110,12 @@ public class Climber extends SubsystemBase {
     }
 
     public void servoBrake(){
+        System.out.println("servoBrake");
         m_brakeServo.set(ClimberConstants.kServoBrakePosition);
     }
 
     public void servoRelease(){
+        System.out.println("Servo release");
         m_brakeServo.set(ClimberConstants.kServoReleasePosition);
     }
 
