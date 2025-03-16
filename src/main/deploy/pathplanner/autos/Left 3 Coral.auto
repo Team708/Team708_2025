@@ -24,19 +24,19 @@
           }
         },
         {
-          "type": "parallel",
+          "type": "deadline",
           "data": {
             "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "LC2"
-                }
-              },
               {
                 "type": "named",
                 "data": {
                   "name": "AutoScoreCoral"
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "LC2"
                 }
               }
             ]
@@ -76,27 +76,39 @@
                 "data": {
                   "pathName": "LC4"
                 }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToLevel4"
+                }
               }
             ]
           }
         },
         {
-          "type": "parallel",
+          "type": "deadline",
           "data": {
             "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "LC5"
-                }
-              },
               {
                 "type": "named",
                 "data": {
                   "name": "AutoScoreCoral"
                 }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "LC5"
+                }
               }
             ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "MoveToLevel0"
           }
         },
         {
@@ -119,15 +131,47 @@
           }
         },
         {
-          "type": "path",
+          "type": "parallel",
           "data": {
-            "pathName": "LC7"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "LC7"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToLevel4"
+                }
+              }
+            ]
           }
         },
         {
-          "type": "path",
+          "type": "race",
           "data": {
-            "pathName": "LC8"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "LC8"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "AutoScoreCoral"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "MoveToLevel0"
           }
         },
         {

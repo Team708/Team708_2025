@@ -162,8 +162,8 @@ public final class Constants {
       kHeightMapCoral.put(3, 20.8);
       kHeightMapCoral.put(4, 37.3);
       kHeightMapCoral.put(5, 12.2);
-      kHeightMapAlgae.put(0, 3.8);  //6.5);
-      kHeightMapAlgae.put(1, 3.8);
+      kHeightMapAlgae.put(0, 3.4);  //6.5);
+      kHeightMapAlgae.put(1, 3.4);
       kHeightMapAlgae.put(2, 14.8);
       kHeightMapAlgae.put(3, 26.0);
       kHeightMapAlgae.put(4, 37.9);
@@ -220,7 +220,8 @@ public final class Constants {
     public static double kPivotD = 0;
     public static double kPivotMinOutput = -.3;
     public static double kPivotMaxOutput = .3;
-    public static double kGamePieceP = 0.01;
+
+    public static double kGamePieceP = 2;
     public static double kGamePieceI = 0;
     public static double kGamePieceD = 0;
     public static double kGamePieceMinOutput = -1;

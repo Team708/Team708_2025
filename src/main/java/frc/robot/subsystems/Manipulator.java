@@ -27,6 +27,7 @@ public class Manipulator extends SubsystemBase {
     // Encoder
     // private final AbsoluteEncoder m_pivotEncoder;
     private final RelativeEncoder m_pivotEncoder;
+    private final RelativeEncoder m_gamePieceEncoder;
 
     // Sensors
     private final DigitalInput m_coralSensor;
@@ -37,6 +38,7 @@ public class Manipulator extends SubsystemBase {
 
     // Closed loop controller
     private final SparkClosedLoopController m_pivotClosedLoopController;
+    private final SparkClosedLoopController m_gamePieceClosedLoopController;
 
     // Mode
     public static boolean m_isCoralMode;
@@ -58,6 +60,7 @@ public class Manipulator extends SubsystemBase {
 
         // Creates encoder
         m_pivotEncoder = m_pivotSparkFlex.getEncoder();
+        m_gamePieceEncoder = m_gamePieceSparkFlex.getEncoder();
 
         // Creates sensors to detect game pieces
         m_coralSensor = new DigitalInput(ManipulatorConstants.kCoralSensorChannel);
@@ -66,7 +69,7 @@ public class Manipulator extends SubsystemBase {
 
         // Creates ClosedLoop Controller
         m_pivotClosedLoopController = m_pivotSparkFlex.getClosedLoopController();
-        //m_gamePieceClosedLoopController = m_gamePieceSparkFlex.getClosedLoopController();
+        m_gamePieceClosedLoopController = m_gamePieceSparkFlex.getClosedLoopController();
 
         // Determines motor direction
         m_pivotConfig.inverted(ManipulatorConstants.kPivotSparkFlexInverted);
@@ -121,6 +124,9 @@ public class Manipulator extends SubsystemBase {
         SmartDashboard.putBoolean("Pivot Forward Limt: ", m_pivotSparkFlex.getForwardLimitSwitch().isPressed());
         SmartDashboard.putBoolean("Pivot Reverse Limt: ", m_pivotSparkFlex.getReverseLimitSwitch().isPressed());
         SmartDashboard.putBoolean("iscoralmode call", isCoralMode());
+
+        SmartDashboard.putNumber("Intake Encoder", m_gamePieceEncoder.getPosition());
+        SmartDashboard.putNumber("Intake Applied Output", m_gamePieceSparkFlex.getAppliedOutput());
     }
 
     public void pivotToPosition(double desiredAngle) {
@@ -136,12 +142,21 @@ public class Manipulator extends SubsystemBase {
      */
     public void runGamePieceMotor(double velocity) {
         // Tells closed loop the desired angle and control type
+        m_gamePieceClosedLoopController.setReference(0.0, ControlType.kDutyCycle);
         m_gamePieceSparkFlex.set(velocity);
     }
 
     // Gets current position of pivot encoder
     public double getPivotPosition() {
         return m_pivotEncoder.getPosition();
+    }
+
+    public double getGamePiecePosition() {
+        return m_gamePieceEncoder.getPosition();
+    }
+
+    public void holdGamePiece() {
+        m_gamePieceClosedLoopController.setReference(m_gamePieceEncoder.getPosition(), ControlType.kPosition);
     }
 
     public void stopGamePiece() {

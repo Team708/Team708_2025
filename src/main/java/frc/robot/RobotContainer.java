@@ -43,7 +43,7 @@ public class RobotContainer {
     // The robot's subsystems
     private final Drivetrain m_drivetrain = new Drivetrain(); // Ask if this should be in the constructor or not.
     private final Elevator m_elevator = new Elevator();
-    private final Manipulator m_manipulator = new Manipulator();
+    public final Manipulator m_manipulator = new Manipulator();
     private final Chute m_chute = new Chute();
     private final Climber m_climber = new Climber();
     final CANdleSystem m_candle1 = new CANdleSystem(7);

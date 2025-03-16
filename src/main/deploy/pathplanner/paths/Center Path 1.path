@@ -16,15 +16,15 @@
     },
     {
       "anchor": {
-        "x": 6.2348684210526315,
-        "y": 4.0
+        "x": 5.686430921052631,
+        "y": 3.9865131578947364
       },
       "prevControl": {
-        "x": 6.4848684210526315,
-        "y": 4.0
+        "x": 5.936430921052631,
+        "y": 3.9865131578947364
       },
       "nextControl": null,
-      "isLocked": true,
+      "isLocked": false,
       "linkedName": "End-CP1"
     }
   ],
@@ -34,9 +34,21 @@
   "eventMarkers": [
     {
       "name": "MoveToLevel4",
-      "waypointRelativePos": 0.10233393177737962,
+      "waypointRelativePos": 0.04488330341113107,
       "endWaypointRelativePos": null,
-      "command": null
+      "command": {
+        "type": "sequential",
+        "data": {
+          "commands": [
+            {
+              "type": "named",
+              "data": {
+                "name": "MoveToLevel4"
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "globalConstraints": {
