@@ -3,45 +3,43 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 4.916694078947368,
-        "y": 5.6606907894736835
+        "x": 4.887828947368421,
+        "y": 5.381661184210526
       },
       "prevControl": null,
       "nextControl": {
-        "x": 4.28163471889454,
-        "y": 6.1318397189719285
+        "x": 4.67303994432471,
+        "y": 5.5119466805204995
       },
       "isLocked": false,
       "linkedName": "End-L2C2"
     },
     {
       "anchor": {
-        "x": 1.6741776315789472,
-        "y": 7.267516447368421
+        "x": 1.4721217105263156,
+        "y": 7.527302631578947
       },
       "prevControl": {
-        "x": 2.5347201131150587,
-        "y": 6.853934278663995
+        "x": 2.2410527131947227,
+        "y": 7.077430692348728
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": "End-L2C3"
     }
   ],
-  "rotationTargets": [],
-  "constraintZones": [],
-  "pointTowardsZones": [],
-  "eventMarkers": [
+  "rotationTargets": [
     {
-      "name": "MoveToLevel0",
-      "waypointRelativePos": 0,
-      "endWaypointRelativePos": null,
-      "command": null
+      "waypointRelativePos": 0.3459119496855346,
+      "rotationDegrees": -125.34182623511033
     }
   ],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 14.0,
-    "maxAcceleration": 2.0,
+    "maxVelocity": 16.0,
+    "maxAcceleration": 4.0,
     "maxAngularVelocity": 180.0,
     "maxAngularAcceleration": 360.0,
     "nominalVoltage": 12.0,
@@ -57,5 +55,5 @@
     "velocity": 1.0,
     "rotation": -120.69972255081441
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

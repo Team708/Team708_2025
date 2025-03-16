@@ -3,32 +3,37 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 4.021875,
-        "y": 5.641447368421052
+        "x": 4.387499999999999,
+        "y": 5.497121710526316
       },
       "prevControl": null,
       "nextControl": {
-        "x": 4.062482554905318,
-        "y": 5.987444576506254
+        "x": 4.260317671968338,
+        "y": 5.7123533425798945
       },
       "isLocked": false,
       "linkedName": "End-L2C8"
     },
     {
       "anchor": {
-        "x": 4.041118421052631,
-        "y": 5.843503289473683
+        "x": 3.9449013157894735,
+        "y": 6.1802631578947365
       },
       "prevControl": {
-        "x": 4.038926330830208,
-        "y": 5.593512900177501
+        "x": 3.94270922556705,
+        "y": 5.930272768598554
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": null
     }
   ],
-  "rotationTargets": [],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.40566037735849053,
+      "rotationDegrees": -56.56247660639247
+    }
+  ],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],

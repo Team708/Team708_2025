@@ -5,15 +5,47 @@
     "data": {
       "commands": [
         {
-          "type": "path",
+          "type": "parallel",
           "data": {
-            "pathName": "LC1"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "LC1"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToLevel4"
+                }
+              }
+            ]
           }
         },
         {
-          "type": "path",
+          "type": "parallel",
           "data": {
-            "pathName": "LC2"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "LC2"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "AutoScoreCoral"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "MoveToLevel0"
           }
         },
         {
@@ -36,15 +68,35 @@
           }
         },
         {
-          "type": "path",
+          "type": "parallel",
           "data": {
-            "pathName": "LC4"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "LC4"
+                }
+              }
+            ]
           }
         },
         {
-          "type": "path",
+          "type": "parallel",
           "data": {
-            "pathName": "LC5"
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "LC5"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "AutoScoreCoral"
+                }
+              }
+            ]
           }
         },
         {

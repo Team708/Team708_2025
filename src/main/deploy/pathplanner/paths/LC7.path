@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 1.6741776315789472,
-        "y": 7.267516447368421
+        "x": 1.4721217105263156,
+        "y": 7.527302631578947
       },
       "prevControl": null,
       "nextControl": {
-        "x": 2.462688879114347,
-        "y": 6.527601426991572
+        "x": 2.260632958061715,
+        "y": 6.787387611202098
       },
       "isLocked": false,
       "linkedName": "End-L2C3"
     },
     {
       "anchor": {
-        "x": 3.6562499999999996,
-        "y": 5.477878289473683
+        "x": 3.8390624999999994,
+        "y": 5.246957236842105
       },
       "prevControl": {
-        "x": 2.8987473909704407,
-        "y": 6.174818236741969
+        "x": 3.0815598909704405,
+        "y": 5.943897184110392
       },
       "nextControl": null,
       "isLocked": false,
@@ -40,8 +40,8 @@
     }
   ],
   "globalConstraints": {
-    "maxVelocity": 14.0,
-    "maxAcceleration": 2.0,
+    "maxVelocity": 16.0,
+    "maxAcceleration": 4.0,
     "maxAngularVelocity": 180.0,
     "maxAngularAcceleration": 360.0,
     "nominalVoltage": 12.0,
@@ -57,5 +57,5 @@
     "velocity": 0,
     "rotation": -54.21102654081669
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }
