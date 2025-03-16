@@ -24,8 +24,8 @@
         "y": 4.1403536316163
       },
       "nextControl": null,
-      "isLocked": false,
-      "linkedName": null
+      "isLocked": true,
+      "linkedName": "End-CPL2"
     }
   ],
   "rotationTargets": [],

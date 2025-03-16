@@ -24,8 +24,8 @@
         "y": 4.0271780125829455
       },
       "nextControl": null,
-      "isLocked": false,
-      "linkedName": null
+      "isLocked": true,
+      "linkedName": "End-CPR2"
     }
   ],
   "rotationTargets": [],
