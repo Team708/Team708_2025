@@ -228,7 +228,7 @@ public final class Constants {
 
     // Current limit
     public static int kPivotMotorStallLimit = 60; //60;
-    public static int kGamePieceMotorStallLimit = 60; //60;
+    public static int kGamePieceMotorStallLimit = 100; //60;
 
     // Idle mode
     public static IdleMode kPivotMotorIdleMode = IdleMode.kBrake;
@@ -250,7 +250,7 @@ public final class Constants {
     public static double kCoralSpeedIn = 0.1; //.5
     public static double kCoralSpeedOut = 0.2;
 
-    public static double kAlgaeIntakeSpeed = -0.8;
+    public static double kAlgaeIntakeSpeed = -0.5;
     public static double kAlgaeOuttakeSpeed = 1.0;
 
     public static double kGamePieceManualSpeed = 0.8;

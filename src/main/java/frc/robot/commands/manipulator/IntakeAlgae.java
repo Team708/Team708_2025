@@ -24,7 +24,7 @@ public class IntakeAlgae extends Command {
 
     @Override
     public boolean isFinished() {
-        return m_manipulator.hasAlgae();
+        return false;
     }
 
     @Override
