@@ -366,7 +366,7 @@ public final class Constants {
     public static int kCageLimitSwitch2 = 3;
 
     // Climber encoder fully extended
-    public static double kClimberExtended = -162.0;
+    public static double kClimberExtended = -175.0;
     public static double kClimberExtendedDeadband = 5;
 
     // PID constants

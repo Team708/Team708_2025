@@ -28,6 +28,7 @@ public class Climber extends SubsystemBase {
     private final DigitalInput m_cageLimitSwitch2;
     private final SparkClosedLoopController m_climberClosedLoopController;
     private final Servo m_brakeServo;
+    private boolean m_isClimbing;
 
     public Climber() {
         // Creates motor and config
@@ -72,6 +73,7 @@ public class Climber extends SubsystemBase {
         // Initialize servo
         m_brakeServo = new Servo(ClimberConstants.kServoChannel);
         servoRelease();
+        m_isClimbing = false;
     }
 
     public void periodic() {
@@ -86,13 +88,14 @@ public class Climber extends SubsystemBase {
         SmartDashboard.putBoolean("Is Engaged: ", isEngaged());
 
         if (isRetracted()) {
-            servoBrake();
             m_climberEncoder.setPosition(0);
+        }
+        if (m_isClimbing && m_climberEncoder.getPosition() > 5) {
+            servoBrake();
         }
     }
 
     public void extend() {
-        servoRelease();
         m_climberClosedLoopController.setReference(ClimberConstants.kClimberExtended, ControlType.kPosition);
     }
 
@@ -101,7 +104,6 @@ public class Climber extends SubsystemBase {
     }
 
     public void retractSlowly() {
-        servoRelease();
         m_climberSparkFlex.set(ClimberConstants.kRetractSlowlySpeed);
     }
 
@@ -133,5 +135,9 @@ public class Climber extends SubsystemBase {
 
     public boolean isEngaged() {
         return (!m_beamBreak1.get() && !m_beamBreak2.get() && !m_cageLimitSwitch1.get() && !m_cageLimitSwitch2.get());
+    }
+
+    public void setIsClimbing() {
+       m_isClimbing = true;
     }
 }
