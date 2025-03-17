@@ -358,7 +358,8 @@ public final class Constants {
     public static double kExtendSpeed = 0.7;  //.5
     public static double kRetractSpeed = 1;
     public static double kRetractSlowlySpeed = 0.5; //.1
-
+    public static double kClimberRetractedDeadband = 5.0;
+    
     // Sensor DIO ports
     public static int kBeamBreak1 = 7;
     public static int kBeamBreak2 = 9;

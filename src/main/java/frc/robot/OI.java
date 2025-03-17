@@ -142,6 +142,7 @@ public class OI {
         new JoystickButton(m_operatorController, Button.kLeftBumper.value).onTrue(new MoveToLevel(elevator, manipulator, 3));
         new JoystickButton(m_operatorController, Button.kRightStick.value).onTrue(new MoveToLevel(elevator, manipulator, 4));
         new JoystickButton(m_operatorController, Button.kBack.value).onTrue(new PivotToPosition(manipulator, 0));
+        new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new SetInitConfig(climber, chute, elevator, manipulator));                                      
 
         // Test controller
         // new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualChuteExtend(chute));
@@ -149,17 +150,20 @@ public class OI {
         // new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualChuteRetract(chute));
         // new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualClimberExtend(climber));
         // new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualClimberRetract(climber));
-        new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualMoveElevator(elevator, 0.5));
-        new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualMoveElevator(elevator, -0.5));
-        new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualPivot(manipulator, 0.25));
-        new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualPivot(manipulator, -0.25));
-        new JoystickButton(m_testController, Button.kLeftBumper.value).onTrue(new InstantCommand(()->climber.servoRelease()));
-        new JoystickButton(m_testController, Button.kRightBumper.value).onTrue(new InstantCommand(()->climber.servoBrake()));
+
+        // new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualMoveElevator(elevator, 0.5));
+        // new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualMoveElevator(elevator, -0.5));
+        // new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualPivot(manipulator, 0.25));
+        // new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualPivot(manipulator, -0.25));
+        // new JoystickButton(m_testController, Button.kLeftBumper.value).onTrue(new InstantCommand(()->climber.servoRelease()));
+        // new JoystickButton(m_testController, Button.kRightBumper.value).onTrue(new InstantCommand(()->climber.servoBrake()));
+
         //new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(new ManualGamePieceFoward(manipulator));
         //new JoystickButton(m_testController, Button.kRightBumper.value).whileTrue(new ManualGamePieceBackward(manipulator));
-        new JoystickButton(m_testController, Button.kLeftStick.value).onTrue(new ClimbWithoutPrep(climber));
-        new JoystickButton(m_testController, Button.kRightStick.value).onTrue(new DriveWithoutTurning(drivetrain, .2, 45.0, 2));  
-        new JoystickButton(m_testController, Button.kBack.value).onTrue(new SetInitConfig(climber, chute, elevator, manipulator));                                      
+
+        // new JoystickButton(m_testController, Button.kLeftStick.value).onTrue(new ClimbWithoutPrep(climber));
+        // new JoystickButton(m_testController, Button.kRightStick.value).onTrue(new DriveWithoutTurning(drivetrain, .2, 45.0, 2));  
+        // new JoystickButton(m_testController, Button.kBack.value).onTrue(new SetInitConfig(climber, chute, elevator, manipulator));                                      
                                           
     }
 }
