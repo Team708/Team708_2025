@@ -13,11 +13,14 @@ import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
 import frc.robot.subsystems.CANdleSystem;
 import frc.robot.Constants.ElevatorConstants;
+import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.commands.drive.DriveWithController;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.group.AutoScoreCoral;
 import frc.robot.commands.group.MoveToLevel;
+import frc.robot.commands.group.PivotSafely;
 import frc.robot.commands.group.ScoreCoral;
+import frc.robot.commands.manipulator.IntakeAlgae;
 // import frc.robot.commands.ledSubsystem.ledFunctions;
 import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.subsystems.Chute;
@@ -81,6 +84,11 @@ public class RobotContainer {
         NamedCommands.registerCommand("MoveToLevel4", new MoveToLevel(m_elevator, m_manipulator, 4));
         NamedCommands.registerCommand("IntakeCoral", new IntakeCoral(m_manipulator));
         NamedCommands.registerCommand("AutoScoreCoral", new AutoScoreCoral(m_elevator, m_manipulator));
+        NamedCommands.registerCommand("Set Coral Mode", new PivotSafely(m_elevator, m_manipulator, ManipulatorConstants.kCoral, 0));
+
+        NamedCommands.registerCommand("IntakeAlgae", new IntakeAlgae(m_manipulator));
+        NamedCommands.registerCommand("Set Algae Mode", new PivotSafely(m_elevator, m_manipulator, ManipulatorConstants.kAlgae, 2));
+
 
         // Build an auto chooser. This will use Commands.none() as the default option.
         autoChooser = AutoBuilder.buildAutoChooser();
