@@ -11,6 +11,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.robot.subsystems.Elevator;
 import frc.robot.subsystems.Manipulator;
+import frc.robot.subsystems.Vision;
 import frc.robot.subsystems.CANdleSystem;
 import frc.robot.Constants.ElevatorConstants;
 import frc.robot.Constants.ManipulatorConstants;
@@ -44,12 +45,14 @@ public class RobotContainer {
     private final OI m_oi = new OI();
 
     // The robot's subsystems
-    private final Drivetrain m_drivetrain = new Drivetrain(); // Ask if this should be in the constructor or not.
     private final Elevator m_elevator = new Elevator();
     public final Manipulator m_manipulator = new Manipulator();
     private final Chute m_chute = new Chute();
     private final Climber m_climber = new Climber();
     final CANdleSystem m_candle1 = new CANdleSystem(7);
+    private final Vision m_vision = new Vision();
+    private final Drivetrain m_drivetrain = new Drivetrain(m_vision); // Ask if this should be in the constructor or not.
+
 
     // Selector for different automonous modes
     private final SendableChooser<Command> autoChooser;
@@ -131,7 +134,8 @@ public class RobotContainer {
             m_chute,
             m_climber,
             m_candle1,
-            m_oi);
+            m_oi,
+            m_vision);
 
         //Trigger coralIntakeTrigger = new Trigger(() ->
              //                                           !m_manipulator.hasCoral() &&

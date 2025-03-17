@@ -7,6 +7,7 @@ import frc.robot.commands.drive.DriveWithoutTurning;
 import frc.robot.commands.drive.FieldCentric;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.drive.SlowDrive;
+import frc.robot.commands.drive.SnapToReef;
 import frc.robot.commands.group.Climb;
 import frc.robot.commands.group.ClimbWithoutPrep;
 import frc.robot.commands.group.MoveToLevel;
@@ -157,6 +158,7 @@ public class OI {
 
         new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualMoveElevator(elevator, 0.5));
         new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualMoveElevator(elevator, -0.5));
+
         new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualPivot(manipulator, 0.5));
         new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualPivot(manipulator, -0.5));
         new JoystickButton(m_testController, Button.kLeftBumper.value).onTrue(new InstantCommand(()->climber.servoRelease()));

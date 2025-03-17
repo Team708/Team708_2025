@@ -5,6 +5,8 @@
 package frc.robot;
 
 import java.util.HashMap;
+
+import com.pathplanner.lib.path.PathConstraints;
 import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
 // import com.revrobotics.Spark.SparkFlex.IdleMode;
 
@@ -369,6 +371,8 @@ public final class Constants {
     // Climber encoder fully extended
     public static double kClimberExtended = -175.0;
     public static double kClimberExtendedDeadband = 5;
+    public static double kClimberRetractedDeadband = -5;
+
 
     // PID constants
     public static double kClimberP = 0.15;
@@ -411,5 +415,22 @@ public final class Constants {
 
   public static final class fieldElementConstants {
     public static final double kBargeCenterX = 8.457;// measurements are in onenote, converted to meters
+  }
+
+  public static final class pathFindingConstants {
+    public static final Pose2d kReef1 = new Pose2d(3.1,3.86,Rotation2d.fromDegrees(0));
+    public static final Pose2d kReef2 = new Pose2d(3.1,4.2, Rotation2d.fromDegrees(0));
+    public static final Pose2d kReef3 = new Pose2d(3.6, 5.1, Rotation2d.fromDegrees(-60));
+    public static final Pose2d kReef4 = new Pose2d(3.9, 5.3, Rotation2d.fromDegrees(-60));
+    public static final Pose2d kReef5 = new Pose2d(5, 5.3, Rotation2d.fromDegrees(-120));
+    public static final Pose2d kReef6 = new Pose2d(5.3, 5.1, Rotation2d.fromDegrees(-120));
+    public static final Pose2d kReef7 = new Pose2d(5.8, 4.2, Rotation2d.fromDegrees(180));
+    public static final Pose2d kReef8 = new Pose2d(5.8, 3.86, Rotation2d.fromDegrees(180));
+    public static final Pose2d kReef9 = new Pose2d(5.3, 2.9, Rotation2d.fromDegrees(120));
+    public static final Pose2d kReef10 = new Pose2d(5, 2.7, Rotation2d.fromDegrees(120));
+    public static final Pose2d kReef11 = new Pose2d(3.9, 2.7, Rotation2d.fromDegrees(60));
+    public static final Pose2d kReef12 = new Pose2d(3.6, 2.9, Rotation2d.fromDegrees(60));
+
+    public static final PathConstraints constraints = new PathConstraints(4, 2.0, Math.toRadians(540), Math.toRadians(720));
   }
 }

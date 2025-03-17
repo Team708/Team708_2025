@@ -24,10 +24,13 @@ import edu.wpi.first.networktables.NetworkTableEntry;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StructArrayPublisher;
 import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Constants;
 import frc.robot.Constants.DriveConstants;
+import frc.robot.subsystems.Vision;
+import frc.utils.LimelightHelpers;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class Drivetrain extends SubsystemBase {
@@ -77,7 +80,7 @@ public class Drivetrain extends SubsystemBase {
   // The gyro sensor
   private Pigeon2 m_gyro = new Pigeon2(DriveConstants.kGyroCanId);
 
-  // 
+  //
   private Field2d m_field = new Field2d();
 
   private boolean m_fieldRelative = true;
@@ -96,8 +99,11 @@ public class Drivetrain extends SubsystemBase {
   private final SlewRateLimiter m_slewY = new SlewRateLimiter(DriveConstants.kSlewY);
   private final SlewRateLimiter m_slewR = new SlewRateLimiter(DriveConstants.kSlewR);
 
+  // Vision
+  private final Vision m_vision;
+
   /** Creates a new DriveSubsystem. */
-  public Drivetrain() {
+  public Drivetrain(Vision vison) {
     m_gyro.reset();
     BaseStatusSignal.setUpdateFrequencyForAll(100, m_gyro.getYaw(), m_gyro.getGravityVectorZ());
     resetPose(getPose());
@@ -150,11 +156,13 @@ public class Drivetrain extends SubsystemBase {
       // Handle exception as needed
       e.printStackTrace();
     }
+    m_vision = vison;
   }
 
   @Override
   public void periodic() {
-    // SmartDashboard.putNumber("gyro angle", getAngle());
+
+    updatePoseWithVision();
     // Update the odometry in the periodic block
     m_poseEstimator.update(
         Rotation2d.fromDegrees(getAngle()),
@@ -207,6 +215,16 @@ public class Drivetrain extends SubsystemBase {
    */
   public void resetPose(Pose2d pose) {
     m_poseEstimator.resetPosition(m_gyro.getRotation2d(), getPositions(), pose);
+  }
+
+  public void updatePoseWithVision() {
+    if (m_vision.hasValidTarget()) {
+      Pose2d visionPose = m_vision.getEstimatedPose();
+      double timestamp = Timer.getFPGATimestamp() - (LimelightHelpers.getLatency_Capture("limelight") / 1000.0);
+
+      // Use pose estimator to update field position with vision data
+      m_poseEstimator.addVisionMeasurement(visionPose, timestamp);
+    }
   }
 
   /**
@@ -263,7 +281,8 @@ public class Drivetrain extends SubsystemBase {
   }
 
   public void driveRobotRelative(ChassisSpeeds robotRelativeSpeeds) {
-    //ChassisSpeeds targetSpeeds = ChassisSpeeds.discretize(robotRelativeSpeeds, 0.02);
+    // ChassisSpeeds targetSpeeds = ChassisSpeeds.discretize(robotRelativeSpeeds,
+    // 0.02);
     SwerveModuleState[] targetStates = DriveConstants.kDriveKinematics.toSwerveModuleStates(robotRelativeSpeeds);
     setStates(targetStates);
   }
@@ -331,7 +350,7 @@ public class Drivetrain extends SubsystemBase {
    */
   public double getAngle() {
     return m_gyro.getYaw().getValueAsDouble(); // Direction was reversed compared to the normal settings for //
-                                                // ModuleState calcuations
+                                               // ModuleState calcuations
   }
 
   public void setSpeedFast() {
@@ -354,7 +373,7 @@ public class Drivetrain extends SubsystemBase {
 
   public double getRobotVelocityX() {
     ChassisSpeeds cs = getRobotRelativeSpeeds();
-    return cs.vxMetersPerSecond;//returns the forward/backward velocity of the robot (x direction)
+    return cs.vxMetersPerSecond;// returns the forward/backward velocity of the robot (x direction)
   }
 
   public double distanceToBargeCenter() {
@@ -365,11 +384,11 @@ public class Drivetrain extends SubsystemBase {
     m_gyro.setYaw(angle);
   }
 
-  public void setFieldRelative(boolean relative){
+  public void setFieldRelative(boolean relative) {
     m_fieldRelative = relative;
   }
 
-  public boolean getFieldRelative(){
+  public boolean getFieldRelative() {
     return m_fieldRelative;
-  }  
+  }
 }
