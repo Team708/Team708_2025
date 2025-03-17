@@ -17,6 +17,7 @@ public class ClimberRetract extends Command {
 
     public void execute() {
         if (m_climber.isEngaged()) {
+            m_climber.setIsClimbing();
             m_climber.retract();
         }
     }

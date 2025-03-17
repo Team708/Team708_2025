@@ -127,6 +127,7 @@ public class Manipulator extends SubsystemBase {
 
         SmartDashboard.putNumber("Intake Encoder", m_gamePieceEncoder.getPosition());
         SmartDashboard.putNumber("Intake Applied Output", m_gamePieceSparkFlex.getAppliedOutput());
+        SmartDashboard.putNumber("RPMs game peice motor", m_gamePieceEncoder.getVelocity());
     }
 
     public void pivotToPosition(double desiredAngle) {
@@ -143,6 +144,7 @@ public class Manipulator extends SubsystemBase {
     public void runGamePieceMotor(double velocity) {
         // Tells closed loop the desired angle and control type
         m_gamePieceClosedLoopController.setReference(0.0, ControlType.kDutyCycle);
+        //m_gamePieceClosedLoopController.setReference(540, ControlType.kVelocity);
         m_gamePieceSparkFlex.set(velocity);
     }
 
