@@ -162,7 +162,10 @@ public class Drivetrain extends SubsystemBase {
   @Override
   public void periodic() {
 
-    updatePoseWithVision();
+    if (getCurrentSpeed() <= 4) {
+      updatePoseWithVision();
+    }
+    SmartDashboard.putNumber("gyro angle", getAngle());
     // Update the odometry in the periodic block
     m_poseEstimator.update(
         Rotation2d.fromDegrees(getAngle()),
@@ -390,5 +393,12 @@ public class Drivetrain extends SubsystemBase {
 
   public boolean getFieldRelative() {
     return m_fieldRelative;
+  }
+
+  /** Returns the current overall robot speed in meters per second */
+  public double getCurrentSpeed() {
+    ChassisSpeeds speeds = getRobotRelativeSpeeds();
+    return Math.sqrt(speeds.vxMetersPerSecond * speeds.vxMetersPerSecond +
+        speeds.vyMetersPerSecond * speeds.vyMetersPerSecond);
   }
 }
