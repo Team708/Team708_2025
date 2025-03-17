@@ -417,20 +417,34 @@ public final class Constants {
     public static final double kBargeCenterX = 8.457;// measurements are in onenote, converted to meters
   }
 
-  public static final class pathFindingConstants {
-    public static final Pose2d kReef1 = new Pose2d(3.1,3.86,Rotation2d.fromDegrees(0));
-    public static final Pose2d kReef2 = new Pose2d(3.1,4.2, Rotation2d.fromDegrees(0));
-    public static final Pose2d kReef3 = new Pose2d(3.6, 5.1, Rotation2d.fromDegrees(-60));
-    public static final Pose2d kReef4 = new Pose2d(3.9, 5.3, Rotation2d.fromDegrees(-60));
-    public static final Pose2d kReef5 = new Pose2d(5, 5.3, Rotation2d.fromDegrees(-120));
-    public static final Pose2d kReef6 = new Pose2d(5.3, 5.1, Rotation2d.fromDegrees(-120));
-    public static final Pose2d kReef7 = new Pose2d(5.8, 4.2, Rotation2d.fromDegrees(180));
-    public static final Pose2d kReef8 = new Pose2d(5.8, 3.86, Rotation2d.fromDegrees(180));
-    public static final Pose2d kReef9 = new Pose2d(5.3, 2.9, Rotation2d.fromDegrees(120));
-    public static final Pose2d kReef10 = new Pose2d(5, 2.7, Rotation2d.fromDegrees(120));
-    public static final Pose2d kReef11 = new Pose2d(3.9, 2.7, Rotation2d.fromDegrees(60));
-    public static final Pose2d kReef12 = new Pose2d(3.6, 2.9, Rotation2d.fromDegrees(60));
+  public static final class VisionConstants {
+    public static final String kLimelightName = "limelight";
+  }
+
+  public static final class PathFindingConstants {
+
+    public static HashMap<Integer, Pose2d> kRightReefMap = new HashMap<Integer, Pose2d>();
+    public static HashMap<Integer, Pose2d> kLeftReefMap = new HashMap<Integer, Pose2d>();
+
+    static {
+      kLeftReefMap.put(17, new Pose2d(3.6, 2.9, Rotation2d.fromDegrees(60)));
+      kLeftReefMap.put(18, new Pose2d(3.1,4.2, Rotation2d.fromDegrees(0)));
+      kLeftReefMap.put(19, new Pose2d(3.9, 5.3, Rotation2d.fromDegrees(-60)));
+      kLeftReefMap.put(20, new Pose2d(5.3, 5.1, Rotation2d.fromDegrees(-120)));
+      kLeftReefMap.put(21, new Pose2d(5.8, 3.86, Rotation2d.fromDegrees(180)));
+      kLeftReefMap.put(22, new Pose2d(5, 2.7, Rotation2d.fromDegrees(120)));
+
+      kRightReefMap.put(17, new Pose2d(3.9, 2.7, Rotation2d.fromDegrees(60)));
+      kRightReefMap.put(18, new Pose2d(3.1,3.86,Rotation2d.fromDegrees(0)));
+      kRightReefMap.put(19, new Pose2d(3.6, 5.1, Rotation2d.fromDegrees(-60)));
+      kRightReefMap.put(20, new Pose2d(5, 5.3, Rotation2d.fromDegrees(-120)));
+      kRightReefMap.put(21, new Pose2d(5.8, 4.2, Rotation2d.fromDegrees(180)));
+      kRightReefMap.put(22, new Pose2d(5.3, 2.9, Rotation2d.fromDegrees(120)));
+    }
 
     public static final PathConstraints constraints = new PathConstraints(4, 2.0, Math.toRadians(540), Math.toRadians(720));
+  
+    public static final int kLeft = 0;
+    public static final int kRight = 1;
   }
 }
