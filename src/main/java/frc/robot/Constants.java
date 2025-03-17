@@ -427,6 +427,12 @@ public final class Constants {
     public static HashMap<Integer, Pose2d> kLeftReefMap = new HashMap<Integer, Pose2d>();
 
     static {
+      kLeftReefMap.put(6, new Pose2d(13.6, 2.7, Rotation2d.fromDegrees(120)));
+      kLeftReefMap.put(7, new Pose2d(14.4, 3.86, Rotation2d.fromDegrees(180)));
+      kLeftReefMap.put(8, new Pose2d(13.9, 5.1, Rotation2d.fromDegrees(-120)));
+      kLeftReefMap.put(9, new Pose2d(12.5, 5.3, Rotation2d.fromDegrees(-60)));
+      kLeftReefMap.put(10, new Pose2d(11.7,4.2, Rotation2d.fromDegrees(0)));
+      kLeftReefMap.put(11, new Pose2d(12.2, 2.9, Rotation2d.fromDegrees(60)));
       kLeftReefMap.put(17, new Pose2d(3.6, 2.9, Rotation2d.fromDegrees(60)));
       kLeftReefMap.put(18, new Pose2d(3.1,4.2, Rotation2d.fromDegrees(0)));
       kLeftReefMap.put(19, new Pose2d(3.9, 5.3, Rotation2d.fromDegrees(-60)));
@@ -434,6 +440,12 @@ public final class Constants {
       kLeftReefMap.put(21, new Pose2d(5.8, 3.86, Rotation2d.fromDegrees(180)));
       kLeftReefMap.put(22, new Pose2d(5, 2.7, Rotation2d.fromDegrees(120)));
 
+      kRightReefMap.put(6, new Pose2d(13.9, 2.9, Rotation2d.fromDegrees(120)));
+      kRightReefMap.put(7, new Pose2d(14.4, 4.2, Rotation2d.fromDegrees(180)));
+      kRightReefMap.put(8, new Pose2d(13.6, 5.3, Rotation2d.fromDegrees(-120)));
+      kRightReefMap.put(9, new Pose2d(12.2, 5.1, Rotation2d.fromDegrees(-60)));
+      kRightReefMap.put(10, new Pose2d(11.7,3.86,Rotation2d.fromDegrees(0)));
+      kRightReefMap.put(11, new Pose2d(12.4, 2.7, Rotation2d.fromDegrees(60)));
       kRightReefMap.put(17, new Pose2d(3.9, 2.7, Rotation2d.fromDegrees(60)));
       kRightReefMap.put(18, new Pose2d(3.1,3.86,Rotation2d.fromDegrees(0)));
       kRightReefMap.put(19, new Pose2d(3.6, 5.1, Rotation2d.fromDegrees(-60)));
