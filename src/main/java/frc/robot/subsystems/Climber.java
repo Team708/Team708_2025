@@ -90,7 +90,7 @@ public class Climber extends SubsystemBase {
         if (isRetracted()) {
             m_climberEncoder.setPosition(0);
         }
-        if (m_isClimbing && m_climberEncoder.getPosition() > 5) {
+        if (m_isClimbing && m_climberEncoder.getPosition() >= ClimberConstants.kClimberRetractedDeadband) {
             servoBrake();
         }
     }
