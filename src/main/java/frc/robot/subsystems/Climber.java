@@ -29,6 +29,7 @@ public class Climber extends SubsystemBase {
     private final SparkClosedLoopController m_climberClosedLoopController;
     private final Servo m_brakeServo;
     private boolean m_isClimbing;
+    private boolean m_doneClimbing;
 
     public Climber() {
         // Creates motor and config
@@ -74,6 +75,7 @@ public class Climber extends SubsystemBase {
         m_brakeServo = new Servo(ClimberConstants.kServoChannel);
         servoRelease();
         m_isClimbing = false;
+        m_doneClimbing = false;
     }
 
     public void periodic() {
@@ -92,6 +94,7 @@ public class Climber extends SubsystemBase {
         }
         if (m_isClimbing && m_climberEncoder.getPosition() >= ClimberConstants.kClimberRetractedDeadband) {
             servoBrake();
+            m_doneClimbing = true;
         }
     }
 
@@ -139,5 +142,13 @@ public class Climber extends SubsystemBase {
 
     public void setIsClimbing() {
        m_isClimbing = true;
+    }
+
+    public boolean isClimbing() {
+        return m_isClimbing;
+    }
+
+    public boolean isDoneClimbing() {
+        return m_doneClimbing;
     }
 }

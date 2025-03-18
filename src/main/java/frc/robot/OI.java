@@ -134,7 +134,7 @@ public class OI {
         
         new JoystickButton(m_operatorController, Button.kLeftStick.value).onTrue(new ConditionalCommand(new Climb(climber, chute, elevator, manipulator), 
                                                                                  new InstantCommand(), 
-                                                                                 ()->manipulator.isCoralMode()));
+                                                                                 ()->manipulator.isCoralMode() && !climber.isDoneClimbing() && !climber.isClimbing()));
         
                                                                                  // new JoystickButton(m_operatorController, Button.kStart.value).onTrue(new GroundIntakeAlgae(elevator, manipulator, groundIntake).withTimeout(10));
 

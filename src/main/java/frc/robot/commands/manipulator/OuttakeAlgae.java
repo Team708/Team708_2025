@@ -25,7 +25,12 @@ public class OuttakeAlgae extends Command {
 
     @Override
     public boolean isFinished() {
-        return true;
+        return false;
+    }
+
+    @Override
+    public void end(boolean interrupted) {
+        m_manipulator.stopGamePiece();
     }
 
 }
