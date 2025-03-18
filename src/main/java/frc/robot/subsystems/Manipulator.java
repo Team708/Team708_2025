@@ -158,7 +158,7 @@ public class Manipulator extends SubsystemBase {
     }
 
     public void holdGamePiece() {
-        m_gamePieceClosedLoopController.setReference(m_gamePieceEncoder.getPosition(), ControlType.kPosition);
+        m_gamePieceClosedLoopController.setReference(m_gamePieceEncoder.getPosition() + 0.3, ControlType.kPosition);
     }
 
     public void stopGamePiece() {

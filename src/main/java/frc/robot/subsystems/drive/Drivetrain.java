@@ -337,15 +337,17 @@ public class Drivetrain extends SubsystemBase {
   public void setSpeedFast() {
     m_driveSpeed = DriveConstants.kMaxSpeedMetersPerSecond;
     m_rotSpeed = DriveConstants.kMaxAngularSpeed;
-    m_fieldRelative = true;
+    // m_fieldRelative = true;
   }
 
   public void setSpeedSlow() {
     m_driveSpeed = DriveConstants.kMinSpeedMetersPerSecond;
     m_rotSpeed = DriveConstants.kMinAngularSpeed;
-    m_fieldRelative = false;
+    // m_fieldRelative = false;
   }
-
+  public void fieldCentric(boolean enabled) {
+    m_fieldRelative = enabled;
+  }
   public double getRobotPositionX() {
     return this.getPose().getX();
   }

@@ -4,6 +4,7 @@ import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.Constants.OIConstants;
 import frc.robot.commands.drive.DriveWhileCentering;
 import frc.robot.commands.drive.DriveWithoutTurning;
+import frc.robot.commands.drive.FieldCentric;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.drive.SlowDrive;
 import frc.robot.commands.group.Climb;
@@ -103,8 +104,9 @@ public class OI {
             OI oi) {
 
         // Driver controller
-        new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));
-        new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
+        new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));   //slow
+        new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new FieldCentric(drivetrain)); //fieldcentric
+        // new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
 
         // new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
