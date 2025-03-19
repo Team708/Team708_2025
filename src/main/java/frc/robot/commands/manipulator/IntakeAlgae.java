@@ -24,12 +24,12 @@ public class IntakeAlgae extends Command {
 
     @Override
     public boolean isFinished() {
-        return false;
+        return m_manipulator.hasAlgae();
     }
 
     @Override
     public void end(boolean interrupted) {
-        //m_manipulator.stopGamePiece();
+        m_manipulator.holdAlgae();
     }
 
 }

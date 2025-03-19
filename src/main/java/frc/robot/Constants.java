@@ -93,8 +93,8 @@ public final class Constants {
 
     // Reef positions
     // Rotation2d() does not matter for calculations but is required for constructor
-    public static final Pose2d kRedReefPosition = new Pose2d(4.5, 0.0, new Rotation2d());
-    public static final Pose2d kBlueReefPosition = new Pose2d(13.07, 4.0, new Rotation2d());
+    public static final Pose2d kRedReefPosition = new Pose2d(13, 4.05, new Rotation2d());
+    public static final Pose2d kBlueReefPosition = new Pose2d(4.5, 4.05, new Rotation2d());
     public static double kCenteringP = 0.01;
     public static double kCenteringI = 0.0;
     public static double kCenteringD = 0.0;

@@ -24,9 +24,9 @@ public class DriveWhileCentering extends Command {
         m_drivetrain = drivetrain;
         m_xSpeed = xSpeed;
         m_ySpeed = ySpeed;
-        m_pidController = new PIDController(0.2, 0, 0);
+        m_pidController = new PIDController(5, 0, 0);
         m_pidController.enableContinuousInput(-180,180);
-        m_pidController.setTolerance(2);
+        //m_pidController.setTolerance(2);
         addRequirements(drivetrain);
     }
 
@@ -47,6 +47,8 @@ public class DriveWhileCentering extends Command {
         double currentAngle = m_drivetrain.getPose().getRotation().getDegrees();
         double targetAngle = Math.toDegrees(Math.atan2(m_dy, m_dx));
         double rotationSpeed = m_pidController.calculate(currentAngle,targetAngle);
+        SmartDashboard.putNumber("Angle", currentAngle);
+        SmartDashboard.putNumber("Target Angle", targetAngle);
         double scaledSpeed = MathUtil.clamp(rotationSpeed / 180.0, -1.0, 1.0);
         SmartDashboard.putNumber("Scaled DWC", scaledSpeed);
 

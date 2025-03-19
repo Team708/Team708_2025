@@ -123,7 +123,7 @@ public class OI {
                                                                                         new IntakeAlgae(manipulator),
                                                                                         ()->manipulator.isCoralMode() ));
 
-        new JoystickButton(m_driverController, Button.kY.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
+        //new JoystickButton(m_driverController, Button.kY.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
 
 
         // new JoystickButton(m_driverController, Button.kY.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));

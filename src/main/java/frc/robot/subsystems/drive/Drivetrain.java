@@ -175,7 +175,7 @@ public class Drivetrain extends SubsystemBase {
     m_ntPosePublisher.set(new Pose2d[] { getPose() });
 
     m_field.setRobotPose(m_poseEstimator.getEstimatedPosition());
-    // SmartDashboard.putData("Field", m_field);
+     SmartDashboard.putData("Field", m_field);
     // SmartDashboard.putNumber("PoseX", getPose().getX());
     // SmartDashboard.putNumber("PoseY", getPose().getY());
   }
