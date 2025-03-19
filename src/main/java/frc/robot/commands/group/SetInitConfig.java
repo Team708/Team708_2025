@@ -1,6 +1,8 @@
 package frc.robot.commands.group;
 
+import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
 import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.commands.chute.ChuteExtend;
 import frc.robot.commands.climber.ClimberZeroPosition;
@@ -17,6 +19,8 @@ public class SetInitConfig extends SequentialCommandGroup {
             new MoveToLevel(elevator, manipulator, 0),
             new PivotToPosition(manipulator, ManipulatorConstants.kCoralClimb),
             new ChuteExtend(chute),
+            new InstantCommand(()->climber.servoRelease()),
+            new WaitCommand(1),
             new ClimberZeroPosition(climber),
             new PivotToPosition(manipulator, 0)
         );
