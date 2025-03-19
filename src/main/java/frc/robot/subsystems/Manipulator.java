@@ -142,6 +142,7 @@ public class Manipulator extends SubsystemBase {
      *                 measures for velocity.
      */
     public void runGamePieceMotor(double velocity) {
+        System.out.println("Run game piece motor");
         // Tells closed loop the desired angle and control type
         m_gamePieceClosedLoopController.setReference(0.0, ControlType.kDutyCycle);
         //m_gamePieceClosedLoopController.setReference(540, ControlType.kVelocity);
@@ -158,10 +159,12 @@ public class Manipulator extends SubsystemBase {
     }
 
     public void holdGamePiece() {
+        System.out.println("Hold game piece");
         m_gamePieceClosedLoopController.setReference(m_gamePieceEncoder.getPosition() + 0.3, ControlType.kPosition);
     }
 
     public void stopGamePiece() {
+        System.out.println("Stop game piece");
         // Stops the setReference method for closedLoopControllers as well
         m_gamePieceSparkFlex.stopMotor();
     }
@@ -206,6 +209,7 @@ public class Manipulator extends SubsystemBase {
     }
 
     public void setMotor(double speed) {
+        System.out.println("Set game piece motor");
         m_pivotSparkFlex.set(speed);
     }
 }

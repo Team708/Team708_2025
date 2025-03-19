@@ -2,6 +2,8 @@ package frc.robot.commands.drive;
 
 import java.util.function.Supplier;
 
+import edu.wpi.first.math.MathUtil;
+import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -16,11 +18,15 @@ public class DriveWhileCentering extends Command {
     private double m_dy;
     private final Supplier<Double> m_xSpeed;
     private final Supplier<Double> m_ySpeed;
+    private final PIDController m_pidController;
 
     public DriveWhileCentering(Drivetrain drivetrain, Supplier<Double> xSpeed, Supplier<Double> ySpeed) {
         m_drivetrain = drivetrain;
         m_xSpeed = xSpeed;
         m_ySpeed = ySpeed;
+        m_pidController = new PIDController(0.2, 0, 0);
+        m_pidController.enableContinuousInput(-180,180);
+        m_pidController.setTolerance(2);
         addRequirements(drivetrain);
     }
 
@@ -39,14 +45,12 @@ public class DriveWhileCentering extends Command {
         m_dx = m_targetPose.getX() - m_drivetrain.getPose().getX();
         m_dy = m_targetPose.getY() - m_drivetrain.getPose().getY();
         double currentAngle = m_drivetrain.getPose().getRotation().getDegrees();
-        double targetAngle = Math.atan2(m_dy, m_dx);
-        double angleDiff =  (((targetAngle - currentAngle + 180) % 360 + 360) % 360 - 180) / 180.0;
-        if (Math.abs(angleDiff) <= .15) {
-            angleDiff = 0;
-        }
-        // SmartDashboard.putNumber("anglediff jd", angleDiff);
+        double targetAngle = Math.toDegrees(Math.atan2(m_dy, m_dx));
+        double rotationSpeed = m_pidController.calculate(currentAngle,targetAngle);
+        double scaledSpeed = MathUtil.clamp(rotationSpeed / 180.0, -1.0, 1.0);
+        SmartDashboard.putNumber("Scaled DWC", scaledSpeed);
 
-        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), angleDiff, m_drivetrain.getFieldRelative());
+        m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), scaledSpeed, m_drivetrain.getFieldRelative());
     }
 
     @Override
