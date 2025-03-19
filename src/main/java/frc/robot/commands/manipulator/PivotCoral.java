@@ -28,13 +28,13 @@ public class PivotCoral extends Command {
 
     @Override
     public void execute() {
-        SmartDashboard.putNumber("Desired Position", m_desiredPosition);
+        // SmartDashboard.putNumber("Desired Position", m_desiredPosition);
         m_manipulator.pivotToPosition(m_desiredPosition);
     }
 
     @Override
     public boolean isFinished() {
-        SmartDashboard.putBoolean("Pivot At Position", m_manipulator.isAtDesiredAngle());
+        // SmartDashboard.putBoolean("Pivot At Position", m_manipulator.isAtDesiredAngle());
         return m_manipulator.isAtDesiredAngle();
     }
 

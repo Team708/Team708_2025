@@ -20,7 +20,7 @@
         "y": 7.844819078947368
       },
       "prevControl": {
-        "x": 1.6260690789473684,
+        "x": 1.6260690789473682,
         "y": 7.325246710526315
       },
       "nextControl": null,
@@ -42,13 +42,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -54.21102654081669
+    "rotation": -54.0
   },
   "reversed": false,
   "folder": "Left 3 Coral",
   "idealStartingState": {
     "velocity": 0.5,
-    "rotation": -120.69972255081441
+    "rotation": -119.99999999999999
   },
   "useDefaultConstraints": false
 }

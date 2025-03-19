@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 1.0680098684210526,
+        "y": 0.1185855263157896
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.7971374888768274,
+        "y": 0.8007558375200243
+      },
+      "isLocked": false,
+      "linkedName": "end-RC3"
+    },
+    {
+      "anchor": {
+        "x": 4.252796052631578,
+        "y": 2.9762335526315784
+      },
+      "prevControl": {
+        "x": 3.609695448884308,
+        "y": 2.396755129501646
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "End-RC4"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 15.0,
+    "maxAcceleration": 4.0,
+    "maxAngularVelocity": 180.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 59.99999999999999
+  },
+  "reversed": false,
+  "folder": "Right 3 Coral",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 54.0
+  },
+  "useDefaultConstraints": false
+}

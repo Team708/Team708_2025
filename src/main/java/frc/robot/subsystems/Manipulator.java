@@ -115,19 +115,19 @@ public class Manipulator extends SubsystemBase {
             m_pivotEncoder.setPosition(0);
         }
 
-        SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
+        // SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
         SmartDashboard.putBoolean("Manipulator is at desired Angle: ", isAtDesiredAngle());
         SmartDashboard.putBoolean("Has Coral: ", hasCoral());
         SmartDashboard.putBoolean("Has Algae: ", hasAlgae());
         SmartDashboard.putBoolean("Detects Reef: ", isReefDetected());
         SmartDashboard.putBoolean("Is Coral Mode: ", m_isCoralMode);
-        SmartDashboard.putBoolean("Pivot Forward Limt: ", m_pivotSparkFlex.getForwardLimitSwitch().isPressed());
-        SmartDashboard.putBoolean("Pivot Reverse Limt: ", m_pivotSparkFlex.getReverseLimitSwitch().isPressed());
+        // SmartDashboard.putBoolean("Pivot Forward Limt: ", m_pivotSparkFlex.getForwardLimitSwitch().isPressed());
+        // SmartDashboard.putBoolean("Pivot Reverse Limt: ", m_pivotSparkFlex.getReverseLimitSwitch().isPressed());
         SmartDashboard.putBoolean("iscoralmode call", isCoralMode());
 
-        SmartDashboard.putNumber("Intake Encoder", m_gamePieceEncoder.getPosition());
-        SmartDashboard.putNumber("Intake Applied Output", m_gamePieceSparkFlex.getAppliedOutput());
-        SmartDashboard.putNumber("RPMs game peice motor", m_gamePieceEncoder.getVelocity());
+        // SmartDashboard.putNumber("Intake Encoder", m_gamePieceEncoder.getPosition());
+        // SmartDashboard.putNumber("Intake Applied Output", m_gamePieceSparkFlex.getAppliedOutput());
+        // SmartDashboard.putNumber("RPMs game peice motor", m_gamePieceEncoder.getVelocity());
     }
 
     public void pivotToPosition(double desiredAngle) {

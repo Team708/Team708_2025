@@ -68,14 +68,14 @@ public class OI {
     // Get the deadbanded x speed of the OI
     // This is the left joystick Y axis, think field
     public double getXSpeed() {
-        SmartDashboard.putNumber("drive x position", -deadBand(m_driverController.getLeftY()));
+        // SmartDashboard.putNumber("drive x position", -deadBand(m_driverController.getLeftY()));
         return -deadBand(m_driverController.getLeftY());
     }
 
     // Get the deadbanded y speed of the OI
     // This is the left joystick X axis, think field
     public double getYSpeed() {
-        SmartDashboard.putNumber("drive y position", -deadBand(m_driverController.getLeftX()));
+        // SmartDashboard.putNumber("drive y position", -deadBand(m_driverController.getLeftX()));
         return -deadBand(m_driverController.getLeftX());
     }
 
@@ -115,7 +115,7 @@ public class OI {
         // new JoystickButton(m_driverController, Button.kX.value).onTrue(new ScoreCoral(elevator,manipulator, CANdleSystem1));
         
         new JoystickButton(m_driverController, Button.kX.value).onTrue(new ConditionalCommand(
-                                                                                        new ScoreCoral(elevator,manipulator).withTimeout(10), 
+                                                                                        new ScoreCoral(elevator,manipulator).withTimeout(10.0), 
                                                                                         new OuttakeAlgae(manipulator).withTimeout(1.0), 
                                                                                         ()->manipulator.isCoralMode() ));
         new JoystickButton(m_driverController, Button.kB.value).onTrue(new ConditionalCommand(

@@ -38,8 +38,8 @@ public class DriveWithoutTurning extends Command{
         m_x = m_speed * m_rotation2d.getCos();
         m_y = m_speed * m_rotation2d.getSin();
 
-        SmartDashboard.putNumber("Auto X speed", m_x);
-        SmartDashboard.putNumber("Auto Y speed", m_y);
+        // SmartDashboard.putNumber("Auto X speed", m_x);
+        // SmartDashboard.putNumber("Auto Y speed", m_y);
     }
 
     @Override

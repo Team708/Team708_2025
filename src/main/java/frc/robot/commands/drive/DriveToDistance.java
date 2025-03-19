@@ -77,14 +77,14 @@ public class DriveToDistance extends Command{
     @Override
     public void execute() {
         
-        SmartDashboard.putNumber("Distance Traveled", distanceTraveled());
-        SmartDashboard.putBoolean("Auto At Distance", atDistance());
-        SmartDashboard.putNumber("Angle Rotated", angleRotated());
+        // SmartDashboard.putNumber("Distance Traveled", distanceTraveled());
+        // SmartDashboard.putBoolean("Auto At Distance", atDistance());
+        // SmartDashboard.putNumber("Angle Rotated", angleRotated());
         if(atDistance()) {
             m_xSpeed = 0;
             m_ySpeed = 0;
         }
-        SmartDashboard.putBoolean("Auto At Rotation", atRotation());
+        // SmartDashboard.putBoolean("Auto At Rotation", atRotation());
         if(atRotation()) {
             m_rotateSpeed = 0;
         }

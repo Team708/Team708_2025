@@ -44,7 +44,7 @@ public class DriveWhileCentering extends Command {
         if (Math.abs(angleDiff) <= .15) {
             angleDiff = 0;
         }
-        SmartDashboard.putNumber("anglediff jd", angleDiff);
+        // SmartDashboard.putNumber("anglediff jd", angleDiff);
 
         m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), angleDiff, m_drivetrain.getFieldRelative());
     }

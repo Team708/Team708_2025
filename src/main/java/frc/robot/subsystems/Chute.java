@@ -65,7 +65,7 @@ public class Chute extends SubsystemBase {
         if (isExtended()) {
             m_chuteEncoder.setPosition(0);
         }
-        SmartDashboard.putNumber("Chute Encoder: ", m_chuteEncoder.getPosition());
+        // SmartDashboard.putNumber("Chute Encoder: ", m_chuteEncoder.getPosition());
         SmartDashboard.putBoolean("Chute Extended: ", isExtended());
         SmartDashboard.putBoolean("Chute Retracted: ", isRetracted());
     }

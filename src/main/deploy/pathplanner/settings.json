@@ -4,7 +4,8 @@
   "holonomicMode": true,
   "pathFolders": [
     "CenterScoring",
-    "Left 3 Coral"
+    "Left 3 Coral",
+    "Right 3 Coral"
   ],
   "autoFolders": [],
   "defaultMaxVel": 14.0,

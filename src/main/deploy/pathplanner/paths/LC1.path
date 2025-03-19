@@ -42,13 +42,13 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": -120.0685828218625
+    "rotation": -119.99999999999999
   },
   "reversed": false,
   "folder": "Left 3 Coral",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -118.00917670801385
+    "rotation": -119.99999999999999
   },
   "useDefaultConstraints": false
 }

@@ -55,7 +55,7 @@
   "folder": "Left 3 Coral",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": -58.46520809481172
+    "rotation": -59.99999999999999
   },
   "useDefaultConstraints": false
 }
