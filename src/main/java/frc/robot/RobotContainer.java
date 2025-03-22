@@ -48,7 +48,8 @@ public class RobotContainer {
     private final Elevator m_elevator = new Elevator();
     public final Manipulator m_manipulator = new Manipulator();
     private final Chute m_chute = new Chute();
-    private final Climber m_climber = new Climber();
+    
+    final Climber m_climber = new Climber();
     final CANdleSystem m_candle1 = new CANdleSystem(7);
 
     // Selector for different automonous modes
@@ -100,17 +101,17 @@ public class RobotContainer {
         SmartDashboard.putData("Auto Chooser", autoChooser);
 
         // Smartdashboard
-        SmartDashboard.putData(m_elevator);
-        SmartDashboard.putData(m_manipulator);
-        SmartDashboard.putData(m_chute);
-        SmartDashboard.putData(m_climber);
+        // SmartDashboard.putData(m_elevator);
+        // SmartDashboard.putData(m_manipulator);
+        // SmartDashboard.putData(m_chute);
+        // SmartDashboard.putData(m_climber);
     }
 
     public Command getAutonomousCommand() {
         // This method loads the auto when it is called, however, it is recommended
         // to first load your paths/autos when code starts, then return the
         // pre-loaded auto/path
-        System.out.println(autoChooser.getSelected().getName());
+        // System.out.println(autoChooser.getSelected().getName());
         return autoChooser.getSelected();
     }
 

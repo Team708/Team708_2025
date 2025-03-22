@@ -358,7 +358,7 @@ public final class Constants {
     public static double kExtendSpeed = 0.7;  //.5
     public static double kRetractSpeed = 1;
     public static double kRetractSlowlySpeed = 0.5; //.1
-    public static double kClimberRetractedDeadband = -5.0;
+    public static double kClimberRetractedDeadband = -5;
     
     // Sensor DIO ports
     public static int kBeamBreak1 = 7;
@@ -367,7 +367,7 @@ public final class Constants {
     public static int kCageLimitSwitch2 = 3;
 
     // Climber encoder fully extended
-    public static double kClimberExtended = -175.0;
+    public static double kClimberExtended = -160.0;   //-175.0;
     public static double kClimberExtendedDeadband = 5;
 
     // PID constants

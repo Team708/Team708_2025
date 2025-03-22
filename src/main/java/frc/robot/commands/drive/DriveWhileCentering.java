@@ -47,10 +47,10 @@ public class DriveWhileCentering extends Command {
         double currentAngle = m_drivetrain.getPose().getRotation().getDegrees();
         double targetAngle = Math.toDegrees(Math.atan2(m_dy, m_dx));
         double rotationSpeed = m_pidController.calculate(currentAngle,targetAngle);
-        SmartDashboard.putNumber("Angle", currentAngle);
-        SmartDashboard.putNumber("Target Angle", targetAngle);
+        // SmartDashboard.putNumber("Angle", currentAngle);
+        // SmartDashboard.putNumber("Target Angle", targetAngle);
         double scaledSpeed = MathUtil.clamp(rotationSpeed / 180.0, -1.0, 1.0);
-        SmartDashboard.putNumber("Scaled DWC", scaledSpeed);
+        // SmartDashboard.putNumber("Scaled DWC", scaledSpeed);
 
         m_drivetrain.drive(m_xSpeed.get(), m_ySpeed.get(), scaledSpeed, m_drivetrain.getFieldRelative());
     }

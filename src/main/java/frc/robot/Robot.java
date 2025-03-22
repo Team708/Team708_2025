@@ -32,6 +32,7 @@ public class Robot extends TimedRobot {
     // and put our
     // autonomous chooser on the dashboard.
     m_robotContainer = new RobotContainer();
+    m_robotContainer.m_climber.servoRelease();
   }
 
   /**
@@ -93,6 +94,8 @@ public class Robot extends TimedRobot {
     if (m_autonomousCommand != null) {
       m_autonomousCommand.cancel();
     }
+
+    m_robotContainer.m_climber.servoRelease();
   }
 
   /** This function is called periodically during operator control. */
