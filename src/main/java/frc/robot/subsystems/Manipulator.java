@@ -121,8 +121,8 @@ public class Manipulator extends SubsystemBase {
         SmartDashboard.putBoolean("Has Algae: ", hasAlgae());
         SmartDashboard.putBoolean("Detects Reef: ", isReefDetected());
         SmartDashboard.putBoolean("Is Coral Mode: ", m_isCoralMode);
-        // SmartDashboard.putBoolean("Pivot Forward Limt: ", m_pivotSparkFlex.getForwardLimitSwitch().isPressed());
-        // SmartDashboard.putBoolean("Pivot Reverse Limt: ", m_pivotSparkFlex.getReverseLimitSwitch().isPressed());
+        SmartDashboard.putBoolean("Pivot Forward Limt: ", m_pivotSparkFlex.getForwardLimitSwitch().isPressed());
+        SmartDashboard.putBoolean("Pivot Reverse Limt: ", m_pivotSparkFlex.getReverseLimitSwitch().isPressed());
         SmartDashboard.putBoolean("iscoralmode call", isCoralMode());
 
         // SmartDashboard.putNumber("Intake Encoder", m_gamePieceEncoder.getPosition());

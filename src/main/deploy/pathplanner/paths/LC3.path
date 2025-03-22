@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 4.762746710526316,
-        "y": 5.574095394736841
+        "x": 5.070641447368421,
+        "y": 5.218092105263159
       },
       "prevControl": null,
       "nextControl": {
-        "x": 4.511369300111718,
-        "y": 5.699423088281337
+        "x": 4.819264036953823,
+        "y": 5.343419798807655
       },
       "isLocked": false,
       "linkedName": "End-L2C2"
@@ -25,7 +25,7 @@
       },
       "nextControl": null,
       "isLocked": false,
-      "linkedName": "End-L2C3"
+      "linkedName": null
     }
   ],
   "rotationTargets": [],

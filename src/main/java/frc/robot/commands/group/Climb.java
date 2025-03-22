@@ -17,7 +17,7 @@ public class Climb extends SequentialCommandGroup {
     public Climb(Climber climber, Chute chute, Elevator elevator, Manipulator manipulator) {
         addCommands(new MoveToLevel(elevator, manipulator, 0),
                     new ParallelCommandGroup(new ClimberZeroPosition(climber),new PivotToPosition(manipulator, ManipulatorConstants.kCoralClimb)),
-                    new ParallelCommandGroup(new ChuteRetract(chute),new ClimberExtend(climber)),
+                    new ParallelCommandGroup(new ChuteRetract(chute),new ClimberExtend(climber).withTimeout(4.0)),
                     new ParallelCommandGroup(new PivotToPosition(manipulator, ManipulatorConstants.kCoral),new ClimberRetract(climber)));
     }
 }

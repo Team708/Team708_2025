@@ -3,16 +3,16 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.647944078947368,
-        "y": 3.091694078947368
+        "x": 5.619078947368421,
+        "y": 3.1301809210526312
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.437914653271617,
-        "y": 2.956093045211211
+        "x": 5.409049521692671,
+        "y": 2.994579887316474
       },
       "isLocked": false,
-      "linkedName": "End-RC1"
+      "linkedName": "END-RC1.5"
     },
     {
       "anchor": {
@@ -33,7 +33,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 0.5,
+    "maxVelocity": 0.3,
     "maxAcceleration": 0.2,
     "maxAngularVelocity": 180.0,
     "maxAngularAcceleration": 360.0,

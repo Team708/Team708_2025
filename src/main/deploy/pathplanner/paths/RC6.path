@@ -8,20 +8,20 @@
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.2162960031813603,
-        "y": 2.7159684564178423
+        "x": 3.1682083606249325,
+        "y": 2.7843760719509922
       },
       "isLocked": false,
       "linkedName": "End-RC5"
     },
     {
       "anchor": {
-        "x": 3.1174342105263158,
-        "y": 1.6484375
+        "x": 1.1930921052631578,
+        "y": 0.657401315789474
       },
       "prevControl": {
-        "x": 3.0500910468398694,
-        "y": 1.8891965046181045
+        "x": 1.528102584230215,
+        "y": 1.0537852811278567
       },
       "nextControl": null,
       "isLocked": false,
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": 52.76516601842532
   },
   "reversed": false,
   "folder": "Right 3 Coral",

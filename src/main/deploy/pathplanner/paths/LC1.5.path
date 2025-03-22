@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 5.676809210526316,
+        "y": 4.9390625
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.534796831449855,
+        "y": 4.73331390537772
+      },
+      "isLocked": false,
+      "linkedName": "END-L2C1"
+    },
+    {
+      "anchor": {
+        "x": 5.638322368421052,
+        "y": 4.823601973684211
+      },
+      "prevControl": {
+        "x": 5.802659336408963,
+        "y": 5.0445199563209275
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "END-LC1.5"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 2.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 180.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -119.99999999999999
+  },
+  "reversed": false,
+  "folder": "Left 3 Coral",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -119.99999999999999
+  },
+  "useDefaultConstraints": false
+}
