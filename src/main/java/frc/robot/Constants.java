@@ -332,7 +332,7 @@ public final class Constants {
     public static IdleMode kChuteIdleMode = IdleMode.kBrake;
 
     // DEtermines current limit
-    public static int kChuteStallLimit = 40;
+    public static int kChuteStallLimit = 50;
 
     // Chute positions
     public static double kChuteExtendedPosition = 0;
