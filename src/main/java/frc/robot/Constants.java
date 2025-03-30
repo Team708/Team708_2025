@@ -166,7 +166,8 @@ public final class Constants {
       kHeightMapAlgae.put(1, 3.4);
       kHeightMapAlgae.put(2, 14.8);
       kHeightMapAlgae.put(3, 26.0);
-      kHeightMapAlgae.put(4, 26.0);  //37.9);  //check this JNP
+      kHeightMapAlgae.put(4, 26.0);
+      kHeightMapAlgae.put(5, 12.2);
     }
 
     // Motor IDs

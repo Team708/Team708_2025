@@ -16,16 +16,16 @@ public class MoveToLevel extends SequentialCommandGroup {
 
         elevator.setLevel(level);
         
-        if (level > 1 || level < 4) {
-            addCommands(new ConditionalCommand(
-                    new PivotCoral(manipulator, ManipulatorConstants.kCoral),
-                    new PivotToPosition(manipulator, ManipulatorConstants.kAlgae),
-                    () -> manipulator.isCoralMode()),
-                    new ConditionalCommand(
-                            new MoveElevator(elevator, ElevatorConstants.kHeightMapCoral.get(level)),
-                            new MoveElevator(elevator, ElevatorConstants.kHeightMapAlgae.get(level)),
-                            () -> manipulator.isCoralMode()));
-        }
+        // if (level > 1 && level < 4) {
+        //     addCommands(new ConditionalCommand(
+        //             new PivotCoral(manipulator, ManipulatorConstants.kCoral),
+        //             new PivotToPosition(manipulator, ManipulatorConstants.kAlgae),
+        //             () -> manipulator.isCoralMode()),
+        //             new ConditionalCommand(
+        //                     new MoveElevator(elevator, ElevatorConstants.kHeightMapCoral.get(level)),
+        //                     new MoveElevator(elevator, ElevatorConstants.kHeightMapAlgae.get(level)),
+        //                     () -> manipulator.isCoralMode()));
+        // }
         if (level == 4) {
             addCommands(
                     new ConditionalCommand(
@@ -54,7 +54,17 @@ public class MoveToLevel extends SequentialCommandGroup {
                     new PivotToPosition(manipulator, ManipulatorConstants.kAlgae),
                     () -> manipulator.isCoralMode()),
                     new MoveElevator(elevator, ElevatorConstants.kSafePosition));
-        }
+        } else
+         {
+                addCommands(new ConditionalCommand(
+                        new PivotCoral(manipulator, ManipulatorConstants.kCoral),
+                        new PivotToPosition(manipulator, ManipulatorConstants.kAlgae),
+                        () -> manipulator.isCoralMode()),
+                        new ConditionalCommand(
+                                new MoveElevator(elevator, ElevatorConstants.kHeightMapCoral.get(level)),
+                                new MoveElevator(elevator, ElevatorConstants.kHeightMapAlgae.get(level)),
+                                () -> manipulator.isCoralMode()));
+            }
 
     }
 }
