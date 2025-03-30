@@ -154,61 +154,11 @@
               }
             ]
           }
-        },
-        {
-          "type": "parallel",
-          "data": {
-            "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "LC7"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "MoveToLevel4"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "race",
-          "data": {
-            "commands": [
-              {
-                "type": "path",
-                "data": {
-                  "pathName": "LC8"
-                }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "AutoScoreCoral"
-                }
-              }
-            ]
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "MoveToLevel0"
-          }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "LC9"
-          }
         }
       ]
     }
   },
-  "resetOdom": true,
+  "resetOdom": false,
   "folder": null,
   "choreoAuto": false
 }

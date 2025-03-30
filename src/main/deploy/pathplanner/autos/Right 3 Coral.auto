@@ -162,7 +162,7 @@
               {
                 "type": "named",
                 "data": {
-                  "name": "IntakeAlgae"
+                  "name": "IntakeCoral"
                 }
               },
               {
@@ -177,7 +177,7 @@
       ]
     }
   },
-  "resetOdom": true,
+  "resetOdom": false,
   "folder": null,
   "choreoAuto": false
 }

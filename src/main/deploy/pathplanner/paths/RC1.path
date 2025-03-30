@@ -3,13 +3,13 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 7.370230263157894,
-        "y": 3.12
+        "x": 7.418338815789473,
+        "y": 2.6298519736842105
       },
       "prevControl": null,
       "nextControl": {
-        "x": 6.696880683686534,
-        "y": 3.12
+        "x": 6.5123207090358255,
+        "y": 2.510611326878992
       },
       "isLocked": false,
       "linkedName": null
@@ -20,8 +20,8 @@
         "y": 3.091694078947368
       },
       "prevControl": {
-        "x": 6.177225620762692,
-        "y": 3.091694078947368
+        "x": 6.2707363550396416,
+        "y": 2.971978413329327
       },
       "nextControl": null,
       "isLocked": false,
@@ -48,7 +48,7 @@
   "folder": "Right 3 Coral",
   "idealStartingState": {
     "velocity": 0,
-    "rotation": 119.99999999999999
+    "rotation": 180.0
   },
   "useDefaultConstraints": true
 }

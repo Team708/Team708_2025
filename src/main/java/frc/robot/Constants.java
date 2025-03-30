@@ -166,7 +166,7 @@ public final class Constants {
       kHeightMapAlgae.put(1, 3.4);
       kHeightMapAlgae.put(2, 14.8);
       kHeightMapAlgae.put(3, 26.0);
-      kHeightMapAlgae.put(4, 37.9);
+      kHeightMapAlgae.put(4, 26.0);  //37.9);  //check this JNP
     }
 
     // Motor IDs
@@ -182,7 +182,7 @@ public final class Constants {
     public static final double kElevatorMaxOutput = 0.4;
 
     // Thesholds
-    public static final double kDeadBand = 0.2;  //.2
+    public static final double kDeadBand = 0.2;  //.2    ---JNP
 
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
@@ -218,8 +218,8 @@ public final class Constants {
     public static double kPivotP = 0.2;
     public static double kPivotI = 0;
     public static double kPivotD = 0;
-    public static double kPivotMinOutput = -.3;
-    public static double kPivotMaxOutput = .3;
+    public static double kPivotMinOutput = -.5; //-.3;  //   JNP
+    public static double kPivotMaxOutput = .5;  //.3;
 
     public static double kGamePieceP = 2;
     public static double kGamePieceI = 0;
@@ -252,7 +252,7 @@ public final class Constants {
     public static double kCoralSpeedOut = 0.2;
 
     public static double kAlgaeIntakeSpeed = -0.5;
-    public static double kAlgaeOuttakeSpeed = 1.0;
+    public static double kAlgaeOuttakeSpeed = 0.1; //1.0;  JNP
 
     public static double kGamePieceManualSpeed = 0.8;
 
@@ -262,10 +262,11 @@ public final class Constants {
 
     // Absolute encoder values
     public static double kCoral = 0;
+    public static double kCoralL1 = 2;  //JNP
     public static double kCoralL4 = 2;
     public static double kCoralClimb = 3;
     public static double kAlgae = 27;
-    public static double kAlgaeBarge = 9.3;
+    public static double kAlgaeBarge = 27;  //9.3; jnp
 
     // Pose constants for coral intake
     public static double kCoralStationZoneBlue = 2.8;
@@ -322,8 +323,8 @@ public final class Constants {
     public static double kChuteP = 0.05;
     public static double kChuteI = 0;
     public static double kChuteD = 0;
-    public static double kChuteMinOutput = -1;
-    public static double kChuteMaxOutput = 1;
+    public static double kChuteMinOutput = -.8;
+    public static double kChuteMaxOutput = .8;
 
     // Determines inversion
     public static boolean kChuteInverted = false;
@@ -332,7 +333,7 @@ public final class Constants {
     public static IdleMode kChuteIdleMode = IdleMode.kBrake;
 
     // DEtermines current limit
-    public static int kChuteStallLimit = 50;
+    public static int kChuteStallLimit = 40;
 
     // Chute positions
     public static double kChuteExtendedPosition = 0;

@@ -27,12 +27,17 @@ import frc.robot.commands.manual.ManualMoveElevator;
 import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.*;
 import frc.robot.subsystems.drive.Drivetrain;
+import edu.wpi.first.wpilibj.GenericHID.RumbleType;
+import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.ConditionalCommand;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
+import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+import frc.robot.OI;
+
 
 /*
  * Operator Interface, basical IO
@@ -93,6 +98,7 @@ public class OI {
         return -deadBand(m_testController.getRightY());
     }
 
+
     // Configure non joystick inputs
     public static void configureButtonBindings(
             Drivetrain drivetrain,
@@ -107,7 +113,10 @@ public class OI {
         new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));   //slow
         new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new FieldCentric(drivetrain)); //fieldcentric
         // new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
-        new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
+        new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0))
+                                                                  .onTrue(new RunCommand(()->m_driverController.setRumble(RumbleType.kBothRumble, 1)))
+                                                                  .onFalse(new RunCommand(()->m_driverController.setRumble(RumbleType.kBothRumble, 0)));
+
 
         // new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
         // new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator));
