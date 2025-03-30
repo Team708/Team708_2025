@@ -251,9 +251,10 @@ public final class Constants {
     // Motor speeds
     public static double kCoralSpeedIn = 0.1; //.5
     public static double kCoralSpeedOut = 0.2;
+    public static double kCoralL1SpeedOut = 0.01;
 
     public static double kAlgaeIntakeSpeed = -0.5;
-    public static double kAlgaeOuttakeSpeed = 0.1; //1.0;  JNP
+    public static double kAlgaeOuttakeSpeed = 0.2; //1.0;  JNP
 
     public static double kGamePieceManualSpeed = 0.8;
 

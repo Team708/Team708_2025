@@ -114,8 +114,8 @@ public class OI {
         new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new FieldCentric(drivetrain)); //fieldcentric
         // new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0))
-                                                                  .onTrue(new RunCommand(()->m_driverController.setRumble(RumbleType.kBothRumble, 1)))
-                                                                  .onFalse(new RunCommand(()->m_driverController.setRumble(RumbleType.kBothRumble, 0)));
+                                                                  .whileTrue(new RunCommand(()->m_driverController.setRumble(RumbleType.kBothRumble, 1)))
+                                                                  .whileFalse(new RunCommand(()->m_driverController.setRumble(RumbleType.kBothRumble, 0)));
 
 
         // new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));

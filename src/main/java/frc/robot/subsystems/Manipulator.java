@@ -115,7 +115,8 @@ public class Manipulator extends SubsystemBase {
             m_pivotEncoder.setPosition(0);
         }
 
-        // SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
+        SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
+        SmartDashboard.putNumber("Desired Angle: ", getDesiredAngle());
         SmartDashboard.putBoolean("Manipulator is at desired Angle: ", isAtDesiredAngle());
         SmartDashboard.putBoolean("Has Coral: ", hasCoral());
         SmartDashboard.putBoolean("Has Algae: ", hasAlgae());
@@ -134,6 +135,10 @@ public class Manipulator extends SubsystemBase {
         m_desiredAngle = desiredAngle;
         // Tells closed loop the desired angle and control type
         m_pivotClosedLoopController.setReference(m_desiredAngle, ControlType.kPosition);
+    }
+
+    public double getDesiredAngle() {
+        return m_desiredAngle;
     }
 
     /**
