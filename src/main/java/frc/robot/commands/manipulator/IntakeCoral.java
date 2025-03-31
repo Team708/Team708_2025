@@ -27,6 +27,7 @@ public class IntakeCoral extends Command {
         if (m_manipulator.hasCoral())
         {
             // m_leds.setColor(0,0,255);
+            m_manipulator.holdGamePiece();
             return true;
         }else{
             // m_leds.setColor(0,0,0);
