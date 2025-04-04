@@ -23,7 +23,7 @@ public class BargeModeCommand extends InstantCommand {
     public void initialize() {
         bargeMode = !bargeMode;  // Toggle mode, test this possibly
         if (bargeMode) {
-            new BargeShoot(m_drive, m_elevator, m_manipulator).schedule();
+            new BargeShoot(m_elevator, m_manipulator).schedule();
         }
     }
 

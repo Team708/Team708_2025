@@ -163,6 +163,7 @@ public final class Constants {
       kHeightMapCoral.put(4, 37.3);
       kHeightMapCoral.put(5, 12.2);
       kHeightMapCoral.put(6, 12.2);
+      kHeightMapCoral.put(7, 0.0);
       kHeightMapAlgae.put(0, 2.3);  //3.4  6.5);
       kHeightMapAlgae.put(1, 3.2);
       kHeightMapAlgae.put(2, 14.0);  //14.8
