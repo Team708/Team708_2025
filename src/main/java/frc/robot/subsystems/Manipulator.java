@@ -127,8 +127,9 @@ public class Manipulator extends SubsystemBase {
         SmartDashboard.putBoolean("iscoralmode call", isCoralMode());
 
         // SmartDashboard.putNumber("Intake Encoder", m_gamePieceEncoder.getPosition());
-        // SmartDashboard.putNumber("Intake Applied Output", m_gamePieceSparkFlex.getAppliedOutput());
-        // SmartDashboard.putNumber("RPMs game peice motor", m_gamePieceEncoder.getVelocity());
+        SmartDashboard.putNumber("Intake motor Output", m_gamePieceSparkFlex.getOutputCurrent());
+        SmartDashboard.putNumber("Intake motor speed", m_gamePieceEncoder.getVelocity());
+        SmartDashboard.putNumber("Intake motor temp", m_gamePieceSparkFlex.getMotorTemperature());
     }
 
     public void pivotToPosition(double desiredAngle) {
@@ -194,7 +195,13 @@ public class Manipulator extends SubsystemBase {
     }
 
     public boolean hasAlgae() {
-        return m_algaeLimitSwitch.isPressed();
+        if (m_algaeLimitSwitch.isPressed())
+        { return true;}
+        // else if (m_gamePieceEncoder.getVelocity() <= 5 && m_gamePieceSparkFlex.getOutputCurrent() >= 60)
+        // else if (m_gamePieceSparkFlex.getOutputCurrent() >= 60)
+        // { return true;}
+        else return false;
+        // return m_algaeLimitSwitch.isPressed();
     }
 
     public boolean isCoralMode() {

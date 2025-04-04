@@ -17,12 +17,14 @@ import frc.robot.Constants.ManipulatorConstants;
 import frc.robot.commands.drive.DriveWithController;
 import frc.robot.commands.drive.SetGyroAngle;
 import frc.robot.commands.group.AutoScoreCoral;
+import frc.robot.commands.group.BargeShoot;
 import frc.robot.commands.group.MoveToLevel;
 import frc.robot.commands.group.PivotSafely;
 import frc.robot.commands.group.ScoreCoral;
 import frc.robot.commands.manipulator.IntakeAlgae;
 // import frc.robot.commands.ledSubsystem.ledFunctions;
 import frc.robot.commands.manipulator.IntakeCoral;
+import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.subsystems.Chute;
 import frc.robot.subsystems.Climber;
 import edu.wpi.first.wpilibj2.command.Command;
@@ -83,12 +85,16 @@ public class RobotContainer {
         NamedCommands.registerCommand("MoveToLevel2", new MoveToLevel(m_elevator, m_manipulator, 2));
         NamedCommands.registerCommand("MoveToLevel3", new MoveToLevel(m_elevator, m_manipulator, 3));
         NamedCommands.registerCommand("MoveToLevel4", new MoveToLevel(m_elevator, m_manipulator, 4));
+        NamedCommands.registerCommand("MoveToLevel6", new MoveToLevel(m_elevator, m_manipulator, 6));
+        NamedCommands.registerCommand("MoveToLevel7", new MoveToLevel(m_elevator, m_manipulator, 7));
         NamedCommands.registerCommand("IntakeCoral", new IntakeCoral(m_manipulator));
         NamedCommands.registerCommand("AutoScoreCoral", new AutoScoreCoral(m_elevator, m_manipulator));
-        NamedCommands.registerCommand("Set Coral Mode", new PivotSafely(m_elevator, m_manipulator, ManipulatorConstants.kCoral, 0));
+        NamedCommands.registerCommand("SetCoralMode", new PivotSafely(m_elevator, m_manipulator, ManipulatorConstants.kCoral, 0));
 
         NamedCommands.registerCommand("IntakeAlgae", new IntakeAlgae(m_manipulator));
         NamedCommands.registerCommand("Set Algae Mode", new PivotSafely(m_elevator, m_manipulator, ManipulatorConstants.kAlgae, 2));
+        NamedCommands.registerCommand("OuttakeAlgae", new OuttakeAlgae(m_manipulator).withTimeout(2.0));
+        NamedCommands.registerCommand("BargeShoot", new BargeShoot(m_elevator, m_manipulator));
 
 
         // Build an auto chooser. This will use Commands.none() as the default option.

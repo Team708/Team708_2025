@@ -162,13 +162,15 @@ public final class Constants {
       kHeightMapCoral.put(3, 20.8);
       kHeightMapCoral.put(4, 37.3);
       kHeightMapCoral.put(5, 12.2);
-      kHeightMapAlgae.put(0, 3.4);  //6.5);
-      kHeightMapAlgae.put(1, 3.4);
-      kHeightMapAlgae.put(2, 14.8);
-      kHeightMapAlgae.put(3, 26.0);
-      kHeightMapAlgae.put(4, 26.0);
+      kHeightMapCoral.put(6, 12.2);
+      kHeightMapAlgae.put(0, 2.3);  //3.4  6.5);
+      kHeightMapAlgae.put(1, 3.2);
+      kHeightMapAlgae.put(2, 14.0);  //14.8
+      kHeightMapAlgae.put(3, 25.0);   //26.0
+      kHeightMapAlgae.put(4, 25.0);
       kHeightMapAlgae.put(5, 12.2);
       kHeightMapAlgae.put(6, 2.0);
+      kHeightMapAlgae.put(7, 26.0);
     }
 
     // Motor IDs
@@ -223,15 +225,15 @@ public final class Constants {
     public static double kPivotMinOutput = -.5; //-.3;  //   JNP
     public static double kPivotMaxOutput = .5;  //.3;
 
-    public static double kGamePieceP = 2;
+    public static double kGamePieceP = .2;
     public static double kGamePieceI = 0;
     public static double kGamePieceD = 0;
-    public static double kGamePieceMinOutput = -1;
-    public static double kGamePieceMaxOutput = 1;
+    public static double kGamePieceMinOutput = -1.0;
+    public static double kGamePieceMaxOutput = 1.0;
 
     // Current limit
     public static int kPivotMotorStallLimit = 60; //60;
-    public static int kGamePieceMotorStallLimit = 100; //60;
+    public static int kGamePieceMotorStallLimit = 100;  //100; //60;
 
     // Idle mode
     public static IdleMode kPivotMotorIdleMode = IdleMode.kBrake;
@@ -254,8 +256,9 @@ public final class Constants {
     public static double kCoralSpeedOut = 0.2;
     public static double kCoralL1SpeedOut = 0.01;
 
-    public static double kAlgaeIntakeSpeed = -0.5;
+    public static double kAlgaeIntakeSpeed = -1.0;  //-.5
     public static double kAlgaeOuttakeSpeed = 0.2; //1.0;  JNP
+    public static double kBargeOuttakeSpeed = 1.0; 
 
     public static double kGamePieceManualSpeed = 0.8;
 
@@ -269,7 +272,7 @@ public final class Constants {
     public static double kCoralL4 = 2;
     public static double kCoralClimb = 3;
     public static double kAlgae = 27;
-    public static double kAlgaeBarge = 27;  //9.3; jnp
+    public static double kAlgaeBarge = 9.3; 
 
     // Pose constants for coral intake
     public static double kCoralStationZoneBlue = 2.8;

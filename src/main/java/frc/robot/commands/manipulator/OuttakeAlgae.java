@@ -15,7 +15,7 @@ public class OuttakeAlgae extends Command {
 
     @Override
     public void initialize() {
-        m_manipulator.runGamePieceMotor(ManipulatorConstants.kAlgaeOuttakeSpeed);
+        m_manipulator.runGamePieceMotor(ManipulatorConstants.kBargeOuttakeSpeed);
     }
 
     @Override

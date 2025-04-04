@@ -16,24 +16,35 @@
     },
     {
       "anchor": {
-        "x": 6.918009868421052,
-        "y": 3.9480263157894733
+        "x": 6.956496710526316,
+        "y": 3.515049342105263
       },
       "prevControl": {
-        "x": 6.456167763157894,
-        "y": 3.938404605263157
+        "x": 6.994983552631579,
+        "y": 4.082730263157899
+      },
+      "nextControl": {
+        "x": 6.918009868421052,
+        "y": 2.9473684210526305
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.475411184210696,
+        "y": 0.5323190789497199
+      },
+      "prevControl": {
+        "x": 6.225246710526485,
+        "y": 2.0621710526339303
       },
       "nextControl": null,
       "isLocked": false,
       "linkedName": null
     }
   ],
-  "rotationTargets": [
-    {
-      "waypointRelativePos": 0.5062893081760999,
-      "rotationDegrees": 180.0
-    }
-  ],
+  "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
@@ -47,7 +58,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": -90.0
   },
   "reversed": false,
   "folder": "CenterScoring",
