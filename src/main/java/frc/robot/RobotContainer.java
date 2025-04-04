@@ -94,7 +94,7 @@ public class RobotContainer {
         NamedCommands.registerCommand("IntakeAlgae", new IntakeAlgae(m_manipulator));
         NamedCommands.registerCommand("Set Algae Mode", new PivotSafely(m_elevator, m_manipulator, ManipulatorConstants.kAlgae, 2));
         NamedCommands.registerCommand("OuttakeAlgae", new OuttakeAlgae(m_manipulator).withTimeout(2.0));
-        NamedCommands.registerCommand("BargeShoot", new BargeShoot(m_elevator, m_manipulator));
+        NamedCommands.registerCommand("BargeShoot", new BargeShoot(m_manipulator));
 
 
         // Build an auto chooser. This will use Commands.none() as the default option.
