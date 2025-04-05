@@ -125,6 +125,44 @@
           }
         },
         {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Center Path 6"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToLevel3"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Center Path 7"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToLevel0"
+                }
+              }
+            ]
+          }
+        },
+        {
           "type": "named",
           "data": {
             "name": "OuttakeAlgae"
