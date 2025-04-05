@@ -97,6 +97,18 @@
           "data": {
             "pathName": "Center Path Barge"
           }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "SetCoralMode"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "MoveToLevel0"
+          }
         }
       ]
     }

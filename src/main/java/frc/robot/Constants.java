@@ -171,7 +171,7 @@ public final class Constants {
       kHeightMapAlgae.put(4, 25.0);
       kHeightMapAlgae.put(5, 12.2);
       kHeightMapAlgae.put(6, 2.0);
-      kHeightMapAlgae.put(7, 37.0);
+      kHeightMapAlgae.put(7, 37.9);
     }
 
     // Motor IDs
