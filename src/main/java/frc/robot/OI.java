@@ -47,6 +47,8 @@ public class OI {
     private final static XboxController m_operatorController = new XboxController(OIConstants.kOperatorControllerPort);
     private final static XboxController m_testController = new XboxController(OIConstants.kTestControllerPort);
 
+    public boolean leftBumper, rightBumper;
+
     public OI() {
 
     }
@@ -98,6 +100,18 @@ public class OI {
         return -deadBand(m_testController.getRightY());
     }
 
+    public boolean getBumpersPressed() {
+        return leftBumper && rightBumper; 
+    }
+
+    public void setLeftBumper(boolean value){
+        leftBumper = value;
+    }
+
+    public void setRightBumper(boolean value){
+        rightBumper = value;
+    }
+
 
     // Configure non joystick inputs
     public static void configureButtonBindings(
@@ -109,9 +123,16 @@ public class OI {
             CANdleSystem CANdleSystem1,
             OI oi) {
 
+
         // Driver controller
-        new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));   //slow
-        new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new FieldCentric(drivetrain)); //fieldcentric
+        new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain))
+                                                                        .whileTrue(new RunCommand(()->oi.setLeftBumper(true)))
+                                                                        .whileFalse(new RunCommand(()->oi.setLeftBumper(false)));   //slow
+
+        new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new FieldCentric(drivetrain))
+                                                                        .whileTrue(new RunCommand(()->oi.setRightBumper(true)))
+                                                                        .whileFalse(new RunCommand(()->oi.setRightBumper(false))); //fieldcentric
+
         // new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
         new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0))
                                                                   .whileTrue(new RunCommand(()->m_driverController.setRumble(RumbleType.kBothRumble, 1)))

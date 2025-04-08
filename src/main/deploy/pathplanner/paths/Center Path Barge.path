@@ -11,7 +11,7 @@
         "x": 6.062800478548517,
         "y": 4.080281351441259
       },
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": "End-CP1"
     },
     {
@@ -27,7 +27,7 @@
         "x": 6.603528546354374,
         "y": 4.433246817712583
       },
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": null
     },
     {
@@ -43,7 +43,7 @@
         "x": 6.946223332188604,
         "y": 5.580520892816952
       },
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": null
     },
     {
@@ -56,8 +56,8 @@
         "y": 5.4724912307532065
       },
       "nextControl": null,
-      "isLocked": false,
-      "linkedName": null
+      "isLocked": true,
+      "linkedName": "CenterEndBarge"
     }
   ],
   "rotationTargets": [],

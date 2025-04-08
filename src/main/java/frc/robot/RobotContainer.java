@@ -27,6 +27,7 @@ import frc.robot.commands.manipulator.IntakeCoral;
 import frc.robot.commands.manipulator.OuttakeAlgae;
 import frc.robot.subsystems.Chute;
 import frc.robot.subsystems.Climber;
+import frc.robot.OI;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.ProxyCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
@@ -150,7 +151,8 @@ public class RobotContainer {
                                                   m_manipulator.isCoralMode() && 
                                                   m_manipulator.isReefDetected() &&
                                                   m_manipulator.isAtDesiredAngle() &&
-                                                  m_elevator.getCurrentPosition() >= ElevatorConstants.kHeightMapCoral.get(1) &&  //> before
+                                                  m_elevator.getCurrentPosition() >= ElevatorConstants.kHeightMapCoral.get(1) && 
+                                                  m_oi.getBumpersPressed() && 
                                                   !m_elevator.isInMotion() 
 
                                                   // m_elevator.endCheck(ElevatorConstants.kHeightMapCoral.get(m_elevator.getLevel()))

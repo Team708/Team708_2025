@@ -74,7 +74,7 @@
               {
                 "type": "wait",
                 "data": {
-                  "waitTime": 2.0
+                  "waitTime": 0.5
                 }
               },
               {
@@ -96,6 +96,18 @@
           "type": "path",
           "data": {
             "pathName": "Center Path Barge"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Center Path Algea 2"
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "Center Path Barge 2"
           }
         },
         {
