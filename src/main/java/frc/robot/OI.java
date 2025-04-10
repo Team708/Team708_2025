@@ -145,7 +145,7 @@ public class OI {
         // new JoystickButton(m_driverController, Button.kX.value).onTrue(new ScoreCoral(elevator,manipulator, CANdleSystem1));
         
         new JoystickButton(m_driverController, Button.kX.value).onTrue(new ConditionalCommand(
-                                                                                        new ScoreCoral(elevator,manipulator).withTimeout(10.0), 
+                                                                                        new ScoreCoral(elevator,manipulator), 
                                                                                         new OuttakeAlgae(manipulator).withTimeout(1.0), 
                                                                                         ()->manipulator.isCoralMode() ));
         new JoystickButton(m_driverController, Button.kB.value).onTrue(new ConditionalCommand(

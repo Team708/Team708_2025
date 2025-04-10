@@ -22,9 +22,9 @@ public class OuttakeCoral extends Command {
         if(m_elevator.getLevel() == 1) {     
             m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralL1SpeedOut);
         }
-        else {
-                m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeedOut);
-        }
+        // else {
+        //         m_manipulator.runGamePieceMotor(ManipulatorConstants.kCoralSpeedOut);
+        // }
 
     }
 

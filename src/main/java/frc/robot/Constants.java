@@ -128,7 +128,7 @@ public final class Constants {
     public static final double kDrivingD = 0.01; //0;
     public static final double kDrivingFF =  .00015;  //.1 / kDriveWheelFreeSpeedRps;
     public static final double kDrivingMinOutput = -1;
-    public static final double kDrivingMaxOutput = 1;
+    public static final double kDrivingMaxOutput =  1;
 
     // We have to use RIO PIDcontroller for turning because of CANCoders
     public static final double kTurningP = 0.5; //0.1;
@@ -306,7 +306,7 @@ public final class Constants {
     public static IdleMode kExtensionIdleMode = IdleMode.kBrake;
     public static IdleMode kIntakeIdleMode = IdleMode.kCoast;
     public static int kExtensionStallLimit = 60;
-    public static int kIntakeStallLimit = 40;
+    public static int kIntakeStallLimit = 60;  //40;  jnp
 
     // The positions for extending and retracting
     public static double kMaxExtension = 1; // Placeholder values, update later
