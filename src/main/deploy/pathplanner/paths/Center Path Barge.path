@@ -1,0 +1,109 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 5.7056743421052625,
+        "y": 3.899917763157895
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 6.062800478548517,
+        "y": 4.080281351441259
+      },
+      "isLocked": true,
+      "linkedName": "End-CP1"
+    },
+    {
+      "anchor": {
+        "x": 6.4273026315789465,
+        "y": 4.255921052631579
+      },
+      "prevControl": {
+        "x": 6.251076716803519,
+        "y": 4.078595287550574
+      },
+      "nextControl": {
+        "x": 6.603528546354374,
+        "y": 4.433246817712583
+      },
+      "isLocked": true,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.7544407894736835,
+        "y": 5.42014802631579
+      },
+      "prevControl": {
+        "x": 6.547633117063218,
+        "y": 5.247210809145819
+      },
+      "nextControl": {
+        "x": 6.946223332188604,
+        "y": 5.580520892816952
+      },
+      "isLocked": true,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 8.24580592105263,
+        "y": 5.4875
+      },
+      "prevControl": {
+        "x": 7.996256854042359,
+        "y": 5.4724912307532065
+      },
+      "nextControl": null,
+      "isLocked": true,
+      "linkedName": "CenterEndBarge"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "MoveToLevel7",
+      "waypointRelativePos": 0.1400359066427289,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "MoveToLevel7"
+        }
+      }
+    },
+    {
+      "name": "BargeShoot",
+      "waypointRelativePos": 2.8815080789946146,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "BargeShoot"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 16.0,
+    "maxAcceleration": 2.5,
+    "maxAngularVelocity": 180.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 180.0
+  },
+  "reversed": false,
+  "folder": "CenterScoring",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 180.0
+  },
+  "useDefaultConstraints": false
+}

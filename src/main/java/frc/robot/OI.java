@@ -31,12 +31,17 @@ import frc.robot.commands.manual.ManualPivot;
 import frc.robot.subsystems.*;
 import frc.robot.subsystems.drive.Drivetrain;
 import frc.utils.LimelightHelpers;
+import edu.wpi.first.wpilibj.GenericHID.RumbleType;
+import edu.wpi.first.wpilibj.GenericHID;
 import edu.wpi.first.wpilibj.XboxController;
 import edu.wpi.first.wpilibj.XboxController.Button;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.ConditionalCommand;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
+import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+import frc.robot.OI;
+
 
 /*
  * Operator Interface, basical IO
@@ -45,6 +50,8 @@ public class OI {
     private final static XboxController m_driverController = new XboxController(OIConstants.kDriverControllerPort);
     private final static XboxController m_operatorController = new XboxController(OIConstants.kOperatorControllerPort);
     private final static XboxController m_testController = new XboxController(OIConstants.kTestControllerPort);
+
+    public boolean leftBumper, rightBumper;
 
     public OI() {
 
@@ -97,6 +104,19 @@ public class OI {
         return -deadBand(m_testController.getRightY());
     }
 
+    public boolean getBumpersPressed() {
+        return leftBumper && rightBumper; 
+    }
+
+    public void setLeftBumper(boolean value){
+        leftBumper = value;
+    }
+
+    public void setRightBumper(boolean value){
+        rightBumper = value;
+    }
+
+
     // Configure non joystick inputs
     public static void configureButtonBindings(
             Drivetrain drivetrain,
@@ -108,11 +128,21 @@ public class OI {
             OI oi,
             Vision vision) {
 
+
         // Driver controller
-        new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain));   //slow
-        new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new FieldCentric(drivetrain)); //fieldcentric
+        new JoystickButton(m_driverController, Button.kLeftBumper.value).whileTrue(new SlowDrive(drivetrain))
+                                                                        .whileTrue(new RunCommand(()->oi.setLeftBumper(true)))
+                                                                        .whileFalse(new RunCommand(()->oi.setLeftBumper(false)));   //slow
+
+        new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new FieldCentric(drivetrain))
+                                                                        .whileTrue(new RunCommand(()->oi.setRightBumper(true)))
+                                                                        .whileFalse(new RunCommand(()->oi.setRightBumper(false))); //fieldcentric
+
         // new JoystickButton(m_driverController, Button.kRightBumper.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
-        new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0));
+        new JoystickButton(m_driverController, Button.kBack.value).onTrue(new SetGyroAngle(drivetrain, 0))
+                                                                  .whileTrue(new RunCommand(()->m_driverController.setRumble(RumbleType.kBothRumble, 1)))
+                                                                  .whileFalse(new RunCommand(()->m_driverController.setRumble(RumbleType.kBothRumble, 0)));
+
 
         // new JoystickButton(m_driverController, Button.kB.value).onTrue(new IntakeCoral(manipulator, CANdleSystem1));
         // new JoystickButton(m_driverController, Button.kA.value).whileTrue(new IntakeAlgae(manipulator));
@@ -120,7 +150,7 @@ public class OI {
         // new JoystickButton(m_driverController, Button.kX.value).onTrue(new ScoreCoral(elevator,manipulator, CANdleSystem1));
         
         new JoystickButton(m_driverController, Button.kX.value).onTrue(new ConditionalCommand(
-                                                                                        new ScoreCoral(elevator,manipulator).withTimeout(10.0), 
+                                                                                        new ScoreCoral(elevator,manipulator), 
                                                                                         new OuttakeAlgae(manipulator).withTimeout(1.0), 
                                                                                         ()->manipulator.isCoralMode() ));
         new JoystickButton(m_driverController, Button.kB.value).onTrue(new ConditionalCommand(
@@ -128,7 +158,7 @@ public class OI {
                                                                                         new IntakeAlgae(manipulator),
                                                                                         ()->manipulator.isCoralMode() ));
 
-        new JoystickButton(m_driverController, Button.kY.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
+        //new JoystickButton(m_driverController, Button.kY.value).whileTrue(new DriveWhileCentering(drivetrain, oi::getXSpeed, oi::getYSpeed));
 
 
         // new JoystickButton(m_driverController, Button.kY.value).onTrue(new PivotCoral(manipulator, ManipulatorConstants.kCoralL4));
@@ -160,13 +190,13 @@ public class OI {
         // new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualClimberExtend(climber));
         // new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualClimberRetract(climber));
 
-        new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualMoveElevator(elevator, 0.5));
-        new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualMoveElevator(elevator, -0.5));
 
-        new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualPivot(manipulator, 0.5));
-        new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualPivot(manipulator, -0.5));
-        new JoystickButton(m_testController, Button.kLeftBumper.value).onTrue(new InstantCommand(()->climber.servoRelease()));
-        new JoystickButton(m_testController, Button.kRightBumper.value).onTrue(new InstantCommand(()->climber.servoBrake()));
+        // new JoystickButton(m_testController, Button.kY.value).whileTrue(new ManualMoveElevator(elevator, 0.5));
+        // new JoystickButton(m_testController, Button.kB.value).whileTrue(new ManualMoveElevator(elevator, -0.5));
+        // new JoystickButton(m_testController, Button.kX.value).whileTrue(new ManualPivot(manipulator, 0.5));
+        // new JoystickButton(m_testController, Button.kA.value).whileTrue(new ManualPivot(manipulator, -0.5));
+        // new JoystickButton(m_testController, Button.kLeftBumper.value).onTrue(new InstantCommand(()->climber.servoRelease()));
+        // new JoystickButton(m_testController, Button.kRightBumper.value).onTrue(new InstantCommand(()->climber.servoBrake()));
 
         //new JoystickButton(m_testController, Button.kLeftBumper.value).whileTrue(new ManualGamePieceFoward(manipulator));
 

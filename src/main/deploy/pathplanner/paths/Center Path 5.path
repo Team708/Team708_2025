@@ -3,43 +3,54 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.686430921052631,
-        "y": 3.9865131578947364
+        "x": 5.7056743421052625,
+        "y": 3.899917763157895
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.981526757861499,
-        "y": 3.9754793967012803
+        "x": 6.00077017891413,
+        "y": 3.888884001964439
       },
-      "isLocked": false,
+      "isLocked": true,
       "linkedName": "End-CP1"
     },
     {
       "anchor": {
-        "x": 6.918009868421052,
-        "y": 3.9480263157894733
+        "x": 6.956496710526316,
+        "y": 3.515049342105263
       },
       "prevControl": {
-        "x": 6.456167763157894,
-        "y": 3.938404605263157
+        "x": 6.994983552631579,
+        "y": 4.082730263157899
       },
-      "nextControl": null,
+      "nextControl": {
+        "x": 6.918009868421052,
+        "y": 2.9473684210526305
+      },
       "isLocked": false,
       "linkedName": null
-    }
-  ],
-  "rotationTargets": [
+    },
     {
-      "waypointRelativePos": 0.5062893081760999,
-      "rotationDegrees": 180.0
+      "anchor": {
+        "x": 5.7,
+        "y": 0.5419407894736844
+      },
+      "prevControl": {
+        "x": 5.642269736842105,
+        "y": 2.273848684210526
+      },
+      "nextControl": null,
+      "isLocked": true,
+      "linkedName": "END-CP5"
     }
   ],
+  "rotationTargets": [],
   "constraintZones": [],
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
     "maxVelocity": 14.0,
-    "maxAcceleration": 2.0,
+    "maxAcceleration": 4.0,
     "maxAngularVelocity": 180.0,
     "maxAngularAcceleration": 360.0,
     "nominalVoltage": 12.0,
@@ -47,7 +58,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": -90.0
   },
   "reversed": false,
   "folder": "CenterScoring",
@@ -55,5 +66,5 @@
     "velocity": 0,
     "rotation": 180.0
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

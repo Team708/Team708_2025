@@ -1,0 +1,93 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 5.099506578947368,
+        "y": 4.996792763157894
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.4357676782082445,
+        "y": 6.039202170866609
+      },
+      "isLocked": true,
+      "linkedName": "Center Path Algea 2"
+    },
+    {
+      "anchor": {
+        "x": 6.513898026315789,
+        "y": 6.536266447368421
+      },
+      "prevControl": {
+        "x": 5.9077302631578945,
+        "y": 6.526644736842105
+      },
+      "nextControl": {
+        "x": 7.207642049709397,
+        "y": 6.5472782572635575
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 8.226562499999998,
+        "y": 6.507401315789473
+      },
+      "prevControl": {
+        "x": 7.675808260510141,
+        "y": 6.528915153269559
+      },
+      "nextControl": null,
+      "isLocked": true,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "MoveToLevel7",
+      "waypointRelativePos": 0.2,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "MoveToLevel7"
+        }
+      }
+    },
+    {
+      "name": "OuttakeAlgae",
+      "waypointRelativePos": 1.8,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "OuttakeAlgae"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 16.0,
+    "maxAcceleration": 2.5,
+    "maxAngularVelocity": 180.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "CenterScoring",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -119.99999999999999
+  },
+  "useDefaultConstraints": false
+}

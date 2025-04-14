@@ -16,18 +16,38 @@ public class MoveToLevel extends SequentialCommandGroup {
 
         elevator.setLevel(level);
         
-        if (level < 4) {
-            addCommands(new ConditionalCommand(
-                    new PivotCoral(manipulator, ManipulatorConstants.kCoral),
-                    new PivotToPosition(manipulator, ManipulatorConstants.kAlgae),
-                    () -> manipulator.isCoralMode()),
+        switch(level) {
+            case 4:
+                addCommands(
                     new ConditionalCommand(
                             new MoveElevator(elevator, ElevatorConstants.kHeightMapCoral.get(level)),
                             new MoveElevator(elevator, ElevatorConstants.kHeightMapAlgae.get(level)),
+                            () -> manipulator.isCoralMode()),
+                    new ConditionalCommand(
+                            new PivotCoral(manipulator, ManipulatorConstants.kCoralL4),
+                            new PivotToPosition(manipulator, ManipulatorConstants.kAlgae), //.kAlgaeBarge),
                             () -> manipulator.isCoralMode()));
-        }
-        if (level == 4) {
-            addCommands(
+                break;
+            case 1:
+                addCommands(
+                    new ConditionalCommand(
+                            new MoveElevator(elevator, ElevatorConstants.kHeightMapCoral.get(level)),
+                            new MoveElevator(elevator, ElevatorConstants.kHeightMapAlgae.get(level)),
+                            () -> manipulator.isCoralMode()),
+                    new ConditionalCommand(
+                            new PivotCoral(manipulator, ManipulatorConstants.kCoralL1),
+                            new PivotToPosition(manipulator, ManipulatorConstants.kAlgae),
+                            () -> manipulator.isCoralMode()));
+                break;
+            case 5:
+                addCommands(new ConditionalCommand(
+                    new PivotCoral(manipulator, ManipulatorConstants.kCoral),
+                    new PivotToPosition(manipulator, ManipulatorConstants.kAlgae),
+                    () -> manipulator.isCoralMode()),
+                    new MoveElevator(elevator, ElevatorConstants.kSafePosition));
+                break;
+            case 7:
+                addCommands(
                     new ConditionalCommand(
                             new MoveElevator(elevator, ElevatorConstants.kHeightMapCoral.get(level)),
                             new MoveElevator(elevator, ElevatorConstants.kHeightMapAlgae.get(level)),
@@ -36,14 +56,16 @@ public class MoveToLevel extends SequentialCommandGroup {
                             new PivotCoral(manipulator, ManipulatorConstants.kCoralL4),
                             new PivotToPosition(manipulator, ManipulatorConstants.kAlgaeBarge),
                             () -> manipulator.isCoralMode()));
-        }
-        if (level == 5) {
-            addCommands(new ConditionalCommand(
+                break;
+            default:
+                addCommands(new ConditionalCommand(
                     new PivotCoral(manipulator, ManipulatorConstants.kCoral),
                     new PivotToPosition(manipulator, ManipulatorConstants.kAlgae),
                     () -> manipulator.isCoralMode()),
-                    new MoveElevator(elevator, ElevatorConstants.kSafePosition));
+                    new ConditionalCommand(
+                            new MoveElevator(elevator, ElevatorConstants.kHeightMapCoral.get(level)),
+                            new MoveElevator(elevator, ElevatorConstants.kHeightMapAlgae.get(level)),
+                            () -> manipulator.isCoralMode()));
         }
-
     }
 }

@@ -5,9 +5,22 @@
     "data": {
       "commands": [
         {
-          "type": "path",
+          "type": "race",
           "data": {
-            "pathName": "Center Path 1"
+            "commands": [
+              {
+                "type": "wait",
+                "data": {
+                  "waitTime": 2.0
+                }
+              },
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Center Path 1"
+                }
+              }
+            ]
           }
         },
         {
@@ -49,6 +62,12 @@
           }
         },
         {
+          "type": "named",
+          "data": {
+            "name": "MoveToLevel2"
+          }
+        },
+        {
           "type": "deadline",
           "data": {
             "commands": [
@@ -84,12 +103,75 @@
                 }
               },
               {
+                "type": "sequential",
+                "data": {
+                  "commands": [
+                    {
+                      "type": "wait",
+                      "data": {
+                        "waitTime": 1.0
+                      }
+                    },
+                    {
+                      "type": "named",
+                      "data": {
+                        "name": "MoveToLevel0"
+                      }
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Center Path 6"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "MoveToLevel3"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "Center Path 7"
+                }
+              },
+              {
                 "type": "named",
                 "data": {
                   "name": "MoveToLevel0"
                 }
               }
             ]
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "OuttakeAlgae"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "SetCoralMode"
           }
         }
       ]

@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.590213815789473,
-        "y": 4.929440789473684
+        "x": 5.638322368421052,
+        "y": 5.035279605263158
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.414988419028426,
-        "y": 5.116415181340598
+        "x": 5.463096971660006,
+        "y": 5.222253997130071
       },
       "isLocked": false,
-      "linkedName": "END-L2C1"
+      "linkedName": "END-LC1.5"
     },
     {
       "anchor": {
-        "x": 4.762746710526316,
-        "y": 5.574095394736841
+        "x": 5.234210526315789,
+        "y": 5.352796052631579
       },
       "prevControl": {
-        "x": 4.960084764870397,
-        "y": 5.42061024135811
+        "x": 5.431548580659871,
+        "y": 5.199310899252848
       },
       "nextControl": null,
       "isLocked": false,
@@ -33,8 +33,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 0.5,
-    "maxAcceleration": 0.2,
+    "maxVelocity": 0.6,
+    "maxAcceleration": 1.0,
     "maxAngularVelocity": 180.0,
     "maxAngularAcceleration": 360.0,
     "nominalVoltage": 12.0,

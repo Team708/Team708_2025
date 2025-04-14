@@ -39,11 +39,11 @@ public class PivotToPosition extends Command {
     public void end(boolean interrupted) {
         if (compareDouble(m_desiredPosition, ManipulatorConstants.kAlgae) || compareDouble(m_desiredPosition, ManipulatorConstants.kAlgaeBarge)) {
             m_manipulator.setIsCoralMode(false);
-            System.out.println("Going to algae mode");
+            // System.out.println("Going to algae mode");
         }
         else if (compareDouble(m_desiredPosition, ManipulatorConstants.kCoral) || compareDouble(m_desiredPosition, ManipulatorConstants.kCoralL4)) {
             m_manipulator.setIsCoralMode(true);
-            System.out.println("Going to coral mode");
+            // System.out.println("Going to coral mode");
         }
 
         if(m_desiredPosition == 0) {

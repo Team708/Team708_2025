@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 3.6273848684210526,
-        "y": 3.29375
+        "x": 3.8390624999999994,
+        "y": 3.255263157894737
       },
       "prevControl": null,
       "nextControl": {
-        "x": 3.2162960031813603,
-        "y": 2.7159684564178423
+        "x": 3.3944793424405613,
+        "y": 2.783786204920029
       },
       "isLocked": false,
       "linkedName": "End-RC5"
     },
     {
       "anchor": {
-        "x": 3.1174342105263158,
-        "y": 1.6484375
+        "x": 1.1930921052631578,
+        "y": 0.657401315789474
       },
       "prevControl": {
-        "x": 3.0500910468398694,
-        "y": 1.8891965046181045
+        "x": 1.5515794660412903,
+        "y": 1.0034992283073172
       },
       "nextControl": null,
       "isLocked": false,
@@ -33,8 +33,8 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 14.0,
-    "maxAcceleration": 2.0,
+    "maxVelocity": 16.0,
+    "maxAcceleration": 3.0,
     "maxAngularVelocity": 180.0,
     "maxAngularAcceleration": 360.0,
     "nominalVoltage": 12.0,
@@ -42,7 +42,7 @@
   },
   "goalEndState": {
     "velocity": 0,
-    "rotation": 0.0
+    "rotation": 54.0
   },
   "reversed": false,
   "folder": "Right 3 Coral",
@@ -50,5 +50,5 @@
     "velocity": 0,
     "rotation": 59.99999999999999
   },
-  "useDefaultConstraints": true
+  "useDefaultConstraints": false
 }

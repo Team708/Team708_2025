@@ -1,0 +1,77 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 8.24580592105263,
+        "y": 5.4875
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 7.139309210526315,
+        "y": 5.824259868421052
+      },
+      "isLocked": false,
+      "linkedName": "CenterEndBarge"
+    },
+    {
+      "anchor": {
+        "x": 5.099506578947368,
+        "y": 4.996792763157894
+      },
+      "prevControl": {
+        "x": 5.474753289473683,
+        "y": 5.506743421052631
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Center Path Algea 2"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "IntakeAlgae",
+      "waypointRelativePos": 0,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "IntakeAlgae"
+        }
+      }
+    },
+    {
+      "name": "MoveToLevel3",
+      "waypointRelativePos": 0.04488330341113103,
+      "endWaypointRelativePos": null,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "MoveToLevel3"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 14.0,
+    "maxAcceleration": 2.0,
+    "maxAngularVelocity": 180.0,
+    "maxAngularAcceleration": 360.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -119.99999999999999
+  },
+  "reversed": false,
+  "folder": "CenterScoring",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 180.0
+  },
+  "useDefaultConstraints": true
+}

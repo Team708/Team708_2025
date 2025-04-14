@@ -115,19 +115,21 @@ public class Manipulator extends SubsystemBase {
             m_pivotEncoder.setPosition(0);
         }
 
-        // SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
+        SmartDashboard.putNumber("Pivot Encoder: ", m_pivotEncoder.getPosition());
+        SmartDashboard.putNumber("Desired Angle: ", getDesiredAngle());
         SmartDashboard.putBoolean("Manipulator is at desired Angle: ", isAtDesiredAngle());
         SmartDashboard.putBoolean("Has Coral: ", hasCoral());
         SmartDashboard.putBoolean("Has Algae: ", hasAlgae());
         SmartDashboard.putBoolean("Detects Reef: ", isReefDetected());
         SmartDashboard.putBoolean("Is Coral Mode: ", m_isCoralMode);
-        // SmartDashboard.putBoolean("Pivot Forward Limt: ", m_pivotSparkFlex.getForwardLimitSwitch().isPressed());
-        // SmartDashboard.putBoolean("Pivot Reverse Limt: ", m_pivotSparkFlex.getReverseLimitSwitch().isPressed());
+        SmartDashboard.putBoolean("Pivot Forward Limt: ", m_pivotSparkFlex.getForwardLimitSwitch().isPressed());
+        SmartDashboard.putBoolean("Pivot Reverse Limt: ", m_pivotSparkFlex.getReverseLimitSwitch().isPressed());
         SmartDashboard.putBoolean("iscoralmode call", isCoralMode());
 
         // SmartDashboard.putNumber("Intake Encoder", m_gamePieceEncoder.getPosition());
-        // SmartDashboard.putNumber("Intake Applied Output", m_gamePieceSparkFlex.getAppliedOutput());
-        // SmartDashboard.putNumber("RPMs game peice motor", m_gamePieceEncoder.getVelocity());
+        SmartDashboard.putNumber("Intake motor Output", m_gamePieceSparkFlex.getOutputCurrent());
+        SmartDashboard.putNumber("Intake motor speed", m_gamePieceEncoder.getVelocity());
+        SmartDashboard.putNumber("Intake motor temp", m_gamePieceSparkFlex.getMotorTemperature());
     }
 
     public void pivotToPosition(double desiredAngle) {
@@ -136,13 +138,16 @@ public class Manipulator extends SubsystemBase {
         m_pivotClosedLoopController.setReference(m_desiredAngle, ControlType.kPosition);
     }
 
+    public double getDesiredAngle() {
+        return m_desiredAngle;
+    }
+
     /**
      * @param velocity The target velocity of the motor holding the game pieces. (To
      *                 Do) Add which unit the encoder
      *                 measures for velocity.
      */
     public void runGamePieceMotor(double velocity) {
-        System.out.println("Run game piece motor");
         // Tells closed loop the desired angle and control type
         m_gamePieceClosedLoopController.setReference(0.0, ControlType.kDutyCycle);
         //m_gamePieceClosedLoopController.setReference(540, ControlType.kVelocity);
@@ -159,12 +164,14 @@ public class Manipulator extends SubsystemBase {
     }
 
     public void holdGamePiece() {
-        System.out.println("Hold game piece");
         m_gamePieceClosedLoopController.setReference(m_gamePieceEncoder.getPosition() + 0.3, ControlType.kPosition);
     }
 
+    public void holdAlgae() { 
+        m_gamePieceClosedLoopController.setReference(m_gamePieceEncoder.getPosition(), ControlType.kPosition);
+    }
+
     public void stopGamePiece() {
-        System.out.println("Stop game piece");
         // Stops the setReference method for closedLoopControllers as well
         m_gamePieceSparkFlex.stopMotor();
     }
@@ -188,7 +195,13 @@ public class Manipulator extends SubsystemBase {
     }
 
     public boolean hasAlgae() {
-        return m_algaeLimitSwitch.isPressed();
+        if (m_algaeLimitSwitch.isPressed())
+        { return true;}
+        // else if (m_gamePieceEncoder.getVelocity() <= 5 && m_gamePieceSparkFlex.getOutputCurrent() >= 60)
+        // else if (m_gamePieceSparkFlex.getOutputCurrent() >= 60)
+        // { return true;}
+        else return false;
+        // return m_algaeLimitSwitch.isPressed();
     }
 
     public boolean isCoralMode() {
@@ -209,7 +222,6 @@ public class Manipulator extends SubsystemBase {
     }
 
     public void setMotor(double speed) {
-        System.out.println("Set game piece motor");
         m_pivotSparkFlex.set(speed);
     }
 }

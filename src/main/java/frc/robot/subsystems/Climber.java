@@ -29,7 +29,7 @@ public class Climber extends SubsystemBase {
     private final SparkClosedLoopController m_climberClosedLoopController;
     private final Servo m_brakeServo;
     private boolean m_isClimbing;
-    private boolean m_doneClimbing;
+    boolean m_doneClimbing;
 
     public Climber() {
         // Creates motor and config
@@ -92,9 +92,10 @@ public class Climber extends SubsystemBase {
         if (isRetracted()) {
             m_climberEncoder.setPosition(0);
         }
+
         if (m_isClimbing && m_climberEncoder.getPosition() >= ClimberConstants.kClimberRetractedDeadband) {
             servoBrake();
-            m_doneClimbing = true;
+            // m_doneClimbing = true;
         }
     }
 
@@ -103,7 +104,7 @@ public class Climber extends SubsystemBase {
     }
 
     public void retract() {
-        m_climberClosedLoopController.setReference(0, ControlType.kPosition);  //was 1
+        m_climberClosedLoopController.setReference(5, ControlType.kPosition);  //was 0 , 1
     }
 
     public void retractSlowly() {
@@ -115,12 +116,12 @@ public class Climber extends SubsystemBase {
     }
 
     public void servoBrake(){
-        System.out.println("servoBrake");
+        // System.out.println("servoBrake");
         m_brakeServo.set(ClimberConstants.kServoBrakePosition);
     }
 
     public void servoRelease(){
-        System.out.println("Servo release");
+        // System.out.println("Servo release");
         m_brakeServo.set(ClimberConstants.kServoReleasePosition);
     }
 
@@ -142,8 +143,14 @@ public class Climber extends SubsystemBase {
 
     public void setIsClimbing() {
        m_isClimbing = true;
+       m_doneClimbing = false;
     }
 
+    public void setDoneClimbing() {
+        m_doneClimbing = true;
+        m_isClimbing = false;
+
+     }
     public boolean isClimbing() {
         return m_isClimbing;
     }

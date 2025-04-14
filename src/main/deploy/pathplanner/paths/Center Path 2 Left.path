@@ -3,25 +3,25 @@
   "waypoints": [
     {
       "anchor": {
-        "x": 5.686430921052631,
-        "y": 3.9865131578947364
+        "x": 5.7056743421052625,
+        "y": 3.899917763157895
       },
       "prevControl": null,
       "nextControl": {
-        "x": 5.686430921052631,
-        "y": 4.338656395539088
+        "x": 5.7483590711032955,
+        "y": 4.350980431751423
       },
       "isLocked": true,
       "linkedName": "End-CP1"
     },
     {
       "anchor": {
-        "x": 5.686430921052631,
+        "x": 5.72,
         "y": 4.5734375
       },
       "prevControl": {
-        "x": 5.686430921052631,
-        "y": 4.1403536316163
+        "x": 5.686029828432423,
+        "y": 4.002165402323499
       },
       "nextControl": null,
       "isLocked": true,
@@ -33,7 +33,7 @@
   "pointTowardsZones": [],
   "eventMarkers": [],
   "globalConstraints": {
-    "maxVelocity": 0.7,
+    "maxVelocity": 0.5,
     "maxAcceleration": 0.5,
     "maxAngularVelocity": 3.0,
     "maxAngularAcceleration": 0.5,

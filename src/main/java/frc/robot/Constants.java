@@ -34,8 +34,8 @@ public final class Constants {
     // the robot, rather the allowed maximum speeds
     public static final double kMaxSpeedMetersPerSecond = 14;
     public static final double kMaxAngularSpeed = 4 * Math.PI; // radians per second
-    public static final double kMinSpeedMetersPerSecond = 1.5;  //1.5;  was 1.0 at HH .7 is used in Autos
-    public static final double kMinAngularSpeed = 1 * Math.PI;
+    public static final double kMinSpeedMetersPerSecond = 1.0;  //1.5;  //1.5;  was 1.0 at HH .7 is used in Autos
+    public static final double kMinAngularSpeed = 2.0;  //1 * Math.PI;
 
     // Chassis dimensions configuration
     // Distance between centers of right and left wheels on robot
@@ -95,8 +95,8 @@ public final class Constants {
 
     // Reef positions
     // Rotation2d() does not matter for calculations but is required for constructor
-    public static final Pose2d kRedReefPosition = new Pose2d(4.5, 0.0, new Rotation2d());
-    public static final Pose2d kBlueReefPosition = new Pose2d(13.07, 4.0, new Rotation2d());
+    public static final Pose2d kRedReefPosition = new Pose2d(13, 4.05, new Rotation2d());
+    public static final Pose2d kBlueReefPosition = new Pose2d(4.5, 4.05, new Rotation2d());
     public static double kCenteringP = 0.01;
     public static double kCenteringI = 0.0;
     public static double kCenteringD = 0.0;
@@ -130,7 +130,7 @@ public final class Constants {
     public static final double kDrivingD = 0.01; //0;
     public static final double kDrivingFF =  .00015;  //.1 / kDriveWheelFreeSpeedRps;
     public static final double kDrivingMinOutput = -1;
-    public static final double kDrivingMaxOutput = 1;
+    public static final double kDrivingMaxOutput =  1;
 
     // We have to use RIO PIDcontroller for turning because of CANCoders
     public static final double kTurningP = 0.5; //0.1;
@@ -164,11 +164,16 @@ public final class Constants {
       kHeightMapCoral.put(3, 20.8);
       kHeightMapCoral.put(4, 37.3);
       kHeightMapCoral.put(5, 12.2);
-      kHeightMapAlgae.put(0, 3.4);  //6.5);
-      kHeightMapAlgae.put(1, 3.4);
-      kHeightMapAlgae.put(2, 14.8);
-      kHeightMapAlgae.put(3, 26.0);
-      kHeightMapAlgae.put(4, 37.9);
+      kHeightMapCoral.put(6, 12.2);
+      kHeightMapCoral.put(7, 0.0);
+      kHeightMapAlgae.put(0, 2.3);  //3.4  6.5);
+      kHeightMapAlgae.put(1, 3.2);
+      kHeightMapAlgae.put(2, 14.0);  //14.8
+      kHeightMapAlgae.put(3, 25.0);   //26.0
+      kHeightMapAlgae.put(4, 25.0);
+      kHeightMapAlgae.put(5, 12.2);
+      kHeightMapAlgae.put(6, 2.0);
+      kHeightMapAlgae.put(7, 37.9);
     }
 
     // Motor IDs
@@ -184,7 +189,7 @@ public final class Constants {
     public static final double kElevatorMaxOutput = 0.4;
 
     // Thesholds
-    public static final double kDeadBand = 0.2;  //.2
+    public static final double kDeadBand = 0.2;  //.2    ---JNP
 
     // Max height of danger zone
     public static double kDangerZone = 5; // TODO Update when we get the elevator
@@ -220,18 +225,18 @@ public final class Constants {
     public static double kPivotP = 0.2;
     public static double kPivotI = 0;
     public static double kPivotD = 0;
-    public static double kPivotMinOutput = -.3;
-    public static double kPivotMaxOutput = .3;
+    public static double kPivotMinOutput = -.5; //-.3;  //   JNP
+    public static double kPivotMaxOutput = .5;  //.3;
 
-    public static double kGamePieceP = 2;
+    public static double kGamePieceP = .2;
     public static double kGamePieceI = 0;
     public static double kGamePieceD = 0;
-    public static double kGamePieceMinOutput = -1;
-    public static double kGamePieceMaxOutput = 1;
+    public static double kGamePieceMinOutput = -1.0;
+    public static double kGamePieceMaxOutput = 1.0;
 
     // Current limit
     public static int kPivotMotorStallLimit = 60; //60;
-    public static int kGamePieceMotorStallLimit = 100; //60;
+    public static int kGamePieceMotorStallLimit = 100;  //100; //60;
 
     // Idle mode
     public static IdleMode kPivotMotorIdleMode = IdleMode.kBrake;
@@ -252,9 +257,11 @@ public final class Constants {
     // Motor speeds
     public static double kCoralSpeedIn = 0.1; //.5
     public static double kCoralSpeedOut = 0.2;
+    public static double kCoralL1SpeedOut = 0.01;
 
-    public static double kAlgaeIntakeSpeed = -0.5;
-    public static double kAlgaeOuttakeSpeed = 1.0;
+    public static double kAlgaeIntakeSpeed = -1.0;  //-.5
+    public static double kAlgaeOuttakeSpeed = 0.2; //1.0;  JNP
+    public static double kBargeOuttakeSpeed = 1.0; 
 
     public static double kGamePieceManualSpeed = 0.8;
 
@@ -264,10 +271,11 @@ public final class Constants {
 
     // Absolute encoder values
     public static double kCoral = 0;
+    public static double kCoralL1 = 2;  //JNP
     public static double kCoralL4 = 2;
     public static double kCoralClimb = 3;
     public static double kAlgae = 27;
-    public static double kAlgaeBarge = 9.3;
+    public static double kAlgaeBarge = 10.0; 
 
     // Pose constants for coral intake
     public static double kCoralStationZoneBlue = 2.8;
@@ -300,7 +308,7 @@ public final class Constants {
     public static IdleMode kExtensionIdleMode = IdleMode.kBrake;
     public static IdleMode kIntakeIdleMode = IdleMode.kCoast;
     public static int kExtensionStallLimit = 60;
-    public static int kIntakeStallLimit = 40;
+    public static int kIntakeStallLimit = 60;  //40;  jnp
 
     // The positions for extending and retracting
     public static double kMaxExtension = 1; // Placeholder values, update later
@@ -324,8 +332,8 @@ public final class Constants {
     public static double kChuteP = 0.05;
     public static double kChuteI = 0;
     public static double kChuteD = 0;
-    public static double kChuteMinOutput = -1;
-    public static double kChuteMaxOutput = 1;
+    public static double kChuteMinOutput = -.8;
+    public static double kChuteMaxOutput = .8;
 
     // Determines inversion
     public static boolean kChuteInverted = false;
@@ -360,7 +368,7 @@ public final class Constants {
     public static double kExtendSpeed = 0.7;  //.5
     public static double kRetractSpeed = 1;
     public static double kRetractSlowlySpeed = 0.5; //.1
-    public static double kClimberRetractedDeadband = -5.0;
+    public static double kClimberRetractedDeadband = -5;
     
     // Sensor DIO ports
     public static int kBeamBreak1 = 7;
@@ -369,7 +377,7 @@ public final class Constants {
     public static int kCageLimitSwitch2 = 3;
 
     // Climber encoder fully extended
-    public static double kClimberExtended = -175.0;
+    public static double kClimberExtended = -160.0;   //-175.0;
     public static double kClimberExtendedDeadband = 5;
     public static double kClimberRetractedDeadband = -5;
 

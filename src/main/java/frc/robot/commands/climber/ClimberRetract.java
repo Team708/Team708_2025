@@ -23,6 +23,13 @@ public class ClimberRetract extends Command {
     }
 
     public boolean isFinished() {
-        return false;
+        if (m_climber.isRetracted()){
+
+            m_climber.servoBrake();
+            m_climber.setDoneClimbing();
+            return true;
+        } else {
+            return false;
+        }
     }
 }

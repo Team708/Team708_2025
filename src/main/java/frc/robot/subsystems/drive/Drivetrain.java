@@ -186,7 +186,7 @@ public class Drivetrain extends SubsystemBase {
     m_ntPosePublisher.set(new Pose2d[] { getPose() });
 
     m_field.setRobotPose(m_poseEstimator.getEstimatedPosition());
-    // SmartDashboard.putData("Field", m_field);
+    //  SmartDashboard.putData("Field", m_field);
     // SmartDashboard.putNumber("PoseX", getPose().getX());
     // SmartDashboard.putNumber("PoseY", getPose().getY());
   }
@@ -302,6 +302,16 @@ public class Drivetrain extends SubsystemBase {
    */
   public void drive(double xSpeed, double ySpeed, double rot, boolean fieldRelative) {
     // Convert the commanded speeds into the correct units for the drivetrain
+
+//delete me
+if (!fieldRelative){
+  if (Math.abs(ySpeed) > .2){
+    xSpeed = 0.0;
+  }
+}
+//end of delete me
+
+
     double xSpeedDelivered = m_slewX.calculate(xSpeed * m_driveSpeed);
     double ySpeedDelivered = m_slewY.calculate(ySpeed * m_driveSpeed);
     double rotDelivered = m_slewR.calculate(rot * m_rotSpeed);
